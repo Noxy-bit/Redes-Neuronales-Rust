@@ -1,0 +1,8 @@
+[package]
+name = "neural-network"
+version = "0.1.0"
+edition = "2024"
+
+# Cero dependencias externas: toda la matemática (incluido el generador
+# pseudoaleatorio xorshift32 de `math::rng`) está implementada con `std`.
+[dependencies]

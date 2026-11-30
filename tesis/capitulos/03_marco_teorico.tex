@@ -28,12 +28,22 @@ z = \mathbf{w}\cdot\mathbf{x} + b = \sum_{i=1}^{n} w_i x_i + b, \qquad a = f(z).
 \end{equation}
 La suma ponderada $z$ define un hiperplano en el espacio de entradas. Por ello, una única neurona solo puede separar clases que sean linealmente separables, limitación que \citet{minsky1969} formalizaron con el ejemplo de la compuerta XOR. Para XOR, una neurona con salida $a = f(w_1x_1 + w_2x_2 + b)$ y umbral en $z=0$ necesitaría simultáneamente $b<0$ (para $(0,0)\mapsto 0$), $w_1+b>0$ y $w_2+b>0$ (para $(1,0)$ y $(0,1)\mapsto 1$) y $w_1+w_2+b<0$ (para $(1,1)\mapsto 0$). Sumando las dos desigualdades intermedias se obtiene $w_1+w_2+2b>0$, es decir, $w_1+w_2+b>-b>0$, lo que contradice la última condición. La contradicción demuestra que ningún conjunto de parámetros resuelve el problema con una sola neurona, resultado que se observa experimentalmente en la Sección~\ref{sec:exp2}.
 
+La Figura~\ref{fig:neurona-anatomia} resume la anatomía completa de la neurona: cada entrada $x_i$ llega multiplicada por su peso $w_i$, la unidad de suma agrega el sesgo $b$ y la función de activación produce la salida $\hat{y}$. Este es exactamente el diagrama con el que el equipo explica el modelo al público en la feria: no hay ningún ingrediente oculto detrás de las flechas.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figuras/fig_neurona_anatomia.png}
+\caption{Anatomía de la neurona artificial: entradas, pesos, sesgo, suma ponderada y activación}
+\label{fig:neurona-anatomia}
+\fuente{Elaboración propia, a partir del modelo de la Ecuación~\eqref{eq:neurona}.}
+\end{figure}
+
 \section{Funciones de activación}
 Las funciones de activación introducen no linealidad; sin ellas, la composición de varias capas seguiría siendo una transformación lineal, pues $\mathbf{W}_2(\mathbf{W}_1\mathbf{x}+\mathbf{b}_1)+\mathbf{b}_2 = (\mathbf{W}_2\mathbf{W}_1)\mathbf{x} + (\mathbf{W}_2\mathbf{b}_1+\mathbf{b}_2)$ \citep{goodfellow2016}. La Figura~\ref{fig:activaciones} muestra las dos funciones no lineales implementadas y sus derivadas.
 
 \begin{figure}[!htbp]
 \caption{Funciones de activación Sigmoid y ReLU con sus derivadas}\label{fig:activaciones}
-\centering\includegraphics[width=\textwidth]{figuras/fig01_activaciones.png}
+\centering\includegraphics[width=0.88\textwidth]{figuras/fig01_activaciones.png}
 \fuente{(a) Sigmoid y su derivada, con máximo $0.25$ en $z=0$. (b) ReLU y su derivada escalón. Curvas trazadas con las Ecuaciones~\eqref{eq:sigmoid} y~\eqref{eq:relu}, idénticas a las implementadas en \texttt{src/neural/activation.rs} del repositorio oficial (y en \texttt{src/nn/activation.rs} del motor complementario).}
 \end{figure}
 
@@ -83,7 +93,7 @@ Una red multicapa (\emph{multilayer perceptron}) organiza las neuronas en $L$ ca
 \end{equation}
 Aplicando esta fórmula, la red 2-4-1 del Experimento~2 tiene $4\cdot(2+1) + 1\cdot(4+1) = 17$ parámetros, y la red 25-10-5 del Experimento~3 tiene $10\cdot 26 + 5\cdot 11 = 315$. El teorema de aproximación universal garantiza que una red con una sola capa oculta y un número suficiente de neuronas con activación sigmoidal puede aproximar cualquier función continua en un dominio compacto con precisión arbitraria \citep{cybenko1989,hornik1989}. El teorema asegura la existencia de los parámetros, pero no indica cómo encontrarlos; esa tarea corresponde al algoritmo de entrenamiento.
 
-\section{Retropropagación del error}
+\section{Retropropagación del error}\label{sec:backprop}
 La retropropagación (\emph{backpropagation}) calcula eficientemente el gradiente de la pérdida respecto a todos los parámetros aplicando la regla de la cadena desde la salida hacia la entrada \citep{rumelhart1986}. Se define el error local de la capa $l$ como $\boldsymbol{\delta}^{(l)} = \partial\mathcal{L}/\partial\mathbf{z}^{(l)}$, es decir, la sensibilidad de la pérdida respecto a la suma ponderada de cada neurona.
 
 \subsection{Regla de la cadena}
@@ -115,6 +125,16 @@ El descenso de gradiente actualiza cada parámetro en dirección opuesta al grad
 \end{equation}
 La justificación proviene de la aproximación de Taylor de primer orden: para un desplazamiento pequeño $\Delta\boldsymbol{\theta} = -\alpha\nabla\mathcal{L}$, se tiene $\mathcal{L}(\boldsymbol{\theta}+\Delta\boldsymbol{\theta}) \approx \mathcal{L}(\boldsymbol{\theta}) - \alpha\lVert\nabla\mathcal{L}\rVert^2 \le \mathcal{L}(\boldsymbol{\theta})$. En la variante por lote completo, utilizada por el repositorio oficial, los gradientes de todas las muestras se acumulan y los parámetros se actualizan una vez por época; en la variante estocástica (SGD), utilizada por el motor complementario, la actualización se realiza después de cada muestra, lo que introduce ruido en la trayectoria pero permite avanzar sin recorrer todo el conjunto de datos \citep{bottou2010}. Una tasa $\alpha$ muy pequeña produce un aprendizaje extremadamente lento; una tasa excesiva provoca oscilaciones, divergencia o saturación de las neuronas \citep{ruder2016}. Este comportamiento se verifica experimentalmente en la Sección~\ref{sec:exp2}.
 
+La Figura~\ref{fig:ciclo-aprendizaje} integra las piezas del capítulo en el ciclo completo de aprendizaje utilizado por todos los experimentos del proyecto: los datos entran a la red, la red predice, se calcula el error con la función de pérdida y el descenso de gradiente ajusta los pesos; el ciclo se repite hasta que el error converge. La regla de la cadena de la Sección~\ref{sec:backprop} es la herramienta que permite propagar ese error desde la salida hasta cada peso.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figuras/fig_ciclo_aprendizaje.png}
+\caption{Ciclo de aprendizaje en cinco pasos: datos, red, predicción, error y ajuste de pesos}
+\label{fig:ciclo-aprendizaje}
+\fuente{Elaboración propia, según la explicación didáctica del líder del equipo en el video del proyecto (\texttt{referencias/insumos\_v2/neural\_network.mp4}).}
+\end{figure}
+
 \section{Inicialización de pesos}
 Si todos los pesos se inicializan con el mismo valor, las neuronas de una capa reciben gradientes idénticos y nunca se diferencian, problema conocido como simetría. Si se inicializan con valores demasiado grandes, las neuronas Sigmoid se saturan desde el inicio; si son demasiado pequeños, la señal se atenúa al atravesar las capas. Por ello se emplea inicialización aleatoria uniforme en $[-\ell,\ell]$ con la regla de \citet{glorot2010} para Sigmoid y lineal, y la de \citet{he2015} para ReLU:
 \begin{equation}
@@ -144,7 +164,7 @@ El modelo de propiedad (\emph{ownership}) establece que cada valor tiene un úni
 
 \begin{figure}[!htbp]
 \caption{Modelo de memoria, propiedad y préstamos en el motor}\label{fig:memoria}
-\centering\includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{figuras/diag04_memoria_rust.png}
+\centering\includegraphics[width=0.88\textwidth,height=0.55\textheight,keepaspectratio]{figuras/diag04_memoria_rust.png}
 \fuente{La pila contiene las estructuras de control y el montón los arreglos de datos de cada capa. Diagrama editable: \texttt{diagramas/04\_memoria\_ownership\_rust.drawio}.}
 \end{figure}
 

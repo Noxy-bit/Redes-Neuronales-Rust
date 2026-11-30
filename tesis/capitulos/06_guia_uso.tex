@@ -75,15 +75,15 @@ Archivo & Contenido \\
 \texttt{booleano.csv}, \texttt{booleano\_predicciones.csv} & Gradientes y parámetros por época; probabilidades finales \\
 \texttt{vocales.csv}, \texttt{vocales\_predicciones.csv} & Probabilidad de cada vocal y cambio máximo por informe; predicciones finales \\
 \texttt{vocal\_a.csv} & Probabilidades asignadas al evaluar la vocal A \\
-\texttt{cargo\_test.txt}, \texttt{cargo\_clippy.txt} & Salida completa de las pruebas y del análisis estático \\
-\texttt{resumen.csv} & Métricas finales, tiempos, advertencias y tamaño del binario \\
+\texttt{cargo\_test.txt} & Salida completa de \texttt{cargo test} \\
+\texttt{resumen.csv} & Métricas finales, tiempos de ejecución y tamaño del binario \\
 \bottomrule
 \end{tabularx}
 \fuente{Directorio \path{resultados/oficial/}. Auditoría completa en \path{docs/auditoria_repo_oficial.md}.}
 \end{table}
 
 \section{Verificación y motor complementario}
-En el repositorio oficial, \texttt{cargo test} compila el proyecto y ejecuta \OfPruebas{} pruebas, y \texttt{cargo clippy} informa \OfClippyErr{} error (\texttt{modulo\_one}, en \texttt{vowels.rs}, porque \texttt{REPORT\_EVERY} vale 1) y \OfClippyWarn{} advertencias, en su mayoría código definido pero aún no utilizado. La verificación automatizada de las ecuaciones se realiza con el motor complementario, que se obtiene y ejecuta como sigue.
+En el repositorio oficial, \texttt{cargo test} compila el proyecto y no define pruebas propias, por lo que la verificación automatizada se realiza con dos complementos elaborados por el equipo. El primero es la \textbf{propuesta de limpieza} del repositorio oficial, incluida en \path{propuesta_pr_oficial/}: elimina la dependencia externa \texttt{rand} (el motor queda con cero librerías externas, solo \texttt{std}), corrige el informe de progreso por época del experimento de vocales, reorganiza el crate como biblioteca más binario e incorpora 30 pruebas unitarias y de integración ---todas aprobadas--- que validan \texttt{Matrix}, \texttt{Vector}, \texttt{Neuron}, \texttt{Layer}, \texttt{Network}, las activaciones, la pérdida, los gradientes y la convergencia real de los tres experimentos. El resumen listo para enviar como \emph{pull request} al repositorio oficial está en \path{propuesta_pr_oficial/PR_DESCRIPCION.md}. El segundo complemento es el motor extendido del equipo, que se obtiene y ejecuta como sigue.
 
 \begin{lstlisting}[language={},numbers=none,caption={Pruebas y experimentos del motor complementario},label=cod:pruebas]
 git clone https://github.com/Noxy-bit/Redes-Neuronales-Rust.git

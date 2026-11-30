@@ -5,8 +5,8 @@ A partir de las limitaciones identificadas se formulan recomendaciones técnicas
 Estas extensiones conservan el principio de implementación desde cero.
 
 \begin{enumerate}[leftmargin=2em,itemsep=1pt]
-\item Añadir pruebas automatizadas al repositorio oficial, empezando por las operaciones de \texttt{Vector}, \texttt{MSE} y \texttt{Gradient}, y adaptar del motor complementario las pruebas de \emph{gradient checking}.
-\item Corregir el error \texttt{clippy::modulo\_one} y eliminar o utilizar el código que hoy genera advertencias, como \texttt{Matrix}, \texttt{Network} y las funciones \texttt{random}.
+\item Integrar al repositorio oficial la propuesta de limpieza preparada por el equipo en \path{propuesta_pr_oficial/}: elimina la dependencia externa \texttt{rand} (cero librerías externas, solo \texttt{std}), corrige el informe de progreso del experimento de vocales, reorganiza el crate como biblioteca más binario y añade 30 pruebas automatizadas que validan cada componente; el resumen para el \emph{pull request} está en \path{propuesta_pr_oficial/PR_DESCRIPCION.md}.
+\item Mantener la regla de separación núcleo-experimentos al crecer: los nuevos experimentos (números 0--9, patrones, operaciones) deben preparar sus datos en el módulo \texttt{experiments} sin que el núcleo conozca qué experimento se ejecuta.
 \item Incorporar al repositorio oficial la retropropagación multicapa del motor complementario y un experimento XOR que justifique las capas ocultas.
 \item Ampliar el experimento de vocales con variantes ruidosas y un conjunto de prueba separado, a matrices de mayor resolución o a todo el alfabeto.
 \item Exportar los resultados de cada experimento a CSV directamente desde el programa y ofrecer una opción para desactivar las pausas de la demostración.

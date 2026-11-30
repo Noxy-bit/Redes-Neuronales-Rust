@@ -25,6 +25,21 @@ NODOS = {"entrada": ([(150, 150), (150, 225), (150, 300)], "#00D4FF"),
          "salida": ([(350, 185), (350, 265)], "#C084FC")}
 
 
+
+def ferris(cx, cy, ancho, color="#F97316"):
+    """Silueta vectorial minimalista de Ferris, el cangrejo de Rust: sello de originalidad del equipo."""
+    k = ancho / 100.0
+    return (f'<g transform="translate({cx - 50*k:.2f} {cy - 50*k:.2f}) scale({k:.4f})" fill="{color}">'
+            '<path fill-rule="evenodd" d="M8,32 A9,9 0 1 1 26,32 A9,9 0 1 1 8,32 Z M17,32 L13.6,19.4 L4.4,28.6 Z"/>'
+            '<path fill-rule="evenodd" d="M74,32 A9,9 0 1 1 92,32 A9,9 0 1 1 74,32 Z M83,32 L86.4,19.4 L95.6,28.6 Z"/>'
+            '<ellipse cx="50" cy="62" rx="26" ry="15"/>'
+            '<circle cx="40" cy="38" r="4.2"/><circle cx="60" cy="38" r="4.2"/>'
+            f'<g fill="none" stroke="{color}" stroke-linecap="round">'
+            '<path d="M42,52 L40,40 M58,52 L60,40" stroke-width="3.5"/>'
+            '<path d="M30,58 L14,54 M28,64 L10,64 M30,70 L14,76 M70,58 L86,54 M72,64 L90,64 M70,70 L86,76" stroke-width="4"/>'
+            '</g></g>')
+
+
 def emblema(tema="oscuro", texto=True):
     claro = tema == "claro"
     fondo = ('<radialGradient id="gF" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#FFFFFF"/>'
@@ -62,7 +77,7 @@ def emblema(tema="oscuro", texto=True):
     if texto:
         s.append(f'<text x="250" y="436" text-anchor="middle" font-family="Orbitron" font-weight="900" '
                  f'font-size="104" fill="{"#0F1736" if claro else "#FFFFFF"}" letter-spacing="6">RN</text>')
-    s.append(f'<circle cx="414" cy="{378 - dy * 0.6:.0f}" r="7" fill="#F97316"/>')
+    s.append(ferris(414, 378 - dy * 0.6, 30))
     s.append("</g></svg>\n")
     sufijo = f"{tema[0]}{'t' if texto else 'p'}"
     svg = "".join(s)
@@ -114,7 +129,7 @@ GEOMETRIA = [("Nodos 3 → 4 → 2", "Red multicapa real: entrada, capa oculta y
              ("Degradado cian → púrpura", "Dirección de la propagación hacia adelante, de los datos a la predicción."),
              ("Anillo punteado", "Épocas: el entrenamiento repite el ciclo forward → backward → update."),
              ("Órbita inclinada", "Trayectoria del descenso de gradiente que converge al mínimo de la pérdida."),
-             ("Punto naranja", "La red está implementada desde cero en Rust estándar (std)."),
+             ("Cangrejo Ferris naranja", "Ferris, la mascota de Rust: la red está implementada desde cero en Rust estándar (std), sin librerías externas."),
              ("Círculo cerrado", "Sistema autocontenido y abierto: sin librerías externas de ML.")]
 
 

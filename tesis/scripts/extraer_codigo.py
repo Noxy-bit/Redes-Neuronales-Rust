@@ -35,9 +35,9 @@ EXTRACTOS = {
 OF = "repo_oficial/neural-network/src/"
 EXTRACTOS.update({  # repositorio oficial lanorrron/neural-network
     "of_activacion": (OF + "neural/activation.rs", "impl Activacion"),
-    "of_mse": (OF + "learning/loss.rs", "impl MSE"),
+    "of_mse": (OF + "learning/loss.rs", "pub fn calculate"),
     "of_gradient": (OF + "learning/gradient.rs", "impl Gradient"),
-    "of_optimizer": (OF + "learning/optimizer.rs", "impl GradientDescent"),
+    "of_optimizer": (OF + "learning/optimizer.rs", "pub fn update_weights"),
     "of_neuron_struct": (OF + "neural/neuron.rs", "pub struct Neuron"),
     "of_neuron": (OF + "neural/neuron.rs", "pub fn forward("),
     "of_layer": (OF + "neural/layer.rs", "pub fn forward("),

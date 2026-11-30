@@ -183,6 +183,7 @@ def css_credencial():
   color:var(--cian);border:.35mm solid rgba(0,212,255,.75);border-radius:4mm}}
 .pie{{position:absolute;bottom:0;left:0;right:0;text-align:center;font-weight:700;font-size:6.2pt;letter-spacing:.24em;color:var(--gris2)}}
 .pie b{{color:var(--rust);font-weight:800}}
+.pie .ferris{{width:4.6mm;height:4.6mm;vertical-align:-1.1mm;margin-left:.8mm}}
 .cred.reverso .caja{{justify-content:flex-start}}
 .cta{{margin-top:4mm;font-weight:700;font-size:6.6pt;letter-spacing:.22em;color:var(--cian)}}
 .qr-caja{{margin-top:3mm;width:50mm;height:50mm;background:#fff;border-radius:3.5mm;padding:2.5mm}}
@@ -204,7 +205,7 @@ def cred_frente(nombre, apellido, rol, emblema):
   {emblema}
   <div class="nombre">{nombre}<br>{apellido}</div>
   <div class="rol">{rol.upper()}</div>
-  <div class="pie">REDES NEURONALES EN <b>RUST</b></div>
+  <div class="pie">REDES NEURONALES EN RUST&nbsp;{ICONO_FERRIS}</div>
 </div></div>"""
 
 
@@ -305,6 +306,7 @@ def svg_red_clara():
 </svg>"""
 
 
+ICONO_FERRIS = """<svg viewBox="0 0 100 100" class="ferris"><g fill="#F97316"><path fill-rule="evenodd" d="M8,32 A9,9 0 1 1 26,32 A9,9 0 1 1 8,32 Z M17,32 L13.6,19.4 L4.4,28.6 Z"/><path fill-rule="evenodd" d="M74,32 A9,9 0 1 1 92,32 A9,9 0 1 1 74,32 Z M83,32 L86.4,19.4 L95.6,28.6 Z"/><ellipse cx="50" cy="62" rx="26" ry="15"/><circle cx="40" cy="38" r="4.2"/><circle cx="60" cy="38" r="4.2"/></g><g fill="none" stroke="#F97316" stroke-linecap="round"><path d="M42,52 L40,40 M58,52 L60,40" stroke-width="3.5"/><path d="M30,58 L14,54 M28,64 L10,64 M30,70 L14,76 M70,58 L86,54 M72,64 L90,64 M70,70 L86,76" stroke-width="4"/></g></svg>"""
 ICONO_ESCUDO = """<svg viewBox="0 0 48 48" class="ico"><path d="M24 4 L40 10 V23 C40 33 33 40 24 44 C15 40 8 33 8 23 V10 Z"
  fill="none" stroke="#F97316" stroke-width="3.6" stroke-linejoin="round"/><path d="M16 24 L22 30 L33 18" fill="none"
  stroke="#F97316" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>"""
@@ -399,7 +401,7 @@ def triptico(m):
 <div class="panel izq"><div class="caja" data-nombre="solapa" data-panel="Solapa">
   <div class="ceja">RUST PURO</div>
   <div class="h2">¿Por qué en<br>Rust puro?</div><div class="barra"></div>
-  <div class="punto"><span class="cifra c-cian">{m['crates']}</span><span class="que">librerías de ML</span>
+  <div class="punto"><span class="cifra c-cian">{m['crates']}</span><span class="que">librerías externas · Rust puro</span>
     <span class="det">Álgebra lineal propia, escrita desde cero.</span></div>
   <div class="punto"><span class="cifra c-pur">{m['kib']}&nbsp;KiB</span><span class="que">binario completo</span>
     <span class="det">Compilado en modo <i>release</i>.</span></div>
@@ -458,7 +460,7 @@ def triptico(m):
   <div class="kpi" style="--c:var(--purpura)"><span class="v">{m['bool']}</span><span class="l"><b>Booleano</b>0 falso · 1 verdadero</span></div>
   <div class="kpi" style="--c:var(--rust)"><span class="v">{m['voc']}</span><span class="l"><b>Vocales</b>patrones 5×5</span></div>
   </div>
-  <div class="tiempo"><span class="v">{m['ms']}&#8239;ms</span><span>entrena las vocales durante {m['ms_epocas']} épocas</span></div>
+  <div class="tiempo"><span class="v">{m['ms']}&#8239;ms</span><span>entrena las vocales durante {m['ms_epocas']} épocas · 0 librerías externas</span></div>
 </div></div>
 </section>"""
     css = css_base(D_TRIP) + css_triptico()

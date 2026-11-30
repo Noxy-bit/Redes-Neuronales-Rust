@@ -37,7 +37,6 @@
 
 \input{config_caratula}
 \input{generado/resultados}
-\input{generado/anexo_codigo_macros}
 
 % Control editorial: sin viudas ni huérfanas, títulos protegidos contra el pie de página
 \widowpenalty=10000
@@ -59,7 +58,7 @@
 \titlespacing*{\section}{0pt}{14pt}{6pt}
 \titlespacing*{\subsection}{0pt}{10pt}{4pt}
 \setcounter{secnumdepth}{3}
-\setcounter{tocdepth}{2}
+\setcounter{tocdepth}{1}
 
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small Redes Neuronales desde Cero en Rust}
@@ -73,12 +72,19 @@
 \lstdefinelanguage{Rust}{morekeywords={fn,let,mut,pub,struct,enum,impl,trait,for,in,if,else,match,return,use,mod,self,Self,where,const,as,ref,while,loop,break,continue,crate,super,dyn,type,Some,None,Ok,Err},
   sensitive=true,morecomment=[l]{//},morestring=[b]"}
 \lstdefinelanguage{TOML}{morecomment=[l]{\#},morestring=[b]"}
-\lstset{language=Rust,basicstyle=\ttfamily\small\linespread{1}\selectfont,numbers=left,numberstyle=\tiny\color{gris},
+\lstset{language=Rust,basicstyle=\ttfamily\footnotesize\linespread{1}\selectfont,numbers=left,numberstyle=\tiny\color{gris},
   keywordstyle=\bfseries,commentstyle=\color{gris}\itshape,stringstyle=\color{black},
   frame=lines,rulecolor=\color{gris},breaklines=true,columns=fullflexible,
   postbreak=\mbox{\textcolor{gris}{$\hookrightarrow$}\space},
-  keepspaces=true,showstringspaces=false,xleftmargin=1.8em,framexleftmargin=1.8em,aboveskip=8pt,belowskip=8pt,
+  keepspaces=true,showstringspaces=false,xleftmargin=1.8em,framexleftmargin=1.8em,aboveskip=5pt,belowskip=5pt,
   literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {¿}{{?`}}1 {¡}{{!`}}1 {·}{{$\cdot$}}1 {×}{{$\times$}}1 {α}{{$\alpha$}}1 {δ}{{$\delta$}}1 {σ}{{$\sigma$}}1 {ε}{{$\varepsilon$}}1 {⊙}{{$\odot$}}1 {ᵀ}{{$^T$}}1 {≫}{{$\gg$}}1 {→}{{$\to$}}1 {←}{{$\leftarrow$}}1 {≤}{{$\le$}}1 {≥}{{$\ge$}}1 {≈}{{$\approx$}}1 {∂}{{$\partial$}}1 {∑}{{$\Sigma$}}1 {—}{{---}}1 {–}{{--}}1 {ℝ}{{$\mathbb{R}$}}1 {²}{{$^2$}}1 {⁻}{{$^-$}}1 {¹}{{$^1$}}1 {∈}{{$\in$}}1 {θ}{{$\theta$}}1 {η}{{$\eta$}}1 {λ}{{$\lambda$}}1 {∇}{{$\nabla$}}1 {°}{{$^\circ$}}1 {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1 {…}{{\dots}}1}
+% Compresión editorial de floats y separaciones (márgenes y tipografía intactos)
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 3pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{2pt}
+
 \renewcommand{\lstlistingname}{Código}
 \renewcommand{\lstlistlistingname}{Lista de Códigos}
 \renewcommand{\bibname}{Bibliografía}

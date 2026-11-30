@@ -5,25 +5,22 @@ Este capítulo presenta, en primer lugar, la implementación y los resultados de
 La implementación traduce las ecuaciones del Capítulo~\ref{cap:marco} en funciones breves sobre números \texttt{f32}. Esta sección recorre los componentes en el orden en que intervienen durante el entrenamiento.
 
 \subsection{Neurona, capa y red}
-La neurona (Código~\ref{cod:of-neuron}) calcula la suma ponderada de la Ecuación~\eqref{eq:neurona} mediante el producto punto de \texttt{Vector} y comprueba con \texttt{assert\_eq!} que las dimensiones coincidan. La capa (Código~\ref{cod:of-layer}) aplica cada neurona a la misma entrada y reúne las salidas en un nuevo vector; la red (Código~\ref{cod:of-network}) encadena las capas. La activación no forma parte de la neurona: cada experimento la aplica sobre la salida lineal $z$.
+La neurona (Código~\ref{cod:of-neuron}) calcula la suma ponderada de la Ecuación~\eqref{eq:neurona} mediante el producto punto de \texttt{Vector} y comprueba con \texttt{assert\_eq!} que las dimensiones coincidan. La capa aplica cada neurona a la misma entrada y reúne las salidas en un nuevo vector, y la red encadena las capas; ambas son bucles directos sobre esa misma operación. La activación no forma parte de la neurona: cada experimento la aplica sobre la salida lineal $z$.
 
 \lstinputlisting[caption={Propagación de una neurona (\texttt{src/neural/neuron.rs})},label=cod:of-neuron]{generado/codigo/of_neuron.rs}
-\needspace{8\baselineskip}\lstinputlisting[caption={Propagación de una capa (\texttt{src/neural/layer.rs})},label=cod:of-layer]{generado/codigo/of_layer.rs}
-\lstinputlisting[caption={Propagación de la red (\texttt{src/neural/network.rs})},label=cod:of-network]{generado/codigo/of_network.rs}
 
 \subsection{Activaciones, pérdida, gradiente y optimizador}
 El Código~\ref{cod:of-activacion} implementa Sigmoid y ReLU según las Ecuaciones~\eqref{eq:sigmoid} y~\eqref{eq:relu}. El Código~\ref{cod:of-mse} implementa el MSE y su derivada (Ecuación~\eqref{eq:mse}); el Código~\ref{cod:of-gradient} convierte el error de una salida en los gradientes de sus pesos y de su bias, y el Código~\ref{cod:of-optimizer} aplica la regla de descenso de gradiente de la Ecuación~\eqref{eq:gd}.
 
 \lstinputlisting[caption={Funciones de activación (\texttt{src/neural/activation.rs})},label=cod:of-activacion]{generado/codigo/of_activacion.rs}
-\lstinputlisting[caption={Error cuadrático medio y su derivada (\texttt{src/learning/loss.rs})},label=cod:of-mse]{generado/codigo/of_mse.rs}
+\lstinputlisting[caption={Cálculo del error cuadrático medio (\texttt{src/learning/loss.rs})},label=cod:of-mse]{generado/codigo/of_mse.rs}
 \needspace{8\baselineskip}\lstinputlisting[caption={Gradientes de pesos y bias (\texttt{src/learning/gradient.rs})},label=cod:of-gradient]{generado/codigo/of_gradient.rs}
 \lstinputlisting[caption={Descenso de gradiente (\texttt{src/learning/optimizer.rs})},label=cod:of-optimizer]{generado/codigo/of_optimizer.rs}
 
 \subsection{Softmax y decisión multiclase}
-El experimento de vocales convierte las cinco salidas lineales en probabilidades con la función softmax de la Ecuación~\eqref{eq:softmax} (Código~\ref{cod:of-softmax}). Antes de exponenciar se resta el máximo, lo que no altera el resultado pero evita desbordamientos. La clase reconocida es la de mayor probabilidad (Código~\ref{cod:of-argmax}).
+El experimento de vocales convierte las cinco salidas lineales en probabilidades con la función softmax de la Ecuación~\eqref{eq:softmax} (Código~\ref{cod:of-softmax}). Antes de exponenciar se resta el máximo, lo que no altera el resultado pero evita desbordamientos. La clase reconocida es la de mayor probabilidad mediante el \emph{argmax} del Código~\ref{cod:argmax}.
 
 \lstinputlisting[caption={Softmax numéricamente estable (\texttt{src/experiments/vowels.rs})},label=cod:of-softmax]{generado/codigo/of_softmax.rs}
-\lstinputlisting[caption={Índice de la probabilidad máxima (\texttt{src/experiments/vowels.rs})},label=cod:of-argmax]{generado/codigo/of_argmax.rs}
 
 \section{Experimento oficial 1: aprender $y=2x$}\label{sec:of-lineal}
 Una neurona lineal con peso y bias iniciales en cero aprende la relación $y=2x$ a partir de \OfLinN{} muestras ($x\in\{1,2,3,4,7,8\}$), con $\alpha=\OfLinAlpha$ y pérdida MSE. En cada época se acumula el gradiente de todas las muestras y se actualizan los parámetros una sola vez (descenso de gradiente por lote completo, Código~\ref{cod:of-lin}); el entrenamiento se detiene cuando el MSE es menor o igual que $10^{-12}$ o al llegar a 10\,000 épocas.
@@ -47,7 +44,7 @@ La meta se alcanzó en la época \OfLinEpocas{}: el MSE descendió de \OfLinMseI
 
 \begin{figure}[!htbp]
 \caption{Pérdida y parámetros del experimento oficial $y=2x$}\label{fig:of-lineal}
-\centering\includegraphics[width=\textwidth]{figuras/fig12_oficial_lineal.png}
+\centering\includegraphics[width=0.86\textwidth]{figuras/fig12_oficial_lineal.png}
 \fuente{(a) MSE en escala logarítmica con la meta de $10^{-12}$. (b) Peso y bias. Fuente: \path{resultados/oficial/lineal.csv}.}
 \end{figure}
 
@@ -88,14 +85,22 @@ Al final, $w=\OfBoolW$ y $b=\OfBoolB$; la probabilidad de verdadero es \OfBoolPc
 
 \begin{figure}[!htbp]
 \caption{Parámetros y probabilidades del experimento oficial booleano}\label{fig:of-bool}
-\centering\includegraphics[width=\textwidth]{figuras/fig13_oficial_booleano.png}
+\centering\includegraphics[width=0.86\textwidth]{figuras/fig13_oficial_booleano.png}
 \fuente{Fuente: \path{resultados/oficial/booleano.csv}.}
 \end{figure}
 
 En la primera época el bias no cambia: con parámetros nulos ambas probabilidades valen $0.5$ y los errores $(0.5-0)$ y $(0.5-1)$ se cancelan. A partir de allí el peso crece y el bias se vuelve negativo, separando las dos probabilidades del umbral. Como el problema es linealmente separable, una sola neurona basta; el problema XOR, que no lo es, se analiza con el motor complementario en la Sección~\ref{sec:exp2}.
 
 \section{Experimento oficial 3: reconocimiento de vocales}\label{sec:of-voc}
-Cada vocal se dibuja como una cuadrícula binaria de $5\times5$ (Figura~\ref{fig:of-voc}a) y se aplana en 25 entradas. Una capa de cinco neuronas, una por vocal, produce cinco puntuaciones que softmax convierte en probabilidades; la salida esperada es un vector \emph{one-hot}. El entrenamiento usa \OfVocEpocas{} épocas, $\alpha=\OfVocAlpha$ y descenso de gradiente por lote completo: el Código~\ref{cod:of-voc} acumula los gradientes de las cinco muestras y el Código~\ref{cod:of-vocupd} actualiza las neuronas.
+Cada vocal se dibuja como una cuadrícula binaria de $5\times5$ (Figura~\ref{fig:of-voc}a) y se aplana en 25 entradas. Una capa de cinco neuronas, una por vocal, produce cinco puntuaciones que softmax convierte en probabilidades; la salida esperada es un vector \emph{one-hot}. El entrenamiento usa \OfVocEpocas{} épocas, $\alpha=\OfVocAlpha$ y descenso de gradiente por lote completo: el Código~\ref{cod:of-voc} acumula los gradientes de las cinco muestras y el Código~\ref{cod:of-vocupd} actualiza las neuronas. La Figura~\ref{fig:flujo-vocal} muestra el recorrido completo de la vocal A: la cuadrícula de $5\times5$ píxeles se aplana en el vector de entrada, cada neurona calcula su puntuación y softmax las convierte en probabilidades; el gradiente $(p-y)$ ajusta los pesos en cada época hasta que la clase correcta concentra casi toda la probabilidad.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figuras/fig_flujo_vocal.png}
+\caption{Flujo de una vocal $5\times5$ a través de la red: vector de entrada, puntuaciones de la capa y probabilidades softmax}
+\label{fig:flujo-vocal}
+\fuente{Elaboración propia. Probabilidades reales del experimento oficial: \path{resultados/oficial/vocal_a.csv}.}
+\end{figure}
 
 \lstinputlisting[caption={Acumulación de gradientes con softmax (\texttt{src/experiments/vowels.rs})},label=cod:of-voc]{generado/codigo/of_voc_muestras.rs}
 \lstinputlisting[caption={Actualización de las cinco neuronas (\texttt{src/experiments/vowels.rs})},label=cod:of-vocupd]{generado/codigo/of_voc_update.rs}
@@ -117,7 +122,7 @@ Vocal & Ép. 1 & Ép. 10 & Ép. 50 & Ép. 100 & Ép. 500 & Reconocida & Confianz
 
 \begin{figure}[!htbp]
 \caption{Patrones, probabilidades y convergencia del experimento oficial de vocales}\label{fig:of-voc}
-\centering\includegraphics[width=\textwidth]{figuras/fig14_oficial_vocales.png}
+\centering\includegraphics[width=0.86\textwidth]{figuras/fig14_oficial_vocales.png}
 \fuente{(c) Mayor cambio absoluto aplicado a un peso o bias en cada época. Fuente: \path{resultados/oficial/vocales.csv}.}
 \end{figure}
 
@@ -143,7 +148,7 @@ Experimento & Orden & Pared (s) & Cómputo sin pausas (ms) \\
 El repositorio oficial no define pruebas automatizadas ni entrena redes con capas ocultas. El motor extendido, escrito por el equipo en la etapa previa con la misma base matemática, cubre esos aspectos: implementa la retropropagación multicapa (Ecuaciones~\eqref{eq:deltaL}--\eqref{eq:gradW}) en \texttt{f64}, valida los gradientes con 52 pruebas automatizadas, resuelve XOR, evalúa las vocales con ruido y mide tiempos de entrenamiento e inferencia. Sus resultados no sustituyen a los del repositorio oficial: verifican de forma independiente las ecuaciones que este utiliza y muestran hasta dónde puede extenderse.
 
 \subsection{Resultados de verificación}
-La suite de pruebas cuenta con 52 pruebas automatizadas (51 en la biblioteca y 1 en la CLI), todas aprobadas. Incluyen valores calculados a mano, errores de dimensión, propiedades matemáticas, determinismo del PRNG, convergencia real de $y=2x$ y XOR, y verificación numérica de gradientes según la Ecuación~\eqref{eq:gradcheck} sobre redes 2-4-1, 3-5-4-2 y 25-10-5. Adicionalmente, \texttt{cargo clippy --all-targets} no reporta advertencias. La salida completa de ambas herramientas se reproduce en el Anexo~\ref{anx:tests}.
+La suite de pruebas cuenta con 52 pruebas automatizadas (51 en la biblioteca y 1 en la CLI), todas aprobadas. Incluyen valores calculados a mano, errores de dimensión, propiedades matemáticas, determinismo del PRNG, convergencia real de $y=2x$ y XOR, y verificación numérica de gradientes según la Ecuación~\eqref{eq:gradcheck} sobre redes 2-4-1, 3-5-4-2 y 25-10-5. La salida completa de las pruebas se reproduce en el Anexo~\ref{anx:tests}. Adicionalmente, la propuesta de limpieza del repositorio oficial incluida en este proyecto (\path{propuesta_pr_oficial/}) incorpora 30 pruebas unitarias y de integración que validan directamente sus componentes ---\texttt{Matrix}, \texttt{Vector}, \texttt{Network}, activaciones, pérdida, gradientes y la convergencia de los tres experimentos---, todas aprobadas.
 
 \subsection{Prueba de escritorio}\label{sec:escritorio}
 La prueba de escritorio registra cada operación de las primeras iteraciones del entrenamiento y permite verificar con calculadora que el código ejecuta exactamente las fórmulas del marco teórico. Para la neurona lineal de $y=2x$ ($\alpha = 0.01$), la primera iteración con $x=1$, $y=2$ y parámetros iniciales $w_0 = \EunoPesoIni$, $b_0 = 0$ es:
@@ -170,24 +175,11 @@ It. & $x$ & $y$ & $w$ & $b$ & $z$ & $e$ & $\partial\mathcal{L}/\partial w$ & $w'
 
 \begin{figure}[!htbp]
 \caption{Evolución de los parámetros durante la prueba de escritorio}\label{fig:escritorio}
-\centering\includegraphics[width=\textwidth]{figuras/fig11_prueba_escritorio.png}
+\centering\includegraphics[width=0.86\textwidth]{figuras/fig11_prueba_escritorio.png}
 \fuente{Valores de la traza registrada por el binario en \path{resultados/prueba_escritorio.csv}.}
 \end{figure}
 
-La traza también incluye las primeras iteraciones de una red \PeXorEsc{} y contiene \PeFilas{} filas en total. La Tabla~\ref{tab:escritorio-xor} muestra las dos primeras iteraciones de esa red. En la primera iteración, la entrada $(0,0)$ anula las sumas ponderadas de la capa oculta, cuyas neuronas producen exactamente $\sigma(0)=0.5$; por ello sus gradientes de pesos son nulos y solo se actualizan los sesgos, comportamiento que coincide con la Ecuación~\eqref{eq:gradW}, pues $\partial\mathcal{L}/\partial w_{ji} = \delta_j\,x_i = 0$ cuando $x_i=0$.
-
-\begin{table}[!htbp]
-\caption{Prueba de escritorio de la red XOR 2-2-1 (dos primeras iteraciones)}\label{tab:escritorio-xor}
-\footnotesize\setlength{\tabcolsep}{3.5pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rlrrrrrrrr@{}}
-\toprule
-It. & Entrada & $y$ & Capa & Neurona & $z$ & $a$ & $\delta$ & $b$ & $b'$ \\
-\midrule
-\TablaEscritorioXor
-\bottomrule
-\end{tabular*}
-\fuente{Capa 1: oculta; capa 2: salida. $\alpha = 0.5$. Fuente: \path{resultados/prueba_escritorio.csv}.}
-\end{table}
+La traza también registra las primeras iteraciones de una red \PeXorEsc{} (\PeFilas{} filas en total). En la primera iteración, la entrada $(0,0)$ anula las sumas ponderadas de la capa oculta, cuyas neuronas producen exactamente $\sigma(0)=0.5$; por ello sus gradientes de pesos son nulos y solo se actualizan los sesgos, comportamiento que coincide con la Ecuación~\eqref{eq:gradW}, pues $\partial\mathcal{L}/\partial w_{ji} = \delta_j\,x_i = 0$ cuando $x_i=0$.
 
 \subsection{Regresión $y=2x$ en doble precisión}\label{sec:exp1}
 El motor complementario repite la regresión con 5 pares $(x,2x)$, peso inicial aleatorio $w_0=\EunoPesoIni$, $\alpha=\EunoAlpha$ y \EunoEpocas{} épocas de descenso de gradiente por muestra. Termina con $w=\EunoPesoFin$ y un MSE de \EunoMseFin, frente a \OfLinMseFin{} del repositorio oficial. La diferencia de cinco órdenes de magnitud se debe al tipo numérico: con \texttt{f64} el error puede descender hasta cerca de $10^{-18}$, mientras que \texttt{f32} representa unas siete cifras decimales y el repositorio oficial se detiene, además, al alcanzar su meta de $10^{-12}$. Ambas implementaciones llegan a la solución analítica $w=2$, $b=0$.
@@ -212,18 +204,14 @@ Entrada & Objetivo & Perceptrón 2-1 & Multicapa 2-4-1 \\
 \end{table}
 
 \begin{figure}[!htbp]
-\caption{Curvas de pérdida del perceptrón 2-1 y de la red multicapa 2-4-1 en XOR}\label{fig:exp2conv}
-\centering\includegraphics[width=\textwidth]{figuras/fig04_exp2_xor_convergencia.png}
-\fuente{Eje vertical en escala logarítmica. Fuente: \path{resultados/exp2_xor.csv}.}
+\caption{Convergencia y fronteras de decisión en XOR}\label{fig:exp2conv}\label{fig:frontera}
+\centering
+\begin{minipage}{0.49\textwidth}\centering\includegraphics[width=\textwidth]{figuras/fig04_exp2_xor_convergencia.png}\\[2pt] {\footnotesize (a) Curvas de pérdida del perceptrón 2-1 y de la red 2-4-1 (escala logarítmica).}\end{minipage}\hfill
+\begin{minipage}{0.49\textwidth}\centering\includegraphics[width=\textwidth]{figuras/fig06_exp2_xor_frontera.png}\\[2pt] {\footnotesize (b) Fronteras aprendidas; la línea indica $\hat{y}=0.5$.}\end{minipage}
+\fuente{Fuentes: \path{resultados/exp2_xor.csv} y \path{resultados/exp2_xor_frontera.csv}.}
 \end{figure}
 
 La Figura~\ref{fig:frontera} muestra la salida de ambos modelos sobre una malla del plano de entradas. El perceptrón solo puede trazar una frontera recta, que deja necesariamente a un punto de cada clase del lado equivocado; la red multicapa, en cambio, construye una región de decisión no lineal que separa correctamente las cuatro entradas.
-
-\begin{figure}[!htbp]
-\caption{Fronteras de decisión aprendidas para XOR}\label{fig:frontera}
-\centering\includegraphics[width=\textwidth]{figuras/fig06_exp2_xor_frontera.png}
-\fuente{(a) Perceptrón 2-1. (b) Red multicapa 2-4-1. La línea indica $\hat{y}=0.5$. Fuente: \path{resultados/exp2_xor_frontera.csv}.}
-\end{figure}
 
 \subsubsection*{Efecto de la tasa de aprendizaje}
 La Tabla~\ref{tab:exp2lr} y la Figura~\ref{fig:lr} resumen el comportamiento de la red 2-4-1 con las tres tasas de aprendizaje estudiadas.
@@ -243,7 +231,7 @@ Escenario & $\alpha$ & MSE final & Exactitud & Época de convergencia \\
 
 \begin{figure}[!htbp]
 \caption{Curvas de pérdida de la red 2-4-1 con tasas de aprendizaje baja, óptima y alta}\label{fig:lr}
-\centering\includegraphics[width=\textwidth]{figuras/fig05_exp2_xor_learning_rates.png}
+\centering\includegraphics[width=0.86\textwidth]{figuras/fig05_exp2_xor_learning_rates.png}
 \fuente{Fuente: \path{resultados/exp2_xor_lr.csv}.}
 \end{figure}
 
@@ -260,7 +248,7 @@ Cada vocal se representa como una matriz binaria de $5\times5$ (Figura~\ref{fig:
 
 \begin{figure}[!htbp]
 \caption{Prototipos binarios $5\times5$ y ejemplos con ruido del conjunto de vocales}\label{fig:dataset}
-\centering\includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{figuras/fig07_exp3_dataset_vocales.png}
+\centering\includegraphics[width=0.86\textwidth,height=0.42\textheight,keepaspectratio]{figuras/fig07_exp3_dataset_vocales.png}
 \fuente{Celda oscura = 1, celda clara = 0. Fuente: \path{resultados/dataset_vocales.csv}.}
 \end{figure}
 
@@ -270,9 +258,11 @@ Cada vocal se representa como una matriz binaria de $5\times5$ (Figura~\ref{fig:
 La red 25-10-5 (Sigmoid/Sigmoid, 315 parámetros) se entrenó durante \EtresEpocas{} épocas con $\alpha=\EtresAlpha$. Alcanzó en entrenamiento un MSE de \EtresMseEnt{} con exactitud de \EtresAccEnt, y en prueba un MSE de \EtresMsePru{} con exactitud de \EtresAccPru. La Figura~\ref{fig:exp3train} muestra la evolución del error, la Tabla~\ref{tab:ruido} desglosa la exactitud por nivel de ruido, y la Tabla~\ref{tab:confusion} y la Figura~\ref{fig:confusion} presentan la matriz de confusión.
 
 \begin{figure}[!htbp]
-\caption{Evolución del error de entrenamiento y de prueba en la clasificación de vocales}\label{fig:exp3train}
-\centering\includegraphics[width=\textwidth]{figuras/fig08_exp3_vocales_entrenamiento.png}
-\fuente{Fuente: \path{resultados/exp3_vocales.csv}.}
+\caption{Entrenamiento y matriz de confusión de la clasificación de vocales con ruido}\label{fig:exp3train}\label{fig:confusion}
+\centering
+\begin{minipage}{0.56\textwidth}\centering\includegraphics[width=\textwidth]{figuras/fig08_exp3_vocales_entrenamiento.png}\\[2pt] {\footnotesize (a) Evolución del error de entrenamiento y de prueba.}\end{minipage}\hfill
+\begin{minipage}{0.40\textwidth}\centering\includegraphics[width=\textwidth]{figuras/fig09_exp3_matriz_confusion.png}\\[2pt] {\footnotesize (b) Matriz de confusión: la diagonal concentra los aciertos.}\end{minipage}
+\fuente{Fuentes: \path{resultados/exp3_vocales.csv} y \path{resultados/exp3_confusion.csv}.}
 \end{figure}
 
 \begin{table}[!htbp]
@@ -301,12 +291,6 @@ Real / Predicha & A & E & I & O & U \\
 \fuente{Filas: clase real; columnas: clase predicha. Fuente: \path{resultados/exp3_confusion.csv}.}
 \end{table}
 
-\begin{figure}[!htbp]
-\caption{Matriz de confusión del Experimento 3}\label{fig:confusion}
-\centering\includegraphics[width=0.72\textwidth]{figuras/fig09_exp3_matriz_confusion.png}
-\fuente{La diagonal concentra las clasificaciones correctas. Fuente: \path{resultados/exp3_confusion.csv}.}
-\end{figure}
-
 \subsubsection*{Análisis}
 La red clasifica sin errores todas las muestras con hasta 3 píxeles invertidos (12\,\% de la imagen), aunque durante el entrenamiento solo vio variantes con un píxel alterado. Con 4 y 5 píxeles invertidos (16\,\% y 20\,\%) la exactitud desciende al 94\,\%. Los errores se concentran entre pares de vocales visualmente parecidas: O y U comparten los laterales y la base, y E comparte la columna izquierda con otras letras. La subsección siguiente examina cada uno de esos errores. La diferencia entre el MSE de entrenamiento y el de prueba es la esperada al evaluar con niveles de ruido mayores que los de entrenamiento, y no impide una exactitud global de \EtresAccPru. El comportamiento es coherente con la representación aprendida y muestra la capacidad de generalización del modelo frente a perturbaciones no observadas.
 
@@ -329,7 +313,7 @@ Vocal & A & E & I & O & U \\
 El par O--U es el más cercano, con solo 5 píxeles de diferencia: ambas vocales comparten las columnas laterales y la base redondeada, y se distinguen únicamente por la fila superior. Con 5 píxeles invertidos en esas posiciones, una O puede convertirse exactamente en una U, lo que explica que este par concentre la mitad de los errores (3 de 6). El par E--I, a 7 píxeles, comparte las filas superior e inferior completas, de modo que perder píxeles de la columna izquierda de la E la aproxima a la I. La confusión A--E (8 píxeles) se explica porque ambas comparten la columna izquierda y la barra horizontal central, y la confusión E--O, aunque sus prototipos difieren en 10 píxeles, ocurre porque comparten la columna izquierda y el ruido elimina los extremos horizontales que caracterizan a la E. La I, la vocal más distante de las demás, no registra ningún error. El análisis confirma que los errores no son aleatorios, sino que siguen la geometría del conjunto de datos: a menor distancia de Hamming entre prototipos, mayor probabilidad de confusión con ruido elevado.
 
 \subsection{Rendimiento y benchmarks}\label{sec:bench}
-Los tiempos se midieron con \texttt{std::time::Instant} sobre el binario compilado en modo \emph{release} (sistema \BenchSO, arquitectura \BenchArch), como promedio de 3 repeticiones; la inferencia se promedió sobre 100\,000 predicciones. El binario resultante ocupa \BinKiB~KiB. La Tabla~\ref{tab:bench} presenta los valores medidos y la Figura~\ref{fig:bench} su representación gráfica.
+Los tiempos se midieron con \texttt{std::time::Instant} sobre el binario compilado en modo \emph{release} (sistema \BenchSO, arquitectura \BenchArch), como promedio de 3 repeticiones; la inferencia se promedió sobre 100\,000 predicciones. El binario resultante ocupa \BinKiB~KiB. La Tabla~\ref{tab:bench} presenta los valores medidos.
 
 \begin{table}[!htbp]
 \caption{Tiempos reales de entrenamiento e inferencia}\label{tab:bench}
@@ -343,11 +327,5 @@ Experimento & Red & Parám. & Épocas & Entren. (ms) & µs/época & Inferencia (
 \end{tabular*}
 \fuente{Los tiempos dependen del equipo utilizado. Fuente: \path{resultados/benchmarks.csv}.}
 \end{table}
-
-\begin{figure}[!htbp]
-\caption{Tiempos de entrenamiento e inferencia del motor en Rust}\label{fig:bench}
-\centering\includegraphics[width=\textwidth]{figuras/fig10_benchmarks_rust.png}
-\fuente{(a) Tiempo medio de entrenamiento según el número de épocas, en escala logarítmica. (b) Tiempo medio por predicción. Fuente: \path{resultados/benchmarks.csv}.}
-\end{figure}
 
 El costo por época se mantiene aproximadamente constante para cada arquitectura una vez superadas las primeras ejecuciones, en las que influyen efectos de calentamiento de la caché, lo que confirma la complejidad lineal $O(E\cdot N\cdot P)$ del entrenamiento. La inferencia crece con el número de parámetros: la red de vocales, con 315 parámetros, requiere más tiempo por predicción que la red XOR de 17 parámetros, y ambas operan en el orden de los cientos de nanosegundos. Incluso 100\,000 épocas de XOR se completan en menos de un segundo, lo que demuestra que no se requiere hardware especializado para estudiar estos fundamentos.

@@ -3,20 +3,25 @@
 \titleformat{\chapter}[display]{\normalfont\bfseries\color{marino}\centering}{\large ANEXO \thechapter}{4pt}{\LARGE}
 \lstdefinestyle{anexo}{basicstyle=\ttfamily\fontsize{9.75}{9}\selectfont,numberstyle=\fontsize{6}{6}\selectfont\color{gris},numbersep=5pt,aboveskip=4pt,belowskip=4pt}
 
-\chapter{Salida de \texttt{cargo test} y \texttt{cargo clippy}}\label{anx:tests}
-Este anexo reproduce la salida real de las herramientas de verificación. Para el repositorio oficial (commit \texttt{\OfCommit}), \texttt{cargo test} compila el binario con \OfWarnBuild{} advertencias y ejecuta \OfPruebas{} pruebas; \texttt{cargo clippy} concluye con \OfClippyErr{} error y \OfClippyWarn{} advertencias, cuyo resumen (tipo y ubicación) se reproduce a continuación; la salida completa está en \path{resultados/oficial/}. Para el motor complementario se reproduce \texttt{cargo test}, con el nombre de cada una de sus 52 pruebas (51 de la biblioteca y 1 del binario), y \texttt{cargo clippy --all-targets}, que concluye sin advertencias.
+\chapter{Evidencia de verificación y pruebas}\label{anx:tests}
+Este anexo reproduce la evidencia real de verificación del proyecto: las salidas de \texttt{cargo test} con todas las pruebas aprobadas. Para el repositorio oficial (commit \texttt{\OfCommit}), \texttt{cargo test} compila el binario sin definir pruebas propias. El motor complementario ejecuta sus 52 pruebas (51 de la biblioteca y 1 del binario), incluida la verificación numérica de gradientes. Finalmente, la propuesta de limpieza del repositorio oficial (\path{propuesta_pr_oficial/}) ejecuta sus 30 pruebas unitarias y de integración, que validan directamente los componentes \texttt{Matrix}, \texttt{Vector}, \texttt{Neuron}, \texttt{Layer}, \texttt{Network}, las activaciones, la pérdida, los gradientes, el optimizador y la convergencia real de los tres experimentos.
 
 {\singlespacing
-\lstinputlisting[language={},basicstyle=\ttfamily\scriptsize,numbers=none,aboveskip=3pt,belowskip=3pt,caption={Repositorio oficial: resultado de \texttt{cargo test}},label=cod:of-tests]{generado/of_cargo_test.txt}
-\lstinputlisting[language={},basicstyle=\ttfamily\scriptsize,numbers=none,aboveskip=3pt,belowskip=3pt,caption={Repositorio oficial: resumen de \texttt{cargo clippy --release}},label=cod:of-clippy]{generado/of_cargo_clippy.txt}
-\lstinputlisting[language={},basicstyle=\ttfamily\scriptsize,numbers=none,aboveskip=3pt,belowskip=3pt,caption={Motor complementario: salida completa de \texttt{cargo test}},label=cod:tests]{generado/cargo_test.txt}
-\lstinputlisting[language={},basicstyle=\ttfamily\scriptsize,numbers=none,aboveskip=3pt,belowskip=3pt,caption={Motor complementario: salida de \texttt{cargo clippy --all-targets}},label=cod:clippy]{generado/cargo_clippy.txt}
+\lstinputlisting[language={},basicstyle=\ttfamily\fontsize{7}{8}\selectfont,numbers=none,aboveskip=3pt,belowskip=3pt,caption={Repositorio oficial: resultado de \texttt{cargo test}},label=cod:of-tests]{generado/of_cargo_test.txt}
+\lstinputlisting[language={},basicstyle=\ttfamily\fontsize{7}{8}\selectfont,numbers=none,aboveskip=3pt,belowskip=3pt,caption={Motor complementario: salida completa de \texttt{cargo test} (52 pruebas aprobadas)},label=cod:tests]{generado/cargo_test.txt}
+\lstinputlisting[language={},basicstyle=\ttfamily\fontsize{7}{8}\selectfont,numbers=none,aboveskip=3pt,belowskip=3pt,caption={Propuesta de limpieza del motor oficial: \texttt{cargo test} (30 pruebas aprobadas) y verificación final},label=cod:propuesta-tests]{generado/propuesta_cargo_test.txt}
 }
 
-\chapter{Código fuente del repositorio oficial}\label{anx:codigo}
-Este anexo contiene el código fuente completo del repositorio oficial \url{\Repositorio} en el commit \texttt{\OfCommit}: los listados se generan desde la instantánea \path{repo_oficial/neural-network/} sin modificaciones. En total se incluyen \LineasFuente{} líneas. El código del motor complementario, con sus pruebas, está disponible en \url{\RepositorioMotor}.
+\section{Acceso al código fuente completo}
+El código fuente íntegro no se reproduce impreso en este documento: está disponible, en su versión más reciente y con su historial completo, en los repositorios públicos del proyecto. El repositorio oficial del motor es \url{\Repositorio} y el repositorio complementario del equipo ---que incluye la documentación, las gráficas, los diagramas editables y la propuesta de limpieza--- es \url{\RepositorioMotor}. La Figura~\ref{fig:qr-codigo} contiene el código QR de acceso directo al repositorio oficial. Dentro del documento, los fragmentos cortos y quirúrgicos del código se presentan en contexto en el Capítulo~\ref{cap:marco} y el Capítulo~\ref{cap:implementacion}.
 
-{\singlespacing\input{generado/anexo_codigo}}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.34\textwidth]{figuras/qr_repositorio.png}
+\caption{Código QR del repositorio oficial del motor neuronal}
+\label{fig:qr-codigo}
+\fuente{Elaboración propia. Enlace: \url{\Repositorio}.}
+\end{figure}
 
 \chapter{Inventario de diagramas editables}\label{anx:drawio}
 Los diagramas del documento se elaboraron en formato \texttt{.drawio} (diagrams.net), editable y abierto, y se exportaron a PNG a 300 DPI con el script \path{diagramas/generar_diagramas.py}. La Tabla~\ref{tab:drawio} presenta el inventario completo.
@@ -38,7 +43,7 @@ Archivo fuente y exportación & Contenido & Figura \\
 \fuente{Archivos fuente en \path{diagramas/}; exportaciones en \path{tesis/figuras/}. Pueden abrirse en \url{https://app.diagrams.net} o en la aplicación de escritorio draw.io.}
 \end{table}
 
-Las tres gráficas del repositorio oficial se generan con \path{scripts/graficas_repo_oficial.py} y las del motor complementario con \path{scripts/generar_graficas.py}, a partir de los CSV, también a 300 DPI, y se conservan en \path{tesis/figuras/} con prefijo \texttt{fig}. Al modificar un diagrama o volver a ejecutar los experimentos, basta repetir los comandos del Código~\ref{cod:regenerar} para actualizar todas las figuras de este documento.
+Las tres gráficas del repositorio oficial se generan con \path{scripts/graficas_repo_oficial.py} y las del motor complementario con \path{scripts/generar_graficas.py}, a partir de los CSV, también a 300 DPI; las figuras pedagógicas (anatomía de la neurona, ciclo de aprendizaje y flujo de la vocal) se generan con \path{tesis/scripts/figuras_pedagogicas.py}. Todas se conservan en \path{tesis/figuras/} con prefijo \texttt{fig}. Al modificar un diagrama o volver a ejecutar los experimentos, basta repetir los comandos del Código~\ref{cod:regenerar} para actualizar todas las figuras de este documento.
 
 \chapter{Integrantes, ORCID y roles}\label{anx:roles}
 El equipo de investigación está conformado por cinco estudiantes de la FICCT inscritos en la asignatura \Materia{} (\Sigla), grupo \Grupo. La Tabla~\ref{tab:roles} presenta sus datos de identificación, y la Tabla~\ref{tab:responsabilidades}, la responsabilidad principal que cada integrante asumió dentro del proyecto.

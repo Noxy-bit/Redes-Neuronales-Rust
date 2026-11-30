@@ -16,6 +16,8 @@ REPO_URL = "https://github.com/lanorrron/neural-network"
 FORMATOS = {  # nombre: (ancho_cm, alto_cm, ajustes de maquetación en rem = 1 % del ancho)
     "60x160": (60, 160, dict(lateral=5, franja=13, hueco=2.6, emblema=26, titulo=84, red=70, flujo=86,
                              qr=32, cta=4.6, cifra=8, cifra_exp=5.6, kpi_pad=2.2, seguro_inf=9)),
+    "60x120": (60, 120, dict(lateral=5, franja=12.5, hueco=2.1, emblema=21, titulo=82, red=61, flujo=82,
+                            qr=27, cta=4.4, cifra=7, cifra_exp=5.2, kpi_pad=1.8, seguro_inf=5.5)),
     "30x60": (30, 60, dict(lateral=5, franja=12, hueco=1.6, emblema=16, titulo=80, red=56, flujo=80,
                            qr=24, cta=4.2, cifra=6.5, cifra_exp=5, kpi_pad=1.6, seguro_inf=4)),
 }  # Si el contenido no cabe, el generador reduce la escala global automáticamente (--escala).
@@ -135,7 +137,23 @@ GRADS = """<linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" 
 <stop offset=".5" stop-color="#3B82F6"/><stop offset="1" stop-color="#A855F7"/></linearGradient>"""
 
 
+
+def ferris(cx, cy, ancho, color="#F97316"):
+    """Silueta vectorial minimalista de Ferris, el cangrejo de Rust: sello de originalidad del equipo."""
+    k = ancho / 100.0
+    return (f'<g transform="translate({cx - 50*k:.2f} {cy - 50*k:.2f}) scale({k:.4f})" fill="{color}">'
+            '<path fill-rule="evenodd" d="M8,32 A9,9 0 1 1 26,32 A9,9 0 1 1 8,32 Z M17,32 L13.6,19.4 L4.4,28.6 Z"/>'
+            '<path fill-rule="evenodd" d="M74,32 A9,9 0 1 1 92,32 A9,9 0 1 1 74,32 Z M83,32 L86.4,19.4 L95.6,28.6 Z"/>'
+            '<ellipse cx="50" cy="62" rx="26" ry="15"/>'
+            '<circle cx="40" cy="38" r="4.2"/><circle cx="60" cy="38" r="4.2"/>'
+            f'<g fill="none" stroke="{color}" stroke-linecap="round">'
+            '<path d="M42,52 L40,40 M58,52 L60,40" stroke-width="3.5"/>'
+            '<path d="M30,58 L14,54 M28,64 L10,64 M30,70 L14,76 M70,58 L86,54 M72,64 L90,64 M70,70 L86,76" stroke-width="4"/>'
+            '</g></g>')
+
+
 def svg_isotipo():
+    FERRIS = ferris(414, 378, 30)
     capas = [(150, [150, 225, 300]), (250, [110, 180, 250, 320]), (350, [185, 265])]
     lineas, nodos = [], []
     for (x1, ys1), (x2, ys2) in zip(capas, capas[1:]):
@@ -159,7 +177,7 @@ def svg_isotipo():
 {''.join(nodos)}
 <ellipse cx="250" cy="398" rx="168" ry="34" fill="none" stroke="#00D4FF" stroke-width="4" opacity=".55" transform="rotate(-7 250 398)"/>
 <text x="250" y="436" text-anchor="middle" font-family="Orbitron" font-weight="900" font-size="104" fill="#FFFFFF" letter-spacing="6">RN</text>
-<circle cx="414" cy="378" r="7" fill="#F97316"/>
+{FERRIS}
 </svg>"""
 
 
