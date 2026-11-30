@@ -13,7 +13,7 @@ Este anexo reproduce la evidencia real de verificación del proyecto: las salida
 }
 
 \section{Acceso al código fuente completo}
-El código fuente íntegro no se reproduce impreso en este documento: está disponible, en su versión más reciente y con su historial completo, en los repositorios públicos del proyecto. El repositorio oficial del motor es \url{\Repositorio} y el repositorio complementario del equipo ---que incluye la documentación, las gráficas, los diagramas editables y la propuesta de limpieza--- es \url{\RepositorioMotor}. La Figura~\ref{fig:qr-codigo} contiene el código QR de acceso directo al repositorio oficial. Dentro del documento, los fragmentos cortos y quirúrgicos del código se presentan en contexto en el Capítulo~\ref{cap:marco} y el Capítulo~\ref{cap:implementacion}.
+El código fuente íntegro no se reproduce impreso en este documento: está disponible, en su versión más reciente y con su historial completo, en los repositorios públicos del proyecto. El repositorio oficial del motor es \url{\Repositorio} y el repositorio complementario del proyecto ---que incluye la documentación, las gráficas, los diagramas editables y la propuesta de limpieza--- es \url{\RepositorioMotor}. La Figura~\ref{fig:qr-codigo} contiene el código QR de acceso directo al repositorio oficial. Dentro del documento, los fragmentos cortos y quirúrgicos del código se presentan en contexto en el Capítulo~\ref{cap:marco} y el Capítulo~\ref{cap:implementacion}.
 
 \begin{figure}[!htbp]
 \centering
@@ -45,41 +45,33 @@ Archivo fuente y exportación & Contenido & Figura \\
 
 Las tres gráficas del repositorio oficial se generan con \path{scripts/graficas_repo_oficial.py} y las del motor complementario con \path{scripts/generar_graficas.py}, a partir de los CSV, también a 300 DPI; las figuras pedagógicas (anatomía de la neurona, ciclo de aprendizaje y flujo de la vocal) se generan con \path{tesis/scripts/figuras_pedagogicas.py}. Todas se conservan en \path{tesis/figuras/} con prefijo \texttt{fig}. Al modificar un diagrama o volver a ejecutar los experimentos, basta repetir los comandos del Código~\ref{cod:regenerar} para actualizar todas las figuras de este documento.
 
-\chapter{Integrantes, ORCID y roles}\label{anx:roles}
-El equipo de investigación está conformado por cinco estudiantes de la FICCT inscritos en la asignatura \Materia{} (\Sigla), grupo \Grupo. La Tabla~\ref{tab:roles} presenta sus datos de identificación, y la Tabla~\ref{tab:responsabilidades}, la responsabilidad principal que cada integrante asumió dentro del proyecto.
+\chapter{Integrante, ORCID y responsabilidades}\label{anx:roles}
+El proyecto se desarrolló de forma individual por un estudiante de la FICCT inscrito en la asignatura \Materia{} (\Sigla), grupo \Grupo, con la tutoría del docente \DocenteTutor. La Tabla~\ref{tab:roles} presenta sus datos de identificación y la Tabla~\ref{tab:responsabilidades}, las responsabilidades que asumió dentro del proyecto. El repositorio oficial \texttt{lanorrron/neural-network} se utilizó como referencia técnica de código abierto para la implementación principal.
 
 \begin{table}[!htbp]
-\caption{Integrantes del equipo e identificadores ORCID}\label{tab:roles}
+\caption{Integrante del proyecto e identificador ORCID}\label{tab:roles}
 \small\setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright}X l >{\raggedright}p{2.6cm} l@{}}
 \toprule
 Nombre completo & Registro & Carrera & ORCID \\
 \midrule
-Ronal Miranda Vasquez & 226159787 & Ing. Informática & 0009-0003-9735-4920 \\
 Oscar Alejandro Nava Orihuela & 226037215 & Ing. Informática & 0009-0001-0485-3030 \\
-Carla Olivia Cano Quispe & 224026879 & Ing. Informática & 0009-0009-5668-8290 \\
-Diana Nayely Diaz Mamani & 225028190 & Ing. Sistemas & 0009-0003-0550-4996 \\
-Julio Cesar Piuca Achocalla & 224028782 & Ing. Informática & 0009-0004-0056-5201 \\
 \bottomrule
 \end{tabularx}
-\fuente{Docente tutor: \DocenteTutor. Coordinador del IICCT: \CoordinadorIICCT.}
+\fuente{Correo institucional: \texttt{oanavao126@ficct.uagrm.edu.bo}. Docente tutor: \DocenteTutor. Coordinador del IICCT: \CoordinadorIICCT.}
 \end{table}
 
 \begin{table}[!htbp]
-\caption{Responsabilidades principales de los integrantes}\label{tab:responsabilidades}
+\caption{Responsabilidades asumidas por el investigador}\label{tab:responsabilidades}
 \small
 \begin{tabularx}{\textwidth}{@{}>{\raggedright}p{4.6cm} >{\raggedright\arraybackslash}X@{}}
 \toprule
 Integrante & Responsabilidad principal \\
 \midrule
-Ronal Miranda Vasquez & Líder del equipo y autor del repositorio oficial \texttt{lanorrron/neural-network} (módulos \texttt{math}, \texttt{neural}, \texttt{learning} y experimentos de demostración) \\
-Oscar Alejandro Nava Orihuela & Motor complementario (retropropagación multicapa, XOR, vocales con ruido) e integración de la documentación \\
-Carla Olivia Cano Quispe & Diseño de los experimentos y análisis de resultados \\
-Diana Nayely Diaz Mamani & Pruebas unitarias, verificación numérica de gradientes y prueba de escritorio del motor complementario \\
-Julio Cesar Piuca Achocalla & Documentación técnica, gráficas, diagramas y material para la feria \\
+Oscar Alejandro Nava Orihuela & Desarrollo del motor complementario (retropropagación multicapa, XOR, vocales con ruido), diseño y análisis de los experimentos, pruebas unitarias y verificación numérica de gradientes, prueba de escritorio, documentación técnica, gráficas, diagramas y material para la feria; auditoría del repositorio oficial de referencia y elaboración de la propuesta de limpieza de \path{propuesta_pr_oficial/} \\
 \bottomrule
 \end{tabularx}
-\fuente{La distribución indica la responsabilidad principal de cada integrante; todo el equipo participó en la revisión de los demás componentes y domina la exposición completa del proyecto.}
+\fuente{Participación individual confirmada por la organización de la Feria Facultativa FICCT-UAGRM 2-2026; el investigador domina la exposición completa del proyecto.}
 \end{table}
 
 \chapter{Carta de Compromiso}\label{anx:carta}

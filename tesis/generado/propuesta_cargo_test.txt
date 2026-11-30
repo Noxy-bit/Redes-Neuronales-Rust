@@ -1,35 +1,35 @@
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test acceso_fuera_de_rango - should panic ... ok
-test crear_con_dimensiones_inconsistentes - should panic ... ok
-test map_aplica_funcion ... ok
-test escalar_y_elemento_a_elemento ... ok
-test matriz_de_ceros ... ok
-test modificar_elemento ... ok
 test crear_y_acceder ... ok
+test escalar_y_elemento_a_elemento ... ok
+test crear_con_dimensiones_inconsistentes - should panic ... ok
+test matriz_de_ceros ... ok
+test map_aplica_funcion ... ok
+test modificar_elemento ... ok
 test multiplicacion_incompatible - should panic ... ok
 test multiplicacion_matricial ... ok
 test producto_punto_dimensiones_distintas - should panic ... ok
-test random_determinista_y_en_rango ... ok
-test suma_con_dimensiones_distintas - should panic ... ok
 test rng_periodo_y_uniformidad ... ok
-test suma_de_bias_por_filas ... ok
+test random_determinista_y_en_rango ... ok
 test suma_y_resta ... ok
-test transpuesta ... ok
+test suma_con_dimensiones_distintas - should panic ... ok
 test vector_operaciones_basicas ... ok
 test vector_zeros_y_random ... ok
-test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test suma_de_bias_por_filas ... ok
+test transpuesta ... ok
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test activaciones_y_derivadas ... ok
+test aprende_la_relacion_lineal_y_2x ... ok
 test capa_aplica_cada_neurona ... ok
 test descenso_de_gradiente_actualiza ... ok
 test gradientes_de_pesos_y_bias ... ok
 test mse_y_su_derivada ... ok
 test neurona_calcula_suma_ponderada ... ok
-test red_encadena_capas ... ok
 test neurona_rechaza_dimensiones_distintas - should panic ... ok
-test red_requiere_al_menos_una_capa - should panic ... ok
+test red_encadena_capas ... ok
 test sigmoid_aprende_falso_y_verdadero ... ok
-test aprende_la_relacion_lineal_y_2x ... ok
+test red_requiere_al_menos_una_capa - should panic ... ok
 test capa_softmax_reconoce_las_cinco_vocales ... ok
 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

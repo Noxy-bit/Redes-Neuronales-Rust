@@ -28,7 +28,7 @@ z = \mathbf{w}\cdot\mathbf{x} + b = \sum_{i=1}^{n} w_i x_i + b, \qquad a = f(z).
 \end{equation}
 La suma ponderada $z$ define un hiperplano en el espacio de entradas. Por ello, una única neurona solo puede separar clases que sean linealmente separables, limitación que \citet{minsky1969} formalizaron con el ejemplo de la compuerta XOR. Para XOR, una neurona con salida $a = f(w_1x_1 + w_2x_2 + b)$ y umbral en $z=0$ necesitaría simultáneamente $b<0$ (para $(0,0)\mapsto 0$), $w_1+b>0$ y $w_2+b>0$ (para $(1,0)$ y $(0,1)\mapsto 1$) y $w_1+w_2+b<0$ (para $(1,1)\mapsto 0$). Sumando las dos desigualdades intermedias se obtiene $w_1+w_2+2b>0$, es decir, $w_1+w_2+b>-b>0$, lo que contradice la última condición. La contradicción demuestra que ningún conjunto de parámetros resuelve el problema con una sola neurona, resultado que se observa experimentalmente en la Sección~\ref{sec:exp2}.
 
-La Figura~\ref{fig:neurona-anatomia} resume la anatomía completa de la neurona: cada entrada $x_i$ llega multiplicada por su peso $w_i$, la unidad de suma agrega el sesgo $b$ y la función de activación produce la salida $\hat{y}$. Este es exactamente el diagrama con el que el equipo explica el modelo al público en la feria: no hay ningún ingrediente oculto detrás de las flechas.
+La Figura~\ref{fig:neurona-anatomia} resume la anatomía completa de la neurona: cada entrada $x_i$ llega multiplicada por su peso $w_i$, la unidad de suma agrega el sesgo $b$ y la función de activación produce la salida $\hat{y}$. Este es exactamente el diagrama con el que se explica el modelo al público en la feria: no hay ningún ingrediente oculto detrás de las flechas.
 
 \begin{figure}[!htbp]
 \centering
@@ -132,7 +132,7 @@ La Figura~\ref{fig:ciclo-aprendizaje} integra las piezas del capítulo en el cic
 \includegraphics[width=0.72\textwidth]{figuras/fig_ciclo_aprendizaje.png}
 \caption{Ciclo de aprendizaje en cinco pasos: datos, red, predicción, error y ajuste de pesos}
 \label{fig:ciclo-aprendizaje}
-\fuente{Elaboración propia, según la explicación didáctica del líder del equipo en el video del proyecto (\texttt{referencias/insumos\_v2/neural\_network.mp4}).}
+\fuente{Elaboración propia, según la explicación didáctica del video de referencia del proyecto (\texttt{referencias/insumos\_v2/neural\_network.mp4}).}
 \end{figure}
 
 \section{Inicialización de pesos}
