@@ -102,7 +102,7 @@ Cada vocal se dibuja como una cuadrícula binaria de $5\times5$ (Figura~\ref{fig
 \fuente{Elaboración propia. Probabilidades reales del experimento oficial: \path{resultados/oficial/vocal_a.csv}.}
 \end{figure}
 
-\lstinputlisting[caption={Acumulación de gradientes con softmax (\texttt{src/experiments/vowels.rs})},label=cod:of-voc]{generado/codigo/of_voc_muestras.rs}
+\needspace{9\baselineskip}\lstinputlisting[caption={Acumulación de gradientes con softmax (\texttt{src/experiments/vowels.rs})},label=cod:of-voc]{generado/codigo/of_voc_muestras.rs}
 \lstinputlisting[caption={Actualización de las cinco neuronas (\texttt{src/experiments/vowels.rs})},label=cod:of-vocupd]{generado/codigo/of_voc_update.rs}
 
 La red reconoce las cinco vocales con una confianza final entre \OfVocConfMin{} y \OfVocConfMax, y la orden \texttt{cargo run -- vocal a} reconoce la A con \OfVocalAProb. La Tabla~\ref{tab:of-voc} y la Figura~\ref{fig:of-voc} muestran la evolución de la probabilidad asignada a la clase correcta.

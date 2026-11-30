@@ -1,11 +1,15 @@
 % ================= CARÁTULA =================
 \begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  \draw[line width=1.1pt,black] ($(current page.north west)+(1.15cm,-1.15cm)$) rectangle ($(current page.south east)+(-1.15cm,1.15cm)$);
+  \draw[line width=0.4pt,black] ($(current page.north west)+(1.35cm,-1.35cm)$) rectangle ($(current page.south east)+(-1.35cm,1.35cm)$);
+\end{tikzpicture}%
 \centering
 {\large\bfseries UNIVERSIDAD AUTÓNOMA GABRIEL RENÉ MORENO\par}
 \vspace{2pt}
 {\bfseries FACULTAD DE INGENIERÍA EN CIENCIAS DE LA COMPUTACIÓN\\ Y TELECOMUNICACIONES\par}
 \vspace{10pt}
-\includegraphics[height=3.6cm]{\LogoFICCT}\par
+\includegraphics[height=4.6cm]{\LogoFICCT}\par
 \vspace{10pt}
 {\small \Evento\par}
 \vspace{14pt}
@@ -21,7 +25,7 @@
 \textbf{Coordinador IICCT:} & \CoordinadorIICCT{} \\
 \end{tabular}\par
 \vspace{10pt}
-{\bfseries Integrantes\par}\vspace{2pt}
+{\bfseries Integrante\par}\vspace{2pt}
 {\small
 \begin{tabular}{@{}ll@{}}
 \toprule

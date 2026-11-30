@@ -16,18 +16,13 @@ import csv, json, math, re, shutil, subprocess, sys
 from pathlib import Path
 
 # ======================= PARÁMETROS EDITABLES (una línea cada uno) =======================
-PROY_NUM = "38"
+PROY_NUM = "128"
 REPO_URL = "https://github.com/lanorrron/neural-network"
 CREDENCIALES = [  # (Nombre, Apellido, rol): en el frente va SOLO nombre y apellido
-    ("Ronal", "Miranda", "Expositor"),
     ("Oscar", "Nava", "Expositor"),
-    ("Carla", "Cano", "Expositora"),
-    ("Diana", "Diaz", "Expositora"),
-    ("Julio", "Piuca", "Expositor"),
 ]
-INTEGRANTES = ["Ronal Miranda Vasquez", "Oscar Alejandro Nava Orihuela", "Carla Olivia Cano Quispe",
-               "Diana Nayely Diaz Mamani", "Julio Cesar Piuca Achocalla"]
-MATERIA = "Programación 1 · INF120 · Grupo SH-SD"
+INTEGRANTES = ["Oscar Alejandro Nava Orihuela"]
+MATERIA = "Programación 1 · INF120 · Grupo SH"
 DOCENTE = "MSc. Ing. Víctor Hugo Acosta Ortega"
 CRED_MM = (90, 130)          # credencial vertical 9 × 13 cm
 RANURA_MM = 15               # zona superior despejada para el cordón
@@ -413,7 +408,7 @@ def triptico(m):
   <div class="qr-caja">{qr}</div>
   <div class="url">{re.sub(r'^https?://', '', REPO_URL)}</div>
   <div class="datos">{MATERIA}<br>Tutor: <b>{DOCENTE}</b></div>
-  <div class="equipo">EQUIPO</div>
+  <div class="equipo">AUTOR</div>
   <ul class="nombres">{''.join(f'<li>{n}</li>' for n in INTEGRANTES)}</ul>
 </div></div>
 <div class="panel der"><div class="caja portada" data-nombre="portada" data-panel="Portada">

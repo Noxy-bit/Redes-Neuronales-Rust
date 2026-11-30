@@ -73,37 +73,49 @@ def neurona():
 
 # ---------------------------------------------------------------- ciclo 5 pasos
 def ciclo():
-    fig, ax = plt.subplots(figsize=(8.6, 6.2), dpi=300)
-    ax.set_xlim(-1.6, 1.6); ax.set_ylim(-1.5, 1.65); ax.axis("off")
+    fig, ax = plt.subplots(figsize=(8.6, 6.6), dpi=300)
+    ax.set_xlim(-2.05, 2.05); ax.set_ylim(-1.85, 1.95); ax.axis("off")
 
     pasos = ["1. Datos de entrada", "2. Red neuronal", "3. Predicción $\\hat{y}$",
              "4. Calcular el error\n$E = \\frac{1}{2}(y - \\hat{y})^2$", "5. Ajustar pesos\n(descenso de gradiente)"]
     n = len(pasos)
-    radios = 1.05
+    radios = 1.30
+    dims = [(0.52, 0.24), (0.52, 0.24), (0.52, 0.24), (0.62, 0.29), (0.60, 0.29)]
     centros = []
     for i in range(n):
         ang = np.pi / 2 - i * 2 * np.pi / n
         centros.append((radios * np.cos(ang), radios * np.sin(ang)))
 
+    def borde(cx, cy, w, h, dx, dy):
+        # distancia desde el centro de la caja (semiejes w,h) hasta su borde en la dirección (dx,dy)
+        tx = w / abs(dx) if abs(dx) > 1e-9 else np.inf
+        ty = h / abs(dy) if abs(dy) > 1e-9 else np.inf
+        return min(tx, ty) + 0.10
+
     for i, ((cx, cy), texto) in enumerate(zip(centros, pasos)):
-        w, h = (0.62, 0.30) if i != 3 else (0.78, 0.36)
-        caja = FancyBboxPatch((cx - w, cy - h), 2 * w, 2 * h, boxstyle="round,pad=0.06",
+        w, h = dims[i]
+        caja = FancyBboxPatch((cx - w, cy - h), 2 * w, 2 * h, boxstyle="round,pad=0.05",
                               facecolor=("white" if i != 1 else MARINO),
                               edgecolor=MARINO, linewidth=1.6, zorder=3)
         ax.add_patch(caja)
-        ax.text(cx, cy, texto, ha="center", va="center", fontsize=10.5,
+        ax.text(cx, cy, texto, ha="center", va="center", fontsize=10,
                 color=(NEGRO if i != 1 else "white"), zorder=4)
 
     for i in range(n):
         x1, y1 = centros[i]
         x2, y2 = centros[(i + 1) % n]
-        ang = np.arctan2(y2 - y1, x2 - x1)
-        r1, r2 = 0.42, 0.42
-        p1 = (x1 + r1 * np.cos(ang), y1 + r1 * np.sin(ang))
-        p2 = (x2 - r2 * np.cos(ang), y2 - r2 * np.sin(ang))
+        dx, dy = x2 - x1, y2 - y1
+        dist = np.hypot(dx, dy)
+        ux, uy = dx / dist, dy / dist
+        w1, h1 = dims[i]
+        w2, h2 = dims[(i + 1) % n]
+        r1 = borde(x1, y1, w1, h1, ux, uy)
+        r2 = borde(x2, y2, w2, h2, ux, uy)
+        p1 = (x1 + r1 * ux, y1 + r1 * uy)
+        p2 = (x2 - r2 * ux, y2 - r2 * uy)
         ax.add_patch(FancyArrowPatch(p1, p2, arrowstyle="-|>", mutation_scale=15,
-                                     linewidth=1.4, color=NEGRO,
-                                     connectionstyle="arc3,rad=-0.25", zorder=2))
+                                     linewidth=1.5, color=NEGRO,
+                                     connectionstyle="arc3,rad=-0.22", zorder=2))
     ax.text(0, 0, "repetir hasta\nconverger", ha="center", va="center", fontsize=10,
             color=GRIS, style="italic")
     fig.savefig("figuras/fig_ciclo_aprendizaje.png", bbox_inches="tight", facecolor="white")

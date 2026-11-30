@@ -8,10 +8,10 @@ NUM=$(sed -n 's/.*\\ProyNum}{\(.*\)}/\1/p' config_caratula.tex)
 if [[ "${1:-}" == "--experimentos" ]]; then
   ( cd "$RAIZ" && cargo run --release -q -- --all > /dev/null && python3 scripts/generar_graficas.py )
 fi
-( cd "$RAIZ" && cargo test 2>&1 | grep -E "^(running|test |test result)" ) > generado/cargo_test.txt
+( cd "$RAIZ" && cargo test 2>&1 | grep -E "^(running|test |test result)" | grep -v "0 passed" | grep -v "running 0 tests" ) > generado/cargo_test.txt
 ( cd "$RAIZ" && touch src/lib.rs && cargo clippy --all-targets 2>&1 | sed -E "s#$HOME#~#g; s/in [0-9.]+s$/in <t>/" ) > generado/cargo_clippy.txt
-( cd "$RAIZ/resultados/oficial" && grep -E "^(running|test result)" cargo_test.txt ) > generado/of_cargo_test.txt
-( cd "$RAIZ/propuesta_pr_oficial" && cargo test --release 2>&1 | grep -E "^(test |test result)" ) > generado/propuesta_cargo_test.txt
+( cd "$RAIZ/resultados/oficial" && grep -E "^(running|test result)" cargo_test.txt | grep -v "0 passed" ) > generado/of_cargo_test.txt
+( cd "$RAIZ/propuesta_pr_oficial" && cargo test --release 2>&1 | grep -E "^(test |test result)" | grep -v "0 passed" ) > generado/propuesta_cargo_test.txt
 python3 scripts/bibliografia.py
 python3 scripts/resultados.py
 python3 scripts/extraer_codigo.py

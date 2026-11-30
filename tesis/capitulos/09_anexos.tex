@@ -6,22 +6,22 @@
 \chapter{Evidencia de verificación y pruebas}\label{anx:tests}
 Este anexo reproduce la evidencia real de verificación del proyecto: las salidas de \texttt{cargo test} con todas las pruebas aprobadas. Para el repositorio oficial (commit \texttt{\OfCommit}), \texttt{cargo test} compila el binario sin definir pruebas propias. El motor complementario ejecuta sus 52 pruebas (51 de la biblioteca y 1 del binario), incluida la verificación numérica de gradientes. Finalmente, la propuesta de limpieza del repositorio oficial (\path{propuesta_pr_oficial/}) ejecuta sus 30 pruebas unitarias y de integración, que validan directamente los componentes \texttt{Matrix}, \texttt{Vector}, \texttt{Neuron}, \texttt{Layer}, \texttt{Network}, las activaciones, la pérdida, los gradientes, el optimizador y la convergencia real de los tres experimentos.
 
-{\singlespacing
-\lstinputlisting[language={},basicstyle=\ttfamily\fontsize{7}{8}\selectfont,numbers=none,aboveskip=3pt,belowskip=3pt,caption={Repositorio oficial: resultado de \texttt{cargo test}},label=cod:of-tests]{generado/of_cargo_test.txt}
-\lstinputlisting[language={},basicstyle=\ttfamily\fontsize{7}{8}\selectfont,numbers=none,aboveskip=3pt,belowskip=3pt,caption={Motor complementario: salida completa de \texttt{cargo test} (52 pruebas aprobadas)},label=cod:tests]{generado/cargo_test.txt}
-\lstinputlisting[language={},basicstyle=\ttfamily\fontsize{7}{8}\selectfont,numbers=none,aboveskip=3pt,belowskip=3pt,caption={Propuesta de limpieza del motor oficial: \texttt{cargo test} (30 pruebas aprobadas) y verificación final},label=cod:propuesta-tests]{generado/propuesta_cargo_test.txt}
-}
-
 \section{Acceso al código fuente completo}
-El código fuente íntegro no se reproduce impreso en este documento: está disponible, en su versión más reciente y con su historial completo, en los repositorios públicos del proyecto. El repositorio oficial del motor es \url{\Repositorio} y el repositorio complementario del proyecto ---que incluye la documentación, las gráficas, los diagramas editables y la propuesta de limpieza--- es \url{\RepositorioMotor}. La Figura~\ref{fig:qr-codigo} contiene el código QR de acceso directo al repositorio oficial. Dentro del documento, los fragmentos cortos y quirúrgicos del código se presentan en contexto en el Capítulo~\ref{cap:marco} y el Capítulo~\ref{cap:implementacion}.
+El código fuente íntegro no se reproduce impreso en este documento: está disponible, en su versión más reciente y con su historial completo, en los repositorios públicos del proyecto. El repositorio oficial del motor es \url{\Repositorio} y el repositorio complementario del proyecto ---que incluye la documentación, las gráficas, los diagramas editables y la propuesta de limpieza--- es \url{\RepositorioMotor}. La Figura~\ref{fig:qr-codigo} contiene el código QR de acceso directo al repositorio oficial. Dentro del documento, los fragmentos cortos y quirúrgicos del código se presentan en contexto en el Capítulo~\ref{cap:inf120} y el Capítulo~\ref{cap:implementacion}.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.34\textwidth]{figuras/qr_repositorio.png}
+\includegraphics[width=0.25\textwidth]{figuras/qr_repositorio.png}
 \caption{Código QR del repositorio oficial del motor neuronal}
 \label{fig:qr-codigo}
 \fuente{Elaboración propia. Enlace: \url{\Repositorio}.}
 \end{figure}
+
+{\singlespacing
+\lstinputlisting[language={},basicstyle=\ttfamily\fontsize{6.1}{6.4}\selectfont,numbers=none,aboveskip=3pt,belowskip=3pt,caption={Repositorio oficial: resultado de \texttt{cargo test}},label=cod:of-tests]{generado/of_cargo_test.txt}
+\lstinputlisting[language={},basicstyle=\ttfamily\fontsize{6.1}{6.4}\selectfont,numbers=none,aboveskip=3pt,belowskip=3pt,caption={Motor complementario: salida completa de \texttt{cargo test} (52 pruebas aprobadas)},label=cod:tests]{generado/cargo_test.txt}
+\lstinputlisting[language={},basicstyle=\ttfamily\fontsize{6.1}{6.4}\selectfont,numbers=none,aboveskip=3pt,belowskip=3pt,caption={Propuesta de limpieza del motor oficial: \texttt{cargo test} (30 pruebas aprobadas) y verificación final},label=cod:propuesta-tests]{generado/propuesta_cargo_test.txt}
+}
 
 \chapter{Inventario de diagramas editables}\label{anx:drawio}
 Los diagramas del documento se elaboraron en formato \texttt{.drawio} (diagrams.net), editable y abierto, y se exportaron a PNG a 300 DPI con el script \path{diagramas/generar_diagramas.py}. La Tabla~\ref{tab:drawio} presenta el inventario completo.

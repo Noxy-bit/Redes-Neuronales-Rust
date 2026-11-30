@@ -11,7 +11,7 @@ import argparse, base64, csv, io, math, re, shutil, subprocess, sys
 from pathlib import Path
 
 # ======================= PARÁMETROS EDITABLES (una línea cada uno) =======================
-PROY_NUM = "38"
+PROY_NUM = "128"
 REPO_URL = "https://github.com/lanorrron/neural-network"
 FORMATOS = {  # nombre: (ancho_cm, alto_cm, ajustes de maquetación en rem = 1 % del ancho)
     "60x160": (60, 160, dict(lateral=5, franja=13, hueco=2.6, emblema=26, titulo=84, red=70, flujo=86,
@@ -21,10 +21,9 @@ FORMATOS = {  # nombre: (ancho_cm, alto_cm, ajustes de maquetación en rem = 1 %
     "30x60": (30, 60, dict(lateral=5, franja=12, hueco=1.6, emblema=16, titulo=80, red=56, flujo=80,
                            qr=24, cta=4.2, cifra=6.5, cifra_exp=5, kpi_pad=1.6, seguro_inf=4)),
 }  # Si el contenido no cabe, el generador reduce la escala global automáticamente (--escala).
-MATERIA = "Programación 1 · INF120 · Grupo SH-SD"
+MATERIA = "Programación 1 · INF120 · Grupo SH"
 DOCENTE = "MSc. Ing. Víctor Hugo Acosta Ortega"
-INTEGRANTES = ["Ronal Miranda Vasquez", "Oscar Alejandro Nava Orihuela", "Carla Olivia Cano Quispe",
-               "Diana Nayely Diaz Mamani", "Julio Cesar Piuca Achocalla"]
+INTEGRANTES = ["Oscar Alejandro Nava Orihuela"]
 # ==========================================================================================
 
 DIR = Path(__file__).resolve().parent
@@ -331,7 +330,7 @@ def main():
     m, fuente_tests = metricas()
     comunes = {
         "PROY_NUM": a.proy, "MATERIA": MATERIA, "DOCENTE": DOCENTE,
-        "INTEGRANTES": "Integrantes: " + " · ".join(n.replace(" ", "&nbsp;") for n in INTEGRANTES),
+        "INTEGRANTES": "Autor: " + " · ".join(n.replace(" ", "&nbsp;") for n in INTEGRANTES),
         "REPO_CORTO": re.sub(r"^https?://", "", REPO_URL),
         "FUENTE_MONTSERRAT": data_uri(DIR / "fuentes/Montserrat.ttf", "font/ttf"),
         "FUENTE_ORBITRON": data_uri(DIR / "fuentes/Orbitron.ttf", "font/ttf"),
