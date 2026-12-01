@@ -12,6 +12,7 @@
 \usepackage{setspace}\onehalfspacing
 \usepackage{graphicx,float,booktabs,array,multirow,longtable,tabularx}
 \usepackage[table]{xcolor}
+\usepackage{eso-pic}
 \usepackage{tikz}\usetikzlibrary{calc}
 \usepackage{siunitx}\sisetup{output-decimal-marker={.},exponent-product=\times}
 \usepackage[skip=4pt]{caption}
@@ -62,10 +63,16 @@
 \setcounter{tocdepth}{1}
 
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small Redes Neuronales desde Cero en Rust}
+\fancyhead[L]{\small Redes Neuronales desde Cero}
 \fancyfoot[C]{\fontsize{11}{13}\selectfont\color{black}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
-\fancypagestyle{plain}{\fancyhf{}\fancyhead[L]{\small Redes Neuronales desde Cero en Rust}\fancyfoot[C]{\fontsize{11}{13}\selectfont\color{black}\thepage}\renewcommand{\headrulewidth}{0.4pt}}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[L]{\small Redes Neuronales desde Cero}\fancyfoot[C]{\fontsize{11}{13}\selectfont\color{black}\thepage}\renewcommand{\headrulewidth}{0.4pt}}
+
+\newcommand{\MarcoSimple}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[line width=0.6pt,black!72] ($(current page.north west)+(0.85cm,-0.85cm)$) rectangle ($(current page.south east)+(-0.85cm,0.85cm)$);
+  \end{tikzpicture}}
+
 
 % Tablas APA: reglas horizontales finas en gris neutro, sin bordes verticales
 \arrayrulecolor{gris}

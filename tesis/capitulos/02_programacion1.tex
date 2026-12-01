@@ -46,17 +46,21 @@ El Código~\ref{cod:argmax} busca el índice del valor máximo, operación que c
 \lstinputlisting[caption={Búsqueda del índice máximo (\texttt{src/experiments/vowels.rs})},label=cod:argmax]{generado/codigo/of_argmax.rs}
 
 \section{Ciclos}
-El entrenamiento es un conjunto de ciclos anidados: un ciclo externo sobre las épocas y un ciclo interno sobre las muestras. En el experimento $y=2x$ (Código~\ref{cod:of-lin}, Capítulo~\ref{cap:implementacion}) el ciclo externo \texttt{for epoch in 1..=max\_epochs} se interrumpe con \texttt{break} cuando el error alcanza la meta, y el interno acumula los gradientes. El mismo patrón, con \texttt{enumerate} para conocer el índice de cada muestra, aparece en los experimentos booleano y de vocales.
+El entrenamiento es un conjunto de ciclos anidados: un ciclo externo sobre las épocas y un ciclo interno sobre las muestras. En el experimento $y=2x$ (Capítulo~\ref{cap:implementacion}) el ciclo externo \texttt{for epoch in 1..=max\_epochs} se interrumpe con \texttt{break} cuando el error alcanza la meta, y el interno acumula los gradientes. El mismo patrón, con \texttt{enumerate} para conocer el índice de cada muestra, aparece en los experimentos booleano y de vocales.
 
 \section{Arreglos, vectores y matrices}
-La estructura \texttt{Vector<T>} encapsula un arreglo dinámico \texttt{Vec<T>}, y \texttt{Matrix<T>} almacena sus $m\times n$ elementos en un único arreglo contiguo en orden por filas: el elemento de la fila $i$ y columna $j$ ocupa la posición $i\cdot n+j$. El Código~\ref{cod:mulvec} muestra la multiplicación de matrices con tres ciclos anidados, la implementación directa de $c_{ij}=\sum_k a_{ik}b_{kj}$.
+La estructura \texttt{Vector<T>} encapsula un arreglo dinámico \texttt{Vec<T>}, y \texttt{Matrix<T>} almacena sus $m\times n$ elementos en un único arreglo contiguo en orden por filas: el elemento de la fila $i$ y columna $j$ ocupa la posición $i\cdot n+j$. La multiplicación de matrices se implementa con tres ciclos anidados, la traducción directa de $c_{ij}=\sum_k a_{ik}b_{kj}$.
 
-\lstinputlisting[caption={Multiplicación de matrices sobre almacenamiento por filas (\texttt{src/math/matrix.rs})},label=cod:mulvec]{generado/codigo/of_multiply.rs}
 
-Los arreglos de tamaño fijo también aparecen en el proyecto. Las cinco vocales se dibujan en un arreglo \texttt{[[\&str; 5]; 5]}, donde \texttt{\#} representa un píxel encendido (Código~\ref{cod:patrones}). La función \texttt{encode} (Código~\ref{cod:encode}) recorre la matriz fila por fila y la aplana en un vector de 25 valores 0 o 1: el mismo recorrido por filas que se enseña para matrices en la asignatura.
+Los arreglos de tamaño fijo también aparecen en el proyecto. Las cinco vocales se dibujan en un arreglo \texttt{[[\&str; 5]; 5]}, donde \texttt{\#} representa un píxel encendido (Figura~\ref{fig:datos-vocales}). La función \texttt{encode} recorre la matriz fila por fila y la aplana en un vector de 25 valores 0 o 1: el mismo recorrido por filas que se enseña para matrices en la asignatura.
 
-\lstinputlisting[caption={Patrones binarios $5\times5$ de las vocales (\texttt{src/experiments/vowels.rs})},label=cod:patrones]{generado/codigo/of_patrones.rs}
-\lstinputlisting[caption={Aplanado de un patrón en 25 entradas (\texttt{src/experiments/vowels.rs})},label=cod:encode]{generado/codigo/of_encode.rs}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.97\textwidth]{figuras/fig_datos_vocales.png}
+\caption{Codificación de las vocales: patrones binarios $5\times5$, aplanado del patrón en 25 entradas y validación de la entrada}
+\label{fig:datos-vocales}
+\fuente{Elaboración propia a partir de \texttt{src/experiments/vowels.rs} del repositorio oficial.}
+\end{figure}
 
 \section{Registros y procedimientos}
 Los registros de Programación 1 se corresponden con las estructuras (\texttt{struct}) de Rust, y los procedimientos que operan sobre ellos, con los métodos de los bloques \texttt{impl}. La neurona (Código~\ref{cod:neuron-struct}) es un registro con dos campos privados, sus pesos y su bias; el exterior solo puede usarla mediante sus métodos públicos \texttt{new} y \texttt{forward}, lo que aplica el principio de encapsulamiento.
@@ -64,9 +68,8 @@ Los registros de Programación 1 se corresponden con las estructuras (\texttt{st
 \lstinputlisting[caption={Registro de una neurona (\texttt{src/neural/neuron.rs})},label=cod:neuron-struct]{generado/codigo/of_neuron_struct.rs}
 
 \section{Validación de datos y manejo de errores}
-Un error frecuente en los primeros cursos es combinar arreglos de tamaños distintos. El repositorio oficial lo previene con \texttt{assert\_eq!}: si las dimensiones no coinciden, el programa se detiene con un mensaje que describe la causa, en lugar de producir un resultado incorrecto. Para los datos ingresados por el usuario utiliza \texttt{Result} (Código~\ref{cod:parsear}): la vocal se normaliza a mayúscula y, si no es A, E, I, O o U, se devuelve un error que el programa informa sin interrumpirse de forma abrupta.
+Un error frecuente en los primeros cursos es combinar arreglos de tamaños distintos. El repositorio oficial lo previene con \texttt{assert\_eq!}: si las dimensiones no coinciden, el programa se detiene con un mensaje que describe la causa, en lugar de producir un resultado incorrecto. Para los datos ingresados por el usuario utiliza \texttt{Result}: la vocal se normaliza a mayúscula y, si no es A, E, I, O o U, se devuelve un error que el programa informa sin interrumpirse de forma abrupta.
 
-\lstinputlisting[caption={Validación de la vocal ingresada (\texttt{src/experiments/vowels.rs})},label=cod:parsear]{generado/codigo/of_parse.rs}
 
 \section{Pruebas, depuración y prueba de escritorio}
 La prueba de escritorio, técnica clásica de Programación 1 para seguir manualmente un algoritmo, se aplica en dos niveles. El repositorio oficial imprime en cada época los gradientes y los parámetros, de modo que cada actualización puede comprobarse con calculadora (Tabla~\ref{tab:of-bool}); el motor complementario registra además las primeras iteraciones del entrenamiento (Sección~\ref{sec:escritorio}) e incluye 52 pruebas automatizadas con \texttt{\#[test]} y \texttt{assert!}. Así, verificar un programa se muestra como parte de su construcción.

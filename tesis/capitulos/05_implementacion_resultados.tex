@@ -5,15 +5,12 @@ Este capítulo presenta, en primer lugar, la implementación y los resultados de
 La implementación traduce las ecuaciones del Capítulo~\ref{cap:marco} en funciones breves sobre números \texttt{f32}. Esta sección recorre los componentes en el orden en que intervienen durante el entrenamiento.
 
 \subsection{Neurona, capa y red}
-La neurona (Código~\ref{cod:of-neuron}) calcula la suma ponderada de la Ecuación~\eqref{eq:neurona} mediante el producto punto de \texttt{Vector} y comprueba con \texttt{assert\_eq!} que las dimensiones coincidan. La capa aplica cada neurona a la misma entrada y reúne las salidas en un nuevo vector, y la red encadena las capas; ambas son bucles directos sobre esa misma operación. La activación no forma parte de la neurona: cada experimento la aplica sobre la salida lineal $z$.
+La neurona calcula la suma ponderada de la Ecuación~\eqref{eq:neurona} mediante el producto punto de \texttt{Vector} y comprueba con \texttt{assert\_eq!} que las dimensiones coincidan. La capa aplica cada neurona a la misma entrada y reúne las salidas en un nuevo vector, y la red encadena las capas; ambas son bucles directos sobre esa misma operación. La activación no forma parte de la neurona: cada experimento la aplica sobre la salida lineal $z$.
 
-\lstinputlisting[caption={Propagación de una neurona (\texttt{src/neural/neuron.rs})},label=cod:of-neuron]{generado/codigo/of_neuron.rs}
 
 \subsection{Activaciones, pérdida, gradiente y optimizador}
-El Código~\ref{cod:of-activacion} implementa Sigmoid y ReLU según las Ecuaciones~\eqref{eq:sigmoid} y~\eqref{eq:relu}. El Código~\ref{cod:of-mse} implementa el MSE y su derivada (Ecuación~\eqref{eq:mse}); el Código~\ref{cod:of-gradient} convierte el error de una salida en los gradientes de sus pesos y de su bias, y el Código~\ref{cod:of-optimizer} aplica la regla de descenso de gradiente de la Ecuación~\eqref{eq:gd}.
+Las activaciones Sigmoid y ReLU se implementan según las Ecuaciones~\eqref{eq:sigmoid} y~\eqref{eq:relu}, y el MSE y su derivada, según la Ecuación~\eqref{eq:mse}; el Código~\ref{cod:of-gradient} convierte el error de una salida en los gradientes de sus pesos y de su bias, y el Código~\ref{cod:of-optimizer} aplica la regla de descenso de gradiente de la Ecuación~\eqref{eq:gd}.
 
-\lstinputlisting[caption={Funciones de activación (\texttt{src/neural/activation.rs})},label=cod:of-activacion]{generado/codigo/of_activacion.rs}
-\lstinputlisting[caption={Cálculo del error cuadrático medio (\texttt{src/learning/loss.rs})},label=cod:of-mse]{generado/codigo/of_mse.rs}
 \needspace{8\baselineskip}\lstinputlisting[caption={Gradientes de pesos y bias (\texttt{src/learning/gradient.rs})},label=cod:of-gradient]{generado/codigo/of_gradient.rs}
 \lstinputlisting[caption={Descenso de gradiente (\texttt{src/learning/optimizer.rs})},label=cod:of-optimizer]{generado/codigo/of_optimizer.rs}
 
@@ -23,11 +20,17 @@ El experimento de vocales convierte las cinco salidas lineales en probabilidades
 \lstinputlisting[caption={Softmax numéricamente estable (\texttt{src/experiments/vowels.rs})},label=cod:of-softmax]{generado/codigo/of_softmax.rs}
 
 \section{Experimento oficial 1: aprender $y=2x$}\label{sec:of-lineal}
-Una neurona lineal con peso y bias iniciales en cero aprende la relación $y=2x$ a partir de \OfLinN{} muestras ($x\in\{1,2,3,4,7,8\}$), con $\alpha=\OfLinAlpha$ y pérdida MSE. En cada época se acumula el gradiente de todas las muestras y se actualizan los parámetros una sola vez (descenso de gradiente por lote completo, Código~\ref{cod:of-lin}); el entrenamiento se detiene cuando el MSE es menor o igual que $10^{-12}$ o al llegar a 10\,000 épocas.
+Una neurona lineal con peso y bias iniciales en cero aprende la relación $y=2x$ a partir de \OfLinN{} muestras ($x\in\{1,2,3,4,7,8\}$), con $\alpha=\OfLinAlpha$ y pérdida MSE. En cada época se acumula el gradiente de todas las muestras y se actualizan los parámetros una sola vez (descenso de gradiente por lote completo); el entrenamiento se detiene cuando el MSE es menor o igual que $10^{-12}$ o al llegar a 10\,000 épocas.
 
-\lstinputlisting[caption={Época de entrenamiento de la regresión $y=2x$ (\texttt{src/experiments/linear.rs})},label=cod:of-lin]{generado/codigo/of_lin_epoca.rs}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.97\textwidth]{figuras/fig_terminal_lineal.png}
+\caption{Esquema del experimento oficial $y=2x$ (entrada, cálculo y salida) y tarjeta con su salida real en terminal}
+\label{fig:term-lineal}
+\fuente{Elaboración propia. Salida real del binario: \path{resultados/oficial/lineal.txt}.}
+\end{figure}
 
-La meta se alcanzó en la época \OfLinEpocas{}: el MSE descendió de \OfLinMseIni{} a \OfLinMseFin, con $w=\OfLinPeso$ y $b=\OfLinBias$. La Tabla~\ref{tab:of-lineal} muestra la evolución registrada por el programa, que informa cada 20 épocas, y la Figura~\ref{fig:of-lineal} la representa gráficamente.
+La meta se alcanzó en la época \OfLinEpocas{}: el MSE descendió de \OfLinMseIni{} a \OfLinMseFin, con $w=\OfLinPeso$ y $b=\OfLinBias$. La Tabla~\ref{tab:of-lineal} muestra la evolución registrada por el programa, que informa cada 20 épocas, y la Figura~\ref{fig:of-lineal} la representa gráficamente; la Figura~\ref{fig:term-lineal} resume el flujo del experimento y su salida real en terminal.
 
 \begin{table}[!htbp]
 \caption{Evolución del entrenamiento oficial de $y=2x$}\label{tab:of-lineal}
@@ -64,9 +67,15 @@ $x$ & Esperado & Predicción & Error \\
 La pérdida decrece de forma aproximadamente exponencial, como corresponde a un problema cuadrático convexo con una tasa de aprendizaje estable. El salto inicial de 95.33 a 0.02 en las primeras 20 épocas refleja que el peso se acerca a 2 casi de inmediato, mientras el bias, que crece al principio para compensar el error, tarda cientos de épocas en volver a cero. Los errores residuales del orden de $10^{-6}$ de la Tabla~\ref{tab:of-linpred} son el límite práctico de la aritmética \texttt{f32}.
 
 \section{Experimento oficial 2: clasificación booleana}\label{sec:of-bool}
-Una neurona Sigmoid aprende a clasificar la entrada 0 como falso y la entrada 1 como verdadero; la clase se decide con el umbral $0.5$. El gradiente de cada muestra es $(p-y)/N$ (Código~\ref{cod:of-bool}), que coincide con la Ecuación~\eqref{eq:ce} para la entropía cruzada binaria. Se entrena durante \OfBoolEpocas{} épocas con $\alpha=\OfBoolAlpha$ y el programa imprime en cada época los gradientes y la actualización de los parámetros.
+Una neurona Sigmoid aprende a clasificar la entrada 0 como falso y la entrada 1 como verdadero; la clase se decide con el umbral $0.5$. El gradiente de cada muestra es $(p-y)/N$, que coincide con la Ecuación~\eqref{eq:ce} para la entropía cruzada binaria. Se entrena durante \OfBoolEpocas{} épocas con $\alpha=\OfBoolAlpha$ y el programa imprime en cada época los gradientes y la actualización de los parámetros.
 
-\lstinputlisting[caption={Gradiente de la clasificación booleana (\texttt{src/experiments/true\_false.rs})},label=cod:of-bool]{generado/codigo/of_bool_muestras.rs}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.97\textwidth]{figuras/fig_terminal_booleano.png}
+\caption{Esquema del experimento oficial de clasificación booleana y tarjeta con su salida real en terminal}
+\label{fig:term-booleano}
+\fuente{Elaboración propia. Salida real del binario: \path{resultados/oficial/booleano.txt}.}
+\end{figure}
 
 Al final, $w=\OfBoolW$ y $b=\OfBoolB$; la probabilidad de verdadero es \OfBoolPcero{} para la entrada 0 y \OfBoolPuno{} para la entrada 1, de modo que ambas se clasifican correctamente (exactitud \OfBoolAcc). La Tabla~\ref{tab:of-bool} y la Figura~\ref{fig:of-bool} muestran la evolución.
 
@@ -92,7 +101,7 @@ Al final, $w=\OfBoolW$ y $b=\OfBoolB$; la probabilidad de verdadero es \OfBoolPc
 En la primera época el bias no cambia: con parámetros nulos ambas probabilidades valen $0.5$ y los errores $(0.5-0)$ y $(0.5-1)$ se cancelan. A partir de allí el peso crece y el bias se vuelve negativo, separando las dos probabilidades del umbral. Como el problema es linealmente separable, una sola neurona basta; el problema XOR, que no lo es, se analiza con el motor complementario en la Sección~\ref{sec:exp2}.
 
 \section{Experimento oficial 3: reconocimiento de vocales}\label{sec:of-voc}
-Cada vocal se dibuja como una cuadrícula binaria de $5\times5$ (Figura~\ref{fig:of-voc}a) y se aplana en 25 entradas. Una capa de cinco neuronas, una por vocal, produce cinco puntuaciones que softmax convierte en probabilidades; la salida esperada es un vector \emph{one-hot}. El entrenamiento usa \OfVocEpocas{} épocas, $\alpha=\OfVocAlpha$ y descenso de gradiente por lote completo: el Código~\ref{cod:of-voc} acumula los gradientes de las cinco muestras y el Código~\ref{cod:of-vocupd} actualiza las neuronas. La Figura~\ref{fig:flujo-vocal} muestra el recorrido completo de la vocal A: la cuadrícula de $5\times5$ píxeles se aplana en el vector de entrada, cada neurona calcula su puntuación y softmax las convierte en probabilidades; el gradiente $(p-y)$ ajusta los pesos en cada época hasta que la clase correcta concentra casi toda la probabilidad.
+Cada vocal se dibuja como una cuadrícula binaria de $5\times5$ (Figura~\ref{fig:of-voc}a) y se aplana en 25 entradas. Una capa de cinco neuronas, una por vocal, produce cinco puntuaciones que softmax convierte en probabilidades; la salida esperada es un vector \emph{one-hot}. El entrenamiento usa \OfVocEpocas{} épocas, $\alpha=\OfVocAlpha$ y descenso de gradiente por lote completo: el entrenamiento acumula los gradientes de las cinco muestras y actualiza las neuronas una vez por época. La Figura~\ref{fig:flujo-vocal} muestra el recorrido completo de la vocal A: la cuadrícula de $5\times5$ píxeles se aplana en el vector de entrada, cada neurona calcula su puntuación y softmax las convierte en probabilidades; el gradiente $(p-y)$ ajusta los pesos en cada época hasta que la clase correcta concentra casi toda la probabilidad.
 
 \begin{figure}[!htbp]
 \centering
@@ -102,8 +111,13 @@ Cada vocal se dibuja como una cuadrícula binaria de $5\times5$ (Figura~\ref{fig
 \fuente{Elaboración propia. Probabilidades reales del experimento oficial: \path{resultados/oficial/vocal_a.csv}.}
 \end{figure}
 
-\needspace{9\baselineskip}\lstinputlisting[caption={Acumulación de gradientes con softmax (\texttt{src/experiments/vowels.rs})},label=cod:of-voc]{generado/codigo/of_voc_muestras.rs}
-\lstinputlisting[caption={Actualización de las cinco neuronas (\texttt{src/experiments/vowels.rs})},label=cod:of-vocupd]{generado/codigo/of_voc_update.rs}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.97\textwidth]{figuras/fig_terminal_vocal.png}
+\caption{Esquema del experimento oficial de reconocimiento de vocales y tarjeta con su salida real en terminal}
+\label{fig:term-vocal}
+\fuente{Elaboración propia. Salida real del binario: \path{resultados/oficial/vocal_a.txt}.}
+\end{figure}
 
 La red reconoce las cinco vocales con una confianza final entre \OfVocConfMin{} y \OfVocConfMax, y la orden \texttt{cargo run -- vocal a} reconoce la A con \OfVocalAProb. La Tabla~\ref{tab:of-voc} y la Figura~\ref{fig:of-voc} muestran la evolución de la probabilidad asignada a la clase correcta.
 
@@ -145,7 +159,7 @@ Experimento & Orden & Pared (s) & Cómputo sin pausas (ms) \\
 \end{table}
 
 \section{Validación complementaria con el motor extendido}\label{sec:complementario}
-El repositorio oficial no define pruebas automatizadas ni entrena redes con capas ocultas. El motor extendido, escrito por el autor en la etapa previa con la misma base matemática, cubre esos aspectos: implementa la retropropagación multicapa (Ecuaciones~\eqref{eq:deltaL}--\eqref{eq:gradW}) en \texttt{f64}, valida los gradientes con 52 pruebas automatizadas, resuelve XOR, evalúa las vocales con ruido y mide tiempos de entrenamiento e inferencia. Sus resultados no sustituyen a los del repositorio oficial: verifican de forma independiente las ecuaciones que este utiliza y muestran hasta dónde puede extenderse.
+El repositorio oficial no define pruebas automatizadas ni entrena redes con capas ocultas. El motor extendido, escrito por el equipo en la etapa previa con la misma base matemática, cubre esos aspectos: implementa la retropropagación multicapa (Ecuaciones~\eqref{eq:deltaL}--\eqref{eq:gradW}) en \texttt{f64}, valida los gradientes con 52 pruebas automatizadas, resuelve XOR, evalúa las vocales con ruido y mide tiempos de entrenamiento e inferencia. Sus resultados no sustituyen a los del repositorio oficial: verifican de forma independiente las ecuaciones que este utiliza y muestran hasta dónde puede extenderse.
 
 \subsection{Resultados de verificación}
 La suite de pruebas cuenta con 52 pruebas automatizadas (51 en la biblioteca y 1 en la CLI), todas aprobadas. Incluyen valores calculados a mano, errores de dimensión, propiedades matemáticas, determinismo del PRNG, convergencia real de $y=2x$ y XOR, y verificación numérica de gradientes según la Ecuación~\eqref{eq:gradcheck} sobre redes 2-4-1, 3-5-4-2 y 25-10-5. La salida completa de las pruebas se reproduce en el Anexo~\ref{anx:tests}. Adicionalmente, la propuesta de limpieza del repositorio oficial incluida en este proyecto (\path{propuesta_pr_oficial/}) incorpora 30 pruebas unitarias y de integración que validan directamente sus componentes ---\texttt{Matrix}, \texttt{Vector}, \texttt{Network}, activaciones, pérdida, gradientes y la convergencia de los tres experimentos---, todas aprobadas.
@@ -244,7 +258,7 @@ Respecto a la tasa de aprendizaje, con $\alpha=0.01$ la red apenas avanza en \Ed
 El experimento oficial de vocales evalúa los mismos cinco patrones con los que entrena. El motor complementario extiende el problema con una red 25-10-5, variantes ruidosas y un conjunto de prueba separado, lo que permite medir generalización.
 
 \subsubsection*{Conjunto de datos}
-Cada vocal se representa como una matriz binaria de $5\times5$ (Figura~\ref{fig:dataset}), aplanada en un vector de 25 entradas. La salida usa codificación \emph{one-hot} de 5 posiciones. El conjunto de entrenamiento contiene \EtresNEnt{} muestras (los 5 prototipos y 4 variantes por vocal con un píxel invertido). El conjunto de prueba contiene \EtresNPru{} muestras distintas de las de entrenamiento: 10 variantes por vocal para cada nivel de ruido de 1 a 5 píxeles invertidos. El ruido se genera invirtiendo $k$ píxeles elegidos mediante el barajado de Fisher--Yates (Código~\ref{cod:ruido}).
+Cada vocal se representa como una matriz binaria de $5\times5$ (Figura~\ref{fig:dataset}), aplanada en un vector de 25 entradas. La salida usa codificación \emph{one-hot} de 5 posiciones. El conjunto de entrenamiento contiene \EtresNEnt{} muestras (los 5 prototipos y 4 variantes por vocal con un píxel invertido). El conjunto de prueba contiene \EtresNPru{} muestras distintas de las de entrenamiento: 10 variantes por vocal para cada nivel de ruido de 1 a 5 píxeles invertidos. El ruido se genera invirtiendo $k$ píxeles elegidos mediante el barajado de Fisher--Yates.
 
 \begin{figure}[!htbp]
 \caption{Prototipos binarios $5\times5$ y ejemplos con ruido del conjunto de vocales}\label{fig:dataset}
@@ -252,7 +266,6 @@ Cada vocal se representa como una matriz binaria de $5\times5$ (Figura~\ref{fig:
 \fuente{Celda oscura = 1, celda clara = 0. Fuente: \path{resultados/dataset_vocales.csv}.}
 \end{figure}
 
-\lstinputlisting[caption={Variantes con $k$ píxeles invertidos (\texttt{src/experiments/exp3\_vocales.rs})},label=cod:ruido]{generado/codigo/con_ruido.rs}
 
 \subsubsection*{Resultados}
 La red 25-10-5 (Sigmoid/Sigmoid, 315 parámetros) se entrenó durante \EtresEpocas{} épocas con $\alpha=\EtresAlpha$. Alcanzó en entrenamiento un MSE de \EtresMseEnt{} con exactitud de \EtresAccEnt, y en prueba un MSE de \EtresMsePru{} con exactitud de \EtresAccPru. La Figura~\ref{fig:exp3train} muestra la evolución del error, la Tabla~\ref{tab:ruido} desglosa la exactitud por nivel de ruido, y la Tabla~\ref{tab:confusion} y la Figura~\ref{fig:confusion} presentan la matriz de confusión.

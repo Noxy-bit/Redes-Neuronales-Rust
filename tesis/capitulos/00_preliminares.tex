@@ -9,52 +9,56 @@
 \vspace{2pt}
 {\bfseries FACULTAD DE INGENIERÍA EN CIENCIAS DE LA COMPUTACIÓN\\ Y TELECOMUNICACIONES\par}
 \vspace{10pt}
-\includegraphics[height=4.6cm]{\LogoFICCT}\par
+\includegraphics[height=5.0cm]{\LogoFICCT}\par
 \vspace{10pt}
 {\small \Evento\par}
 \vspace{14pt}
-{\color{marino}\rule{0.8\textwidth}{0.8pt}\par\vspace{6pt}
-\LARGE\bfseries \Titulo\par\vspace{6pt}\rule{0.8\textwidth}{0.8pt}\par}
+{\color{marino}\LARGE\bfseries \Titulo\ \raisebox{-0.30\height}{\includegraphics[height=1.05cm]{figuras/ferris.png}}\par}
 \vspace{8pt}
 {\large Proyecto N.º \ProyNum\par}
 \vspace{10pt}
 \begin{tabular}{@{}rl@{}}
+\textbf{Área:} & Programación \\
+\textbf{Categoría:} & Básico \\
 \textbf{Materia:} & \Materia{} -- \Sigla \\
 \textbf{Grupo:} & \Grupo \\
 \textbf{Docente tutor:} & \DocenteTutor{} \\
 \textbf{Coordinador IICCT:} & \CoordinadorIICCT{} \\
 \end{tabular}\par
 \vspace{10pt}
-{\bfseries Integrante\par}\vspace{2pt}
+{\bfseries Integrantes\par}\vspace{2pt}
 {\small
 \begin{tabular}{@{}ll@{}}
 \toprule
 Nombre completo & ORCID \\
 \midrule
 Oscar Alejandro Nava Orihuela & 0009-0001-0485-3030 \\
+Alejandro Copa Machaca & 0009-0002-2765-3629 \\
 \bottomrule
 \end{tabular}\par}
 \vfill
 {\bfseries \Ciudad, \Anio\par}
 \end{titlepage}
+\AddToShipoutPictureBG{\MarcoSimple}
 
 % ================= IDENTIFICACIÓN DE INVESTIGADORES =================
 \setcounter{page}{2}
 \chapter*{Identificación de Investigadores y ORCID}
 \addcontentsline{toc}{chapter}{Identificación de Investigadores y ORCID}
-ORCID (\emph{Open Researcher and Contributor ID}) es un identificador digital persistente, gratuito y único de dieciséis dígitos que distingue a cada investigador de forma inequívoca, aun cuando existan homónimos o variaciones en la escritura de su nombre. Al vincularse con revistas, repositorios y bases de datos, ORCID permite que la producción científica de cada autor sea atribuida correctamente y pueda rastrearse a lo largo de toda su trayectoria académica. El investigador registró su identificador como parte de la formación en investigación promovida por el Instituto de Investigación de la FICCT (IICCT).
+ORCID (\emph{Open Researcher and Contributor ID}) es un identificador digital persistente, gratuito y único de dieciséis dígitos que distingue a cada investigador de forma inequívoca, aun cuando existan homónimos o variaciones en la escritura de su nombre. Al vincularse con revistas, repositorios y bases de datos, ORCID permite que la producción científica de cada autor sea atribuida correctamente y pueda rastrearse a lo largo de toda su trayectoria académica. Los integrantes registraron sus identificadores como parte de la formación en investigación promovida por el Instituto de Investigación de la FICCT (IICCT).
 
 \begin{table}[H]
-\caption{Identificación del investigador responsable}\label{tab:integrantes}
+\caption{Identificación de los integrantes del proyecto}\label{tab:integrantes}
 \small\setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright}X l >{\raggedright}p{2.3cm} l l >{\raggedright\arraybackslash}p{2.4cm}@{}}
 \toprule
 Nombre completo & Registro & Carrera & Grupo & ORCID & Rol \\
 \midrule
-Oscar Alejandro Nava Orihuela & 226037215 & Ing. Informática & SH & 0009-0001-0485-3030 & Investigador -- Expositor \\
+Oscar Alejandro Nava Orihuela & 226037215 & Ing. Informática & SH & 0009-0001-0485-3030 & Líder -- Investigador -- Expositor \\
+Alejandro Copa Machaca & 226035921 & Ing. Informática & SH & 0009-0002-2765-3629 & Investigador -- Expositor \\
 \bottomrule
 \end{tabularx}
-\par\smallskip{\footnotesize\emph{Nota.} El investigador pertenece al grupo SH de la asignatura Programación 1 (INF120). Correo institucional: \texttt{oanavao126@ficct.uagrm.edu.bo}. Las áreas de trabajo se describen en el Anexo~\ref{anx:roles}.}
+\par\smallskip{\footnotesize\emph{Nota.} Los integrantes pertenecen al grupo SH de la asignatura Programación 1 (INF120). Correo institucional del líder: \texttt{oanavao126@ficct.uagrm.edu.bo}. Las áreas de trabajo se describen en el Anexo~\ref{anx:roles}.}
 \end{table}
 
 % ================= AGRADECIMIENTOS =================
@@ -66,18 +70,18 @@ Al \textbf{\CoordinadorIICCT}, Coordinador del Instituto de Investigación de la
 
 A la \textbf{Universidad Autónoma Gabriel René Moreno (UAGRM)}, a la \textbf{Facultad de Ingeniería en Ciencias de la Computación y Telecomunicaciones (FICCT)} y al \textbf{Instituto de Investigación (IICCT)}, por el espacio formativo e institucional que brindan a los estudiantes de los primeros semestres.
 
-A mi familia, por su apoyo, su paciencia y la motivación constante durante el desarrollo del proyecto.
+A nuestras familias, por su apoyo, su paciencia y la motivación constante durante el desarrollo del proyecto.
 
 % ================= RESUMEN / ABSTRACT =================
 \chapter*{Resumen}
 \addcontentsline{toc}{chapter}{Resumen}
-El presente trabajo documenta la construcción de una red neuronal artificial implementada desde cero en el lenguaje Rust, sin \emph{frameworks} de aprendizaje automático ni bibliotecas externas de álgebra lineal. La implementación principal es el repositorio oficial del proyecto, \texttt{lanorrron/neural-network}, organizado en los módulos \texttt{math} (vectores y matrices genéricos), \texttt{neural} (neurona, capa, red y activaciones Sigmoid y ReLU), \texttt{learning} (error cuadrático medio, gradientes y descenso de gradiente) y \texttt{experiments}. Se ejecutaron y auditaron sus tres experimentos, deterministas y con pesos iniciales nulos: la regresión $y = 2x$ alcanzó un MSE de \OfLinMseFin{} en \OfLinEpocas{} épocas con $w=\OfLinPeso$; la clasificación booleana logró \OfBoolAcc{} de exactitud; y una capa softmax reconoció las cinco vocales A, E, I, O, U, representadas en matrices binarias de $5\times5$, con confianzas entre \OfVocConfMin{} y \OfVocConfMax. Un motor complementario desarrollado previamente por el autor verificó las ecuaciones con 52 pruebas automatizadas, incluido \emph{gradient checking}, y extendió el estudio a redes con capa oculta: en la compuerta XOR, el perceptrón se estancó en \EdosAccPer{} mientras la red 2-4-1 logró \EdosAccMul{}, y las vocales con ruido alcanzaron \EtresAccPru{} sobre \EtresNPru{} muestras de prueba. Los resultados demuestran que es posible comprender y construir los fundamentos del aprendizaje automático con herramientas abiertas y de bajo costo.
+El presente trabajo documenta la construcción de una red neuronal artificial implementada desde cero en el lenguaje Rust, sin \emph{frameworks} de aprendizaje automático ni bibliotecas externas de álgebra lineal. La implementación principal es el repositorio oficial del proyecto, \texttt{lanorrron/neural-network}, organizado en los módulos \texttt{math} (vectores y matrices genéricos), \texttt{neural} (neurona, capa, red y activaciones Sigmoid y ReLU), \texttt{learning} (error cuadrático medio, gradientes y descenso de gradiente) y \texttt{experiments}. Se ejecutaron y auditaron sus tres experimentos, deterministas y con pesos iniciales nulos: la regresión $y = 2x$ alcanzó un MSE de \OfLinMseFin{} en \OfLinEpocas{} épocas con $w=\OfLinPeso$; la clasificación booleana logró \OfBoolAcc{} de exactitud; y una capa softmax reconoció las cinco vocales A, E, I, O, U, representadas en matrices binarias de $5\times5$, con confianzas entre \OfVocConfMin{} y \OfVocConfMax. Un motor complementario desarrollado previamente por el equipo verificó las ecuaciones con 52 pruebas automatizadas, incluido \emph{gradient checking}, y extendió el estudio a redes con capa oculta: en la compuerta XOR, el perceptrón se estancó en \EdosAccPer{} mientras la red 2-4-1 logró \EdosAccMul{}, y las vocales con ruido alcanzaron \EtresAccPru{} sobre \EtresNPru{} muestras de prueba. Los resultados demuestran que es posible comprender y construir los fundamentos del aprendizaje automático con herramientas abiertas y de bajo costo.
 
 \medskip\noindent\textbf{Palabras clave:} redes neuronales artificiales, descenso de gradiente, softmax, Rust, álgebra lineal, aprendizaje automático.
 
 \chapter*{Abstract}
 \addcontentsline{toc}{chapter}{Abstract}
-This work documents the construction of an artificial neural network implemented from scratch in the Rust programming language, without machine learning frameworks or external linear algebra libraries. The main implementation is the project's official repository, \texttt{lanorrron/neural-network}, organized into the modules \texttt{math} (generic vectors and matrices), \texttt{neural} (neuron, layer, network and Sigmoid and ReLU activations), \texttt{learning} (mean squared error, gradients and gradient descent) and \texttt{experiments}. Its three deterministic experiments, starting from zero weights, were executed and audited: the $y = 2x$ regression reached an MSE of \OfLinMseFin{} in \OfLinEpocas{} epochs with $w=\OfLinPeso$; the Boolean classification reached \OfBoolAcc{} accuracy; and a softmax layer recognized the five vowels A, E, I, O, U, encoded as $5\times5$ binary matrices, with confidences between \OfVocConfMin{} and \OfVocConfMax. A complementary engine previously developed by the author verified the equations with 52 automated tests, including gradient checking, and extended the study to networks with a hidden layer: on the XOR gate, the perceptron stalled at \EdosAccPer{} while the 2-4-1 network reached \EdosAccMul{}, and noisy vowels reached \EtresAccPru{} on \EtresNPru{} test samples. The results show that the foundations of machine learning can be understood and built with open, low-cost tools.
+This work documents the construction of an artificial neural network implemented from scratch in the Rust programming language, without machine learning frameworks or external linear algebra libraries. The main implementation is the project's official repository, \texttt{lanorrron/neural-network}, organized into the modules \texttt{math} (generic vectors and matrices), \texttt{neural} (neuron, layer, network and Sigmoid and ReLU activations), \texttt{learning} (mean squared error, gradients and gradient descent) and \texttt{experiments}. Its three deterministic experiments, starting from zero weights, were executed and audited: the $y = 2x$ regression reached an MSE of \OfLinMseFin{} in \OfLinEpocas{} epochs with $w=\OfLinPeso$; the Boolean classification reached \OfBoolAcc{} accuracy; and a softmax layer recognized the five vowels A, E, I, O, U, encoded as $5\times5$ binary matrices, with confidences between \OfVocConfMin{} and \OfVocConfMax. A complementary engine previously developed by the team verified the equations with 52 automated tests, including gradient checking, and extended the study to networks with a hidden layer: on the XOR gate, the perceptron stalled at \EdosAccPer{} while the 2-4-1 network reached \EdosAccMul{}, and noisy vowels reached \EtresAccPru{} on \EtresNPru{} test samples. The results show that the foundations of machine learning can be understood and built with open, low-cost tools.
 
 \medskip\noindent\textbf{Keywords:} artificial neural networks, gradient descent, softmax, Rust, linear algebra, machine learning.
 

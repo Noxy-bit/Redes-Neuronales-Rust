@@ -37,13 +37,13 @@ for i, line in enumerate(['Señor', 'Lic. Edwin Vargas Yapura', 'Coordinador del
     par = p(line, bold=(i == 1))
     par.paragraph_format.space_after = Pt(0)
 p('Ref.: Compromiso de Acompañamiento Docente y Corresponsabilidad Estudiantil en el Desarrollo del Proyecto de Investigación – Feria Facultativa FICCT 2-2026 (Proyecto N.º 128)', bold=True, align=WD_ALIGN_PARAGRAPH.RIGHT)
-p('De mi mayor consideración:')
-p('El estudiante participante en la Feria Facultativa de Proyectos de Investigación y Emprendimiento, Gestión 2-2026, expresa su compromiso de terminar el proyecto con calidad, y participar activamente en la presentación y defensa del proyecto durante la Feria.', indent=True).alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-p('Asimismo, el Docente Tutor de Asignatura, manifiesta su conformidad sobre el Avance y Contenido del Documento del Proyecto. Este documento oficializa el compromiso conjunto entre Estudiante, Tutor e Instituto de Investigación, desde la etapa del primer avance, hasta la culminación del documento final.', indent=True).alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+p('De nuestra mayor consideración:')
+p('El equipo conformado para participar en la Feria Facultativa de Proyectos de Investigación y Emprendimiento, Gestión 2-2026, expresa su compromiso de terminar el proyecto con calidad, y participar activamente en la presentación y defensa del proyecto durante la Feria.', indent=True).alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+p('Asimismo, el Docente Tutor de Asignatura, manifiesta su conformidad sobre el Avance y Contenido del Documento del Proyecto. Este documento oficializa el compromiso conjunto entre Equipo, Tutor e Instituto de Investigación, desde la etapa del primer avance, hasta la culminación del documento final.', indent=True).alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
 p('Nota importante:', bold=True)
 p('Todos los integrantes del proyecto deberán contar con una cuenta de investigador en la plataforma ORCID, con el objetivo de fortalecer su identidad académica y facilitar la futura producción científica.', indent=True).alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
 p('Registro ORCID: https://orcid.org/register', italic=True, indent=True)
-p('Sin otro particular, saludo atentamente.')
+p('Sin otro particular, saludamos atentamente.')
 
 for label, valor in [('Materia:', 'Programación 1'), ('Sigla:', 'INF120'), ('Grupo:', 'SH')]:
     par = doc.add_paragraph()
@@ -55,7 +55,7 @@ for label, valor in [('Materia:', 'Programación 1'), ('Sigla:', 'INF120'), ('Gr
 
 p('Integrantes Equipo de Trabajo:', bold=True)
 
-tab = doc.add_table(rows=2, cols=5)
+tab = doc.add_table(rows=3, cols=5)
 tab.style = 'Table Grid'
 tab.alignment = WD_TABLE_ALIGNMENT.CENTER
 headers = ['Alumno', 'Registro', 'Carrera', 'Enlace ORCID', 'Firma']
@@ -64,12 +64,16 @@ for j, h in enumerate(headers):
     cell.text = h
     cell.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
     cell.paragraphs[0].runs[0].bold = True
-vals = ['Oscar Alejandro Nava Orihuela', '226037215', 'Ingeniería Informática', '0009-0001-0485-3030', '']
-for j, v in enumerate(vals):
-    cell = tab.rows[1].cells[j]
-    cell.text = v
-    cell.paragraphs[0].paragraph_format.space_before = Pt(10)
-    cell.paragraphs[0].paragraph_format.space_after = Pt(10)
+filas = [
+    ['Oscar Alejandro Nava Orihuela', '226037215', 'Ingeniería Informática', '0009-0001-0485-3030', ''],
+    ['Alejandro Copa Machaca', '226035921', 'Ingeniería Informática', '0009-0002-2765-3629', ''],
+]
+for i, vals in enumerate(filas):
+    for j, v in enumerate(vals):
+        cell = tab.rows[i + 1].cells[j]
+        cell.text = v
+        cell.paragraphs[0].paragraph_format.space_before = Pt(10)
+        cell.paragraphs[0].paragraph_format.space_after = Pt(10)
 widths = [Cm(4.1), Cm(2.0), Cm(2.6), Cm(3.2), Cm(2.8)]
 for row in tab.rows:
     for j, w in enumerate(widths):

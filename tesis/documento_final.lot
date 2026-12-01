@@ -1,0 +1,40 @@
+\selectlanguage *{spanish}
+\contentsline {table}{\numberline {1}{\ignorespaces Identificación de los integrantes del proyecto\relax }}{ii}{table.caption.2}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {1.1}{\ignorespaces Matriz de objetivos específicos, indicadores y medios de verificación\relax }}{8}{table.caption.11}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces Correspondencia entre contenidos de Programación 1 y el código del proyecto\relax }}{10}{table.caption.12}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Comparación cualitativa de Rust puro frente a Python/NumPy y C++ con fines educativos\relax }}{25}{table.caption.18}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces Fases de desarrollo, entregables y criterios de aceptación\relax }}{27}{table.caption.20}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Módulos del repositorio oficial\relax }}{29}{table.caption.22}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Distribución de las pruebas del motor complementario por módulo\relax }}{31}{table.caption.24}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Configuración de los experimentos\relax }}{32}{table.caption.25}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Evolución del entrenamiento oficial de $y=2x$\relax }}{36}{table.caption.27}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Predicciones finales del experimento oficial $y=2x$\relax }}{36}{table.caption.29}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Traza del experimento oficial de clasificación booleana\relax }}{37}{table.caption.31}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces Probabilidad de la clase correcta por época en el experimento oficial de vocales\relax }}{40}{table.caption.35}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces Tiempos de ejecución del repositorio oficial\relax }}{41}{table.caption.37}%
+\contentsline {table}{\numberline {5.6}{\ignorespaces Prueba de escritorio de la neurona lineal para $y=2x$ (primeras 10 iteraciones)\relax }}{42}{table.caption.38}%
+\contentsline {table}{\numberline {5.7}{\ignorespaces Predicciones finales para XOR\relax }}{44}{table.caption.40}%
+\contentsline {table}{\numberline {5.8}{\ignorespaces Efecto de la tasa de aprendizaje en la red 2-4-1 para XOR\relax }}{45}{table.caption.42}%
+\contentsline {table}{\numberline {5.9}{\ignorespaces Exactitud de prueba por nivel de ruido\relax }}{47}{table.caption.46}%
+\contentsline {table}{\numberline {5.10}{\ignorespaces Matriz de confusión del conjunto de prueba\relax }}{48}{table.caption.47}%
+\contentsline {table}{\numberline {5.11}{\ignorespaces Distancia de Hamming entre los prototipos $5\times 5$ de las vocales\relax }}{48}{table.caption.48}%
+\contentsline {table}{\numberline {5.12}{\ignorespaces Tiempos reales de entrenamiento e inferencia\relax }}{49}{table.caption.49}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {6.1}{\ignorespaces Software requerido y opcional\relax }}{50}{table.caption.50}%
+\contentsline {table}{\numberline {6.2}{\ignorespaces Órdenes de la interfaz de línea de comandos del repositorio oficial\relax }}{51}{table.caption.51}%
+\contentsline {table}{\numberline {6.3}{\ignorespaces Archivos de resultados de la auditoría del repositorio oficial\relax }}{52}{table.caption.52}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {7.1}{\ignorespaces Verificación de los objetivos específicos\relax }}{56}{table.caption.53}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {B.1}{\ignorespaces Inventario de archivos \texttt {.drawio} del proyecto\relax }}{63}{table.caption.57}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {C.1}{\ignorespaces Integrantes del proyecto e identificadores ORCID\relax }}{64}{table.caption.58}%
+\contentsline {table}{\numberline {C.2}{\ignorespaces Responsabilidades principales de los integrantes\relax }}{64}{table.caption.59}%
+\addvspace {10\p@ }
