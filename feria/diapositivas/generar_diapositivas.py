@@ -1,4 +1,4 @@
-"""Diapositivas oficiales Proy-128 — 12 slides 16:9 (1280x720) -> PDF con Chrome headless."""
+"""Diapositivas oficiales Proy-128 — rediseño visual: 13 slides 16:9 con ilustraciones SVG."""
 import subprocess, shutil
 from pathlib import Path
 
@@ -12,354 +12,396 @@ CSS = """
 @page { size: 1280px 720px; margin: 0; }
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family: 'DejaVu Sans', 'Liberation Sans', sans-serif; }
-.slide { width:1280px; height:720px; page-break-after:always; overflow:hidden; position:relative; padding:44px 60px; }
+.slide { width:1280px; height:720px; page-break-after:always; overflow:hidden; position:relative; padding:40px 56px; }
 .slide.dark { background:#070B1E; color:#E7ECF5; }
 .slide.light { background:#F8FAFC; color:#131B2E; }
-.accent { color:#00D4FF; }
-.purp { color:#A855F7; }
-.indigo { color:#6366F1; }
-.rust { color:#F97316; }
-h1 { font-size:52px; font-weight:800; letter-spacing:-0.5px; }
-h2 { font-size:30px; font-weight:800; margin-bottom:14px; }
-h2 .n { display:inline-block; min-width:44px; height:44px; line-height:44px; text-align:center; border-radius:11px;
-        background:linear-gradient(135deg,#6366F1,#A855F7); color:#fff; font-size:22px; margin-right:12px; vertical-align:2px; }
-.light h2 { color:#131B2E; border-bottom:3px solid #6366F1; padding-bottom:8px; }
-.kicker { font-size:13px; letter-spacing:2.5px; text-transform:uppercase; color:#00D4FF; font-weight:700; margin-bottom:6px; }
-.light .kicker { color:#6366F1; }
-ul.b { list-style:none; }
-ul.b li { font-size:17px; padding-left:24px; position:relative; margin-bottom:9px; line-height:1.32; }
-ul.b li::before { content:"▸"; position:absolute; left:0; color:#00D4FF; font-weight:800; }
-.light ul.b li::before { color:#6366F1; }
-ul.b li b { color:inherit; }
-.grid { display:flex; gap:18px; }
-.card { border-radius:14px; padding:16px 18px; }
-.dark .card { background:rgba(255,255,255,0.05); border:1px solid rgba(0,212,255,0.25); }
-.light .card { background:#fff; border:1px solid #E2E8F0; box-shadow:0 2px 8px rgba(19,27,46,0.06); }
-.kpi { text-align:center; }
-.kpi .v { font-size:34px; font-weight:800; }
-.kpi .l { font-size:12.5px; opacity:0.85; margin-top:2px; line-height:1.25; }
-img.fig { display:block; }
-.tag { display:inline-block; font-size:11px; font-weight:700; padding:3px 10px; border-radius:20px; background:#065f46; color:#d1fae5; letter-spacing:0.6px; }
-.foot { position:absolute; bottom:16px; left:60px; right:60px; font-size:10.5px; opacity:0.55; display:flex; justify-content:space-between; }
-.logos img { object-fit:contain; }
+.accent { color:#00D4FF; } .purp { color:#A855F7; } .indigo { color:#6366F1; } .rust { color:#F97316; }
+h2 { font-size:34px; font-weight:800; margin-bottom:10px; }
+.light h2 { color:#131B2E; }
+.dark h2 { color:#fff; }
+.kpi .v { font-size:54px; font-weight:800; line-height:1.05; }
+.kpi .l { font-size:15px; opacity:0.8; margin-top:4px; }
+.foot { position:absolute; bottom:14px; left:56px; right:56px; font-size:11px; opacity:0.5; display:flex; justify-content:space-between; }
+img.fig { display:block; margin:auto; }
 """
 
-def slide(cls, inner, num=None, total=12, dark=False):
+def slide(cls, inner, num=None, total=13):
     foot = ""
     if num:
         foot = f'<div class="foot"><span>Redes Neuronales desde Cero — Proyecto N.º 128</span><span>{num} / {total}</span></div>'
     return f'<div class="slide {cls}">{inner}{foot}</div>'
 
+# ============ SVG HELPERS ============
+def svg_ruta():
+    stops = [("1","Problema","#F97316"),("2","Propuesta Rust","#6366F1"),("3","Demos en vivo","#00D4FF"),("4","Validación","#A855F7"),("5","Conclusiones","#10b981")]
+    xs = [110, 340, 570, 800, 1030]
+    parts = [f'<svg width="1160" height="240" viewBox="0 0 1160 240">',
+             '<path d="M110,100 C240,60 320,140 450,100 S660,60 790,100 S1000,140 1080,96" fill="none" stroke="#C7D2FE" stroke-width="7" stroke-linecap="round" stroke-dasharray="1,16"/>']
+    for (n, lbl, c), x in zip(stops, xs):
+        y = 100 if x in (110, 570, 1030) else (86 if x == 340 else 108)
+        parts.append(f'<circle cx="{x}" cy="{y}" r="34" fill="{c}"/>')
+        parts.append(f'<text x="{x}" y="{y+9}" text-anchor="middle" font-size="27" font-weight="800" fill="#fff">{n}</text>')
+        parts.append(f'<text x="{x}" y="{y+72}" text-anchor="middle" font-size="21" font-weight="700" fill="#131B2E">{lbl}</text>')
+    parts.append('</svg>')
+    return "".join(parts)
+
+def svg_embudo():
+    niveles = [("Global","#6366F1",420),("Bolivia · Ley 164","#A855F7",340),("Santa Cruz","#00b4d8",260),("FICCT","#F97316",180)]
+    out = ['<svg width="560" height="430" viewBox="0 0 560 430">']
+    y = 20
+    for lbl, c, w in niveles:
+        x = (560 - w) / 2
+        out.append(f'<rect x="{x}" y="{y}" width="{w}" height="82" rx="20" fill="{c}" opacity="0.92"/>')
+        out.append(f'<text x="280" y="{y+52}" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">{lbl}</text>')
+        y += 98
+    out.append('<path d="M280,412 l-14,-20 h28 z" fill="#F97316"/>')
+    out.append('</svg>')
+    return "".join(out)
+
+def svg_arbol():
+    return '''<svg width="560" height="470" viewBox="0 0 560 470">
+<defs><linearGradient id="copag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6366F1"/><stop offset="1" stop-color="#A855F7"/></linearGradient></defs>
+<!-- copa -->
+<ellipse cx="280" cy="92" rx="175" ry="82" fill="url(#copag)" opacity="0.94"/>
+<ellipse cx="150" cy="120" rx="80" ry="52" fill="url(#copag)" opacity="0.9"/>
+<ellipse cx="410" cy="120" rx="80" ry="52" fill="url(#copag)" opacity="0.9"/>
+<!-- tronco -->
+<path d="M255,175 h50 l14,180 h-78 z" fill="#070B1E"/>
+<!-- raices -->
+<path d="M255,355 l-95,52 l22,14 l80,-40 z" fill="#070B1E"/>
+<path d="M305,355 l95,52 l-22,14 l-80,-40 z" fill="#070B1E"/>
+<path d="M270,355 l-30,60 l18,8 l32,-52 z" fill="#070B1E"/>
+<path d="M290,355 l30,60 l-18,8 l-32,-52 z" fill="#070B1E"/>
+<!-- textos copa: efectos -->
+<text x="280" y="52" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">EFECTOS</text>
+<text x="280" y="86" text-anchor="middle" font-size="16.5" font-weight="600" fill="#fff">Sin capacidad de depurar</text>
+<text x="280" y="112" text-anchor="middle" font-size="16.5" font-weight="600" fill="#fff">Solo usuarios, no creadores</text>
+<text x="280" y="138" text-anchor="middle" font-size="16.5" font-weight="600" fill="#fff">Brecha en primeros semestres</text>
+<!-- tronco: banda con el problema central -->
+<rect x="95" y="232" width="370" height="64" rx="14" fill="#070B1E" stroke="#00D4FF" stroke-width="2"/>
+<text x="280" y="257" text-anchor="middle" font-size="13.5" font-weight="800" fill="#00D4FF" letter-spacing="2">PROBLEMA CENTRAL</text>
+<text x="280" y="282" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">IA sin comprender sus fundamentos</text>
+<!-- raices: causas -->
+<text x="96" y="424" text-anchor="middle" font-size="14.5" font-weight="700" fill="#4338CA">Frameworks caja negra</text>
+<text x="466" y="424" text-anchor="middle" font-size="14.5" font-weight="700" fill="#4338CA">Dependencia de GPU</text>
+<text x="280" y="452" text-anchor="middle" font-size="14.5" font-weight="700" fill="#4338CA">Matemática desconectada</text>
+</svg>'''
+
+def svg_escalera():
+    pasos = ["Álgebra","Activaciones","Entrenamiento","Pruebas","Demos","Rendimiento"]
+    cols = ["#6366F1","#6366F1","#A855F7","#00b4d8","#F97316","#10b981"]
+    out = ['<svg width="1120" height="380" viewBox="0 0 1120 380">']
+    for i, (lbl, c) in enumerate(zip(pasos, cols)):
+        x = 30 + i * 180
+        h = 90 + i * 42
+        y = 360 - h
+        out.append(f'<rect x="{x}" y="{y}" width="160" height="{h}" rx="12" fill="{c}" opacity="0.92"/>')
+        out.append(f'<circle cx="{x+80}" cy="{y-24}" r="19" fill="#10b981"/>')
+        out.append(f'<text x="{x+80}" y="{y-17}" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">✓</text>')
+        out.append(f'<text x="{x+80}" y="{y+52}" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">{i+1}</text>')
+        out.append(f'<text x="{x+80}" y="{y+84}" text-anchor="middle" font-size="16.5" font-weight="700" fill="#fff">{lbl}</text>')
+    out.append('</svg>')
+    return "".join(out)
+
+def svg_neurona():
+    return '''<svg width="1060" height="430" viewBox="0 0 1060 430">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6366F1"/></marker>
+<marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#F97316"/></marker></defs>
+<!-- entradas -->
+<circle cx="90" cy="120" r="34" fill="#6366F1"/><text x="90" y="128" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">x₁</text>
+<circle cx="90" cy="215" r="34" fill="#6366F1"/><text x="90" y="223" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">x₂</text>
+<circle cx="90" cy="310" r="34" fill="#6366F1"/><text x="90" y="318" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">xₙ</text>
+<text x="90" y="60" text-anchor="middle" font-size="20" font-weight="800" fill="#131B2E">Entradas</text>
+<text x="90" y="272" text-anchor="middle" font-size="19" fill="#5B6B8C">⋮</text>
+<!-- conexiones con pesos -->
+<line x1="124" y1="120" x2="380" y2="200" stroke="#6366F1" stroke-width="3.5" marker-end="url(#arr)"/>
+<line x1="124" y1="215" x2="380" y2="215" stroke="#6366F1" stroke-width="3.5" marker-end="url(#arr)"/>
+<line x1="124" y1="310" x2="380" y2="232" stroke="#6366F1" stroke-width="3.5" marker-end="url(#arr)"/>
+<text x="230" y="140" font-size="19" font-weight="700" fill="#4338CA">w₁</text>
+<text x="240" y="205" font-size="19" font-weight="700" fill="#4338CA">w₂</text>
+<text x="230" y="300" font-size="19" font-weight="700" fill="#4338CA">wₙ + bias b</text>
+<text x="250" y="60" text-anchor="middle" font-size="20" font-weight="800" fill="#131B2E">Pesos + Bias</text>
+<!-- suma -->
+<circle cx="450" cy="215" r="52" fill="#070B1E"/>
+<text x="450" y="208" text-anchor="middle" font-size="26" font-weight="800" fill="#00D4FF">Σ</text>
+<text x="450" y="234" text-anchor="middle" font-size="14.5" fill="#9FB2D0">z = Σwᵢxᵢ+b</text>
+<!-- activacion -->
+<line x1="502" y1="215" x2="586" y2="215" stroke="#6366F1" stroke-width="3.5" marker-end="url(#arr)"/>
+<rect x="590" y="165" width="150" height="100" rx="16" fill="#A855F7"/>
+<text x="665" y="208" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">Activación</text>
+<text x="665" y="238" text-anchor="middle" font-size="18" fill="#F3E8FF">σ(z)</text>
+<!-- salida/error -->
+<line x1="740" y1="215" x2="824" y2="215" stroke="#6366F1" stroke-width="3.5" marker-end="url(#arr)"/>
+<circle cx="888" cy="215" r="56" fill="#F97316"/>
+<text x="888" y="207" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">Error</text>
+<text x="888" y="233" text-anchor="middle" font-size="16" fill="#FFF7ED">MSE</text>
+<text x="888" y="120" text-anchor="middle" font-size="20" font-weight="800" fill="#131B2E">¿Qué tan mal?</text>
+<!-- flecha de regreso: ajuste -->
+<path d="M888,275 C888,390 450,400 450,290" fill="none" stroke="#F97316" stroke-width="4.5" stroke-dasharray="12,8" marker-end="url(#arr2)"/>
+<text x="660" y="398" text-anchor="middle" font-size="21" font-weight="800" fill="#C2410C">Ajuste por gradiente: w ← w − α·∂L/∂w</text>
+</svg>'''
+
+def svg_torre():
+    capas = [("experiments","lineal · booleano · vocales","#F97316"),("learning","MSE · gradiente · optimizador","#A855F7"),("neural","neurona · capa · red","#6366F1"),("math","matrices · vectores","#00b4d8")]
+    out = ['<svg width="560" height="430" viewBox="0 0 560 430">']
+    y = 24
+    for i, (m, d, c) in enumerate(capas):
+        w = 300 + i * 42
+        x = (560 - w) / 2
+        out.append(f'<rect x="{x}" y="{y}" width="{w}" height="86" rx="14" fill="{c}" opacity="0.93"/>')
+        out.append(f'<text x="280" y="{y+38}" text-anchor="middle" font-size="24" font-weight="800" fill="#fff" font-family="monospace">{m}</text>')
+        out.append(f'<text x="280" y="{y+66}" text-anchor="middle" font-size="15.5" fill="#F1F5F9">{d}</text>')
+        y += 100
+    out.append('</svg>')
+    return "".join(out)
+
 S = []
 
 # ---------- SLIDE 1: PORTADA ----------
 S.append(slide("dark", f'''
-<div style="display:flex;align-items:center;gap:26px;margin-bottom:20px;">
-  <img src="{LOG}/logo_uagrm.jpeg" style="height:64px;border-radius:8px;">
-  <img src="{LOG}/logo_ficct_escudo_transparente.png" style="height:74px;">
-  <img src="{LOG}/logo_iicct.jpeg" style="height:64px;border-radius:8px;">
-  <div style="flex:1"></div>
-  <img src="{RN}/logo_rn_claro.svg" style="height:92px;">
+<div style="display:flex;align-items:center;gap:24px;">
+  <img src="{LOG}/logo_uagrm.jpeg" style="height:58px;border-radius:8px;">
+  <img src="{LOG}/logo_ficct_escudo_transparente.png" style="height:70px;">
+  <img src="{LOG}/logo_iicct.jpeg" style="height:58px;border-radius:8px;">
 </div>
-<div style="text-align:center;margin-top:44px;">
-  <div class="kicker" style="font-size:15px;">Feria Facultativa de Proyectos de Investigación y Emprendimiento · FICCT 2-2026</div>
-  <h1 style="margin:14px 0 6px 0;">Redes Neuronales <span class="accent">desde Cero</span></h1>
-  <div style="font-size:19px;color:#9FB2D0;margin-bottom:22px;">Una red neuronal artificial implementada en <span class="rust" style="font-weight:700;">Rust puro</span>, sin librerías externas de Machine Learning</div>
-  <div style="display:inline-block;background:linear-gradient(135deg,#6366F1,#A855F7);border-radius:12px;padding:10px 34px;font-size:23px;font-weight:800;">Proyecto N.º 128</div>
+<div style="text-align:center;margin-top:58px;">
+  <img src="{RN}/logo_rn_claro.svg" style="height:150px;">
+  <h1 style="font-size:56px;font-weight:800;margin:22px 0 8px 0;">Redes Neuronales <span class="accent">desde Cero</span></h1>
+  <div style="font-size:21px;color:#9FB2D0;margin-bottom:24px;">en <span class="rust" style="font-weight:800;">Rust puro</span> · 0 librerías externas de Machine Learning</div>
+  <div style="display:inline-block;background:linear-gradient(135deg,#6366F1,#A855F7);border-radius:14px;padding:12px 40px;font-size:26px;font-weight:800;">Proyecto N.º 128</div>
 </div>
-<div style="position:absolute;bottom:52px;left:60px;right:60px;">
-  <div class="grid" style="justify-content:center;text-align:center;font-size:14.5px;color:#C6D2E8;">
-    <div><b style="color:#00D4FF;">Área:</b> Programación &nbsp;·&nbsp; <b style="color:#00D4FF;">Categoría:</b> Básico</div>
-    <div><b style="color:#00D4FF;">Materia:</b> Programación 1 — INF120 · Grupo SH</div>
-  </div>
-  <div style="text-align:center;margin-top:12px;font-size:14.5px;color:#C6D2E8;">
-    <b style="color:#fff;">Integrantes:</b> Oscar Alejandro Nava Orihuela · Alejandro Copa Machaca<br>
-    <b style="color:#fff;">Docente tutor:</b> MSc. Ing. Víctor Hugo Acosta Ortega &nbsp;·&nbsp; <b style="color:#fff;">Coordinador IICCT:</b> MSc. Edwin Vargas Yapura<br>
-    <span style="color:#8FA0C0;font-size:13px;">Santa Cruz de la Sierra — Bolivia, 2026</span>
-  </div>
+<div style="position:absolute;bottom:40px;left:56px;right:56px;text-align:center;font-size:13.5px;color:#8FA0C0;line-height:1.7;">
+  Programación · Básico · Programación 1 — INF120 · Grupo SH<br>
+  <b style="color:#C6D2E8;">Oscar Alejandro Nava Orihuela · Alejandro Copa Machaca</b><br>
+  Tutor: MSc. Ing. Víctor Hugo Acosta Ortega · Coord. IICCT: MSc. Edwin Vargas Yapura · Santa Cruz, 2026
 </div>''', num=1))
 
-# ---------- SLIDE 2: SUMARIO Y MOTIVACION ----------
-S.append(slide("light", '''
-<h2><span class="n">∑</span>Sumario y motivación</h2>
-<div style="display:flex;gap:26px;margin-top:14px;">
-  <div style="flex:1.05;">
-    <div class="grid" style="flex-wrap:wrap;gap:12px;">
-      ''' + "".join(f'''<div class="card" style="width:47%;display:flex;align-items:center;gap:11px;padding:11px 14px;">
-        <div style="min-width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#6366F1,#A855F7);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px;">{i}</div>
-        <div style="font-size:15.5px;font-weight:600;color:#131B2E;">{t}</div></div>''' for i, t in enumerate([
-        "Equipo y contexto del proyecto", "Problema y pregunta de investigación", "Objetivos (general y específicos)",
-        "Fundamentos: cómo aprende una neurona", "Arquitectura en Rust puro", "Experimentos oficiales en vivo",
-        "Validación extendida (XOR y ruido)", "Software, herramientas e IA generativa", "Conclusiones y próximos pasos"], 1)) + '''
-    </div>
-  </div>
-  <div style="flex:0.95;">
-    <div class="card" style="border-left:6px solid #F97316;background:#FFF7ED;height:100%;">
-      <div style="font-size:20px;font-weight:800;color:#C2410C;margin-bottom:10px;">¿Por qué elegimos este tema?</div>
-      <ul class="b">
-        <li>Romper la <b>«caja negra»</b> de la inteligencia artificial desde 2.º semestre.</li>
-        <li>Aplicar directamente <b>Programación 1, Álgebra Lineal y Cálculo</b> en un proyecto real.</li>
-        <li>Demostrar que <b>Rust puro</b> basta: sin frameworks, sin GPU, sin dependencias externas.</li>
-        <li>Comprender cada multiplicación, cada gradiente y cada época: <b>IA auditable</b>.</li>
-      </ul>
-    </div>
+# ---------- SLIDE 2: SUMARIO ----------
+S.append(slide("light", f'''
+<h2>Ruta de la presentación</h2>
+<div style="margin-top:30px;">{svg_ruta()}</div>
+<div style="margin-top:34px;background:#070B1E;border-radius:16px;padding:26px 34px;color:#fff;display:flex;align-items:center;gap:26px;">
+  <div style="min-width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#F97316,#A855F7);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:#fff;">?</div>
+  <div>
+    <div style="font-size:15px;letter-spacing:2px;color:#00D4FF;font-weight:800;">¿POR QUÉ ESTE TEMA?</div>
+    <div style="font-size:23px;font-weight:700;margin-top:4px;">Abrir la caja negra de la IA desde 2.º semestre, <span class="rust">sin librerías externas</span>.</div>
   </div>
 </div>''', num=2))
 
 # ---------- SLIDE 3: EQUIPO ----------
-S.append(slide("light", f'''
-<h2><span class="n">3</span>Equipo — Grupo SH</h2>
-<div style="display:flex;gap:30px;margin-top:26px;">
-  <div class="card" style="flex:1;padding:26px;">
-    <div style="display:flex;align-items:center;gap:16px;margin-bottom:14px;">
-      <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#6366F1,#A855F7);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;">ON</div>
-      <div><div style="font-size:21px;font-weight:800;">Oscar Alejandro Nava Orihuela</div>
-      <div style="font-size:13.5px;color:#5B6B8C;">Líder · Investigador · Expositor</div></div>
+S.append(slide("light", '''
+<h2>Equipo — Grupo SH</h2>
+<div style="display:flex;gap:30px;margin-top:34px;">
+  <div style="flex:1;background:#fff;border:1px solid #E2E8F0;border-radius:18px;padding:30px;box-shadow:0 3px 12px rgba(19,27,46,0.07);">
+    <div style="display:flex;align-items:center;gap:16px;">
+      <div style="width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,#6366F1,#A855F7);color:#fff;display:flex;align-items:center;justify-content:center;font-size:29px;font-weight:800;">ON</div>
+      <div>
+        <div style="font-size:23px;font-weight:800;">Oscar Alejandro<br>Nava Orihuela</div>
+        <div style="font-size:15px;color:#6366F1;font-weight:700;">Líder · Investigador · Expositor</div>
+      </div>
     </div>
-    <ul class="b" style="font-size:15px;">
-      <li>Registro <b>226037215</b> — Ingeniería Informática</li>
-      <li>ORCID <b>0009-0001-0485-3030</b></li>
-      <li>Motor complementario, auditoría del repositorio oficial y propuesta de limpieza</li>
-    </ul>
+    <div style="margin-top:18px;font-size:16.5px;color:#33415C;line-height:1.65;">
+      Reg. <b>226037215</b> · Ing. Informática<br>ORCID <b>0009-0001-0485-3030</b>
+    </div>
   </div>
-  <div class="card" style="flex:1;padding:26px;">
-    <div style="display:flex;align-items:center;gap:16px;margin-bottom:14px;">
-      <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#00D4FF,#6366F1);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;">AC</div>
-      <div><div style="font-size:21px;font-weight:800;">Alejandro Copa Machaca</div>
-      <div style="font-size:13.5px;color:#5B6B8C;">Investigador · Expositor</div></div>
+  <div style="flex:1;background:#fff;border:1px solid #E2E8F0;border-radius:18px;padding:30px;box-shadow:0 3px 12px rgba(19,27,46,0.07);">
+    <div style="display:flex;align-items:center;gap:16px;">
+      <div style="width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,#00D4FF,#6366F1);color:#fff;display:flex;align-items:center;justify-content:center;font-size:29px;font-weight:800;">AC</div>
+      <div>
+        <div style="font-size:23px;font-weight:800;">Alejandro<br>Copa Machaca</div>
+        <div style="font-size:15px;color:#00b4d8;font-weight:700;">Investigador · Expositor</div>
+      </div>
     </div>
-    <ul class="b" style="font-size:15px;">
-      <li>Registro <b>226035921</b> — Ingeniería Informática</li>
-      <li>ORCID <b>0009-0002-2765-3629</b></li>
-      <li>Experimentos, pruebas unitarias, prueba de escritorio y material visual</li>
-    </ul>
+    <div style="margin-top:18px;font-size:16.5px;color:#33415C;line-height:1.65;">
+      Reg. <b>226035921</b> · Ing. Informática<br>ORCID <b>0009-0002-2765-3629</b>
+    </div>
   </div>
 </div>
-<div class="card" style="margin-top:24px;background:#EEF2FF;border-left:6px solid #6366F1;">
-  <span style="font-size:16px;"><b>Programación 1 — INF120 · Grupo SH</b> &nbsp;·&nbsp; Docente tutor: MSc. Ing. Víctor Hugo Acosta Ortega &nbsp;·&nbsp; Ambos integrantes dominan la exposición completa del proyecto.</span>
-</div>''', num=3))
+<div style="margin-top:30px;text-align:center;font-size:17px;color:#5B6B8C;">Programación 1 — INF120 · Grupo SH · Tutor: <b style="color:#131B2E;">MSc. Ing. Víctor Hugo Acosta Ortega</b></div>''', num=3))
 
 # ---------- SLIDE 4: CONTEXTO ----------
-S.append(slide("light", '''
-<h2><span class="n">4</span>Contexto y resumen visual</h2>
-<div style="display:flex;gap:22px;margin-top:12px;">
-  <div style="flex:1.15;">
-    <div style="display:flex;flex-direction:column;gap:10px;">
-      ''' + "".join(f'''<div class="card" style="display:flex;gap:13px;align-items:center;padding:11px 15px;">
-        <div style="min-width:88px;font-size:12px;font-weight:800;color:{c};text-transform:uppercase;letter-spacing:0.5px;">{n}</div>
-        <div style="font-size:14.5px;line-height:1.3;">{t}</div></div>''' for n, c, t in [
-        ("Internacional", "#6366F1", "La IA crece más rápido que la comprensión de sus fundamentos (Stanford AI Index; UNESCO: brecha de capacidades en IA)."),
-        ("Bolivia", "#A855F7", "La Ley N.º 164 promueve el software libre en el Estado: las herramientas abiertas son política nacional."),
-        ("Santa Cruz", "#00b4d8", "Ecosistema tecnológico en crecimiento que demanda ingenieros con base matemática sólida."),
-        ("FICCT", "#F97316", "Estudiantes de primeros semestres usan IA como «caja negra» sin comprender su matemática."),
-      ]) + '''
+S.append(slide("light", f'''
+<h2>Contexto y el proyecto en un vistazo</h2>
+<div style="display:flex;gap:24px;margin-top:4px;align-items:center;">
+  <div style="flex:1.1;">{svg_embudo()}</div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:18px;">
+    <div style="background:#070B1E;border-radius:16px;padding:18px 26px;color:#fff;display:flex;align-items:center;gap:22px;">
+      <div class="kpi"><div class="v accent">0</div></div>
+      <div style="font-size:19px;">librerías externas<br>de Machine Learning</div>
     </div>
-  </div>
-  <div style="flex:1;">
-    <div class="card" style="background:#070B1E;color:#fff;height:100%;display:flex;flex-direction:column;justify-content:center;">
-      <div style="font-size:13px;letter-spacing:2px;color:#00D4FF;font-weight:700;text-align:center;margin-bottom:14px;">EL PROYECTO EN 3 CIFRAS</div>
-      <div class="grid" style="justify-content:space-around;">
-        <div class="kpi"><div class="v accent">0</div><div class="l">librerías externas<br>de ML</div></div>
-        <div class="kpi"><div class="v" style="color:#A855F7;">499.7<span style="font-size:16px;"> KiB</span></div><div class="l">binario release<br>completo</div></div>
-        <div class="kpi"><div class="v" style="color:#F97316;">7.34<span style="font-size:16px;"> ms</span></div><div class="l">cómputo total<br>sin GPU</div></div>
-      </div>
-      <div style="text-align:center;margin-top:16px;font-size:13.5px;color:#9FB2D0;">Una red neuronal completa, entrenada y explicable,<br>con las matemáticas de Programación 1.</div>
+    <div style="background:#070B1E;border-radius:16px;padding:18px 26px;color:#fff;display:flex;align-items:center;gap:22px;">
+      <div class="kpi"><div class="v" style="color:#A855F7;">499.7<span style="font-size:24px;"> KiB</span></div></div>
+      <div style="font-size:19px;">tamaño total del binario<br>compilado</div>
+    </div>
+    <div style="background:#070B1E;border-radius:16px;padding:18px 26px;color:#fff;display:flex;align-items:center;gap:22px;">
+      <div class="kpi"><div class="v" style="color:#F97316;">7.34<span style="font-size:24px;"> ms</span></div></div>
+      <div style="font-size:19px;">cómputo completo<br>sin GPU</div>
     </div>
   </div>
 </div>''', num=4))
 
-# ---------- SLIDE 5: PROBLEMA ----------
+# ---------- SLIDE 5: ARBOL ----------
 S.append(slide("light", f'''
-<h2><span class="n">5</span>Planteamiento del problema</h2>
-<div style="display:flex;gap:24px;margin-top:8px;">
-  <div style="flex:1.35;text-align:center;">
-    <img class="fig" src="{FIG}/diag01_arbol_problemas.png" style="max-width:100%;max-height:470px;margin:auto;">
-    <div style="font-size:11.5px;color:#5B6B8C;margin-top:4px;">Árbol de problemas: causas, problema central y efectos</div>
-  </div>
-  <div style="flex:1;display:flex;flex-direction:column;gap:14px;justify-content:center;">
-    <div class="card" style="border-left:6px solid #F97316;">
-      <div style="font-size:13px;font-weight:800;color:#C2410C;text-transform:uppercase;letter-spacing:1px;">Problema central</div>
-      <div style="font-size:16.5px;font-weight:600;margin-top:5px;">Las redes neuronales se enseñan como «caja negra»: se usan frameworks sin comprender la matemática que los sostiene.</div>
+<h2>El problema, como un árbol</h2>
+<div style="display:flex;gap:20px;align-items:center;margin-top:-6px;">
+  <div style="flex:1.15;">{svg_arbol()}</div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:16px;justify-content:center;">
+    <div style="background:#EEF2FF;border-left:7px solid #6366F1;border-radius:12px;padding:18px 22px;">
+      <div style="font-size:14px;font-weight:800;color:#4338CA;letter-spacing:1px;">PREGUNTA DE INVESTIGACIÓN</div>
+      <div style="font-size:19px;font-weight:600;margin-top:5px;font-style:italic;">¿Cómo implementar una red desde cero en Rust integrando Programación 1, auditabilidad y eficiencia?</div>
     </div>
-    <div class="card" style="background:#EEF2FF;border-left:6px solid #6366F1;">
-      <div style="font-size:13px;font-weight:800;color:#4338CA;text-transform:uppercase;letter-spacing:1px;">Pregunta de investigación</div>
-      <div style="font-size:15.5px;margin-top:5px;font-style:italic;">¿De qué manera la implementación de una red neuronal desde cero en Rust integra los contenidos de Programación 1 con auditabilidad y eficiencia?</div>
+    <div style="display:flex;gap:12px;">
+      <div style="flex:1;background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:12px 14px;font-size:15px;"><b class="indigo" style="color:#6366F1;">Raíces</b> = las causas</div>
+      <div style="flex:1;background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:12px 14px;font-size:15px;"><b style="color:#A855F7;">Copa</b> = los efectos</div>
     </div>
   </div>
 </div>''', num=5))
 
 # ---------- SLIDE 6: OBJETIVOS ----------
-S.append(slide("light", '''
-<h2><span class="n">6</span>Objetivos</h2>
-<div class="card" style="background:linear-gradient(135deg,#070B1E,#1e2a52);color:#fff;margin:8px 0 18px 0;padding:18px 22px;">
-  <div style="font-size:12.5px;letter-spacing:2px;color:#00D4FF;font-weight:800;">OBJETIVO GENERAL</div>
-  <div style="font-size:18.5px;font-weight:600;margin-top:5px;">Implementar una red neuronal artificial desde cero en Rust puro —sin librerías externas— que aprenda de verdad y cuya matemática sea completamente auditable.</div>
-</div>
-<div class="grid" style="flex-wrap:wrap;">
-  ''' + "".join(f'''<div class="card" style="width:31.5%;padding:13px 15px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <span style="font-size:13px;font-weight:800;color:#6366F1;">OE{i}</span><span class="tag">Completado</span></div>
-    <div style="font-size:14px;margin-top:5px;line-height:1.3;">{t}</div></div>''' for i, t in enumerate([
-    "Implementar álgebra lineal (matrices y vectores) en Rust desde cero",
-    "Construir neurona, capa y red con activaciones Sigmoid, ReLU y softmax",
-    "Programar descenso de gradiente y retropropagación multicapa",
-    "Validar con experimentos reales: y=2x, booleano, vocales y XOR",
-    "Verificar con pruebas unitarias y comprobación numérica de gradientes",
-    "Documentar con rigor académico y material de divulgación para la feria"], 1)) + '''
-</div>''', num=6))
-
-# ---------- SLIDE 7: FUNDAMENTOS ----------
 S.append(slide("light", f'''
-<h2><span class="n">7</span>Cómo aprende una neurona</h2>
-<div style="display:flex;gap:20px;margin-top:4px;align-items:center;">
-  <div style="flex:1;text-align:center;">
-    <img class="fig" src="{FIG}/fig_neurona_anatomia.png" style="max-width:100%;max-height:300px;margin:auto;">
-    <div style="font-size:11.5px;color:#5B6B8C;">Anatomía: entradas, pesos, bias y activación</div>
-  </div>
-  <div style="flex:1.1;text-align:center;">
-    <img class="fig" src="{FIG}/fig_ciclo_aprendizaje.png" style="max-width:100%;max-height:300px;margin:auto;">
-    <div style="font-size:11.5px;color:#5B6B8C;">El ciclo de aprendizaje en 5 pasos</div>
-  </div>
+<h2>Objetivos — 6 de 6 completados</h2>
+<div style="background:#070B1E;border-radius:14px;padding:16px 24px;color:#fff;margin:4px 0 10px 0;">
+  <span style="font-size:14px;letter-spacing:2px;color:#00D4FF;font-weight:800;">OBJETIVO GENERAL&nbsp;&nbsp;</span>
+  <span style="font-size:19px;font-weight:600;">Una red neuronal desde cero en Rust puro, auditable y que aprende de verdad.</span>
 </div>
-<div class="grid" style="margin-top:14px;">
-  <div class="card" style="flex:1;"><b>Suma ponderada</b><br><span style="font-size:13.5px;">z = Σ wᵢxᵢ + b — Álgebra Lineal directa</span></div>
-  <div class="card" style="flex:1;"><b>Activación</b><br><span style="font-size:13.5px;">Sigmoid, ReLU y softmax multiclase</span></div>
-  <div class="card" style="flex:1;"><b>Error y gradiente</b><br><span style="font-size:13.5px;">MSE + regla de la cadena — Cálculo</span></div>
-  <div class="card" style="flex:1;"><b>Descenso</b><br><span style="font-size:13.5px;">w ← w − α·∂L/∂w, época tras época</span></div>
-</div>''', num=7))
+<div style="margin-top:-8px;">{svg_escalera()}</div>''', num=6))
+
+# ---------- SLIDE 7: NEURONA ----------
+S.append(slide("light", f'''
+<h2>Cómo aprende una neurona</h2>
+<div style="margin-top:14px;">{svg_neurona()}</div>
+<div style="text-align:center;margin-top:10px;font-size:18px;color:#5B6B8C;">Predicción → error → ajuste. Repetido miles de épocas: <b style="color:#131B2E;">eso es aprender</b>.</div>''', num=7))
 
 # ---------- SLIDE 8: ARQUITECTURA ----------
 S.append(slide("light", f'''
-<h2><span class="n">8</span>Arquitectura en Rust puro</h2>
-<div style="display:flex;gap:22px;margin-top:6px;">
-  <div style="flex:1.5;text-align:center;">
-    <img class="fig" src="{FIG}/diag02_arquitectura_rust.png" style="max-width:100%;max-height:430px;margin:auto;">
-    <div style="font-size:11.5px;color:#5B6B8C;">Arquitectura modular del proyecto</div>
-  </div>
-  <div style="flex:1;display:flex;flex-direction:column;gap:10px;justify-content:center;">
-    <div class="grid" style="flex-wrap:wrap;gap:9px;">
-      ''' + "".join(f'''<div class="card" style="width:47%;padding:9px 12px;"><b style="color:#6366F1;font-family:monospace;">{m}</b><br><span style="font-size:12.5px;">{d}</span></div>'''
-      for m, d in [("math","matrices y vectores genéricos"),("neural","neurona, capa y red"),("learning","MSE, gradiente, optimizador"),("experiments","lineal, booleano, vocales")]) + '''
-    </div>
-    <div class="card" style="border-left:6px solid #F97316;background:#FFF7ED;">
-      <b style="color:#C2410C;">¿Por qué Rust?</b>
-      <ul class="b" style="margin-top:5px;font-size:13.5px;">
-        <li>Seguridad de memoria <b>sin recolector de basura</b></li>
-        <li>Velocidad nativa comparable a C/C++</li>
-        <li>El compilador audita cada referencia</li>
-      </ul>
+<h2>Arquitectura en Rust puro</h2>
+<div style="display:flex;gap:24px;align-items:center;margin-top:-4px;">
+  <div style="flex:1.1;">{svg_torre()}</div>
+  <div style="flex:1;text-align:center;">
+    <img src="{FIG}/ferris.svg" style="height:120px;">
+    <div style="font-size:15px;color:#5B6B8C;margin-bottom:14px;">Ferris, la mascota de Rust</div>
+    <div style="display:flex;flex-direction:column;gap:11px;">
+      <div style="background:#FFF7ED;border-left:7px solid #F97316;border-radius:12px;padding:13px 18px;font-size:19px;font-weight:700;text-align:left;">Sin GPU</div>
+      <div style="background:#EEF2FF;border-left:7px solid #6366F1;border-radius:12px;padding:13px 18px;font-size:19px;font-weight:700;text-align:left;">Memoria segura</div>
+      <div style="background:#F3E8FF;border-left:7px solid #A855F7;border-radius:12px;padding:13px 18px;font-size:19px;font-weight:700;text-align:left;">Velocidad nativa</div>
     </div>
   </div>
 </div>''', num=8))
 
-# ---------- SLIDE 9: EXPERIMENTOS ----------
+# ---------- SLIDE 9: DEMOS 1 Y 2 ----------
 S.append(slide("light", f'''
-<h2><span class="n">9</span>Experimentos oficiales — resultados reales</h2>
-<div style="display:flex;gap:16px;margin-top:6px;">
-  <div style="flex:1;text-align:center;">
-    <div style="font-size:14.5px;font-weight:800;color:#6366F1;">Exp. 1 — Regresión y = 2x</div>
-    <img class="fig" src="{FIG}/fig12_oficial_lineal.png" style="max-width:100%;max-height:210px;margin:auto;">
-    <div class="card" style="margin-top:6px;padding:8px;"><span style="font-size:13px;">MSE <b>9.47×10⁻¹³</b> · w = <b>1.9999996</b><br>meta en <b>1151 épocas</b></span></div>
+<h2>Demos en vivo — 1 y 2</h2>
+<div style="display:flex;gap:22px;margin-top:6px;">
+  <div style="flex:1;background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:16px;">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;">
+      <div style="font-size:20px;font-weight:800;color:#6366F1;">Regresión y = 2x</div>
+      <div style="font-size:15px;color:#5B6B8C;">1151 épocas</div>
+    </div>
+    <img class="fig" src="{FIG}/fig12_oficial_lineal.png" style="max-width:100%;max-height:330px;margin-top:6px;">
+    <div style="display:flex;justify-content:center;gap:20px;margin-top:8px;align-items:baseline;">
+      <span style="font-size:36px;font-weight:800;color:#6366F1;">MSE 9.5×10⁻¹³</span>
+      <span style="font-size:19px;color:#33415C;">w = <b>1.9999996</b></span>
+    </div>
   </div>
-  <div style="flex:1;text-align:center;">
-    <div style="font-size:14.5px;font-weight:800;color:#A855F7;">Exp. 2 — Clasificación booleana</div>
-    <img class="fig" src="{FIG}/fig13_oficial_booleano.png" style="max-width:100%;max-height:210px;margin:auto;">
-    <div class="card" style="margin-top:6px;padding:8px;"><span style="font-size:13px;">exactitud <b>100 %</b><br>p(1) = <b>0.97</b> vs p(0) = <b>0.05</b></span></div>
+  <div style="flex:1;background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:16px;">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;">
+      <div style="font-size:20px;font-weight:800;color:#A855F7;">Clasificador booleano</div>
+      <div style="font-size:15px;color:#5B6B8C;">0 → falso · 1 → verdadero</div>
+    </div>
+    <img class="fig" src="{FIG}/fig13_oficial_booleano.png" style="max-width:100%;max-height:330px;margin-top:6px;">
+    <div style="display:flex;justify-content:center;gap:20px;margin-top:8px;align-items:baseline;">
+      <span style="font-size:36px;font-weight:800;color:#A855F7;">100 %</span>
+      <span style="font-size:19px;color:#33415C;">p = <b>0.97</b> vs <b>0.05</b></span>
+    </div>
   </div>
-  <div style="flex:1.25;text-align:center;">
-    <div style="font-size:14.5px;font-weight:800;color:#F97316;">Exp. 3 — Vocales 5×5 con softmax</div>
-    <img class="fig" src="{FIG}/fig_flujo_vocal.png" style="max-width:100%;max-height:210px;margin:auto;">
-    <div class="card" style="margin-top:6px;padding:8px;"><span style="font-size:13px;">vocal «a» reconocida con <b>99.32 %</b><br>demo completa en <b>7.34 ms</b> de cómputo</span></div>
-  </div>
-</div>
-<div class="card" style="margin-top:12px;background:#EEF2FF;text-align:center;">
-  <span style="font-size:14.5px;">Las tres demos corren en vivo con <b style="font-family:monospace;">cargo run --release -- lineal | booleano | vocal a</b> — sin GPU, sin red, sin frameworks.</span>
 </div>''', num=9))
 
-# ---------- SLIDE 10: VALIDACION ----------
+# ---------- SLIDE 10: DEMO 3 ----------
 S.append(slide("light", f'''
-<h2><span class="n">10</span>Validación extendida del motor complementario</h2>
-<div style="display:flex;gap:16px;margin-top:6px;">
-  <div style="flex:1;text-align:center;">
-    <div style="font-size:14.5px;font-weight:800;color:#6366F1;">XOR: perceptrón vs multicapa</div>
-    <img class="fig" src="{FIG}/fig06_exp2_xor_frontera.png" style="max-width:100%;max-height:225px;margin:auto;">
-    <div class="card" style="margin-top:5px;padding:8px;"><span style="font-size:13px;">red 2-4-1: <b>100 %</b> exactitud<br>perceptrón simple: <b>25 %</b> (fracasa, como en 1969)</span></div>
+<h2>Demo estrella — reconoce vocales 5×5</h2>
+<div style="text-align:center;margin-top:-4px;">
+  <img class="fig" src="{FIG}/fig_flujo_vocal.png" style="max-width:97%;max-height:455px;">
+</div>
+<div style="display:flex;justify-content:center;gap:26px;margin-top:10px;">
+  <div style="background:#070B1E;border-radius:16px;padding:12px 34px;text-align:center;">
+    <span style="font-size:38px;font-weight:800;color:#00D4FF;">99.32 %</span>
+    <span style="font-size:17px;color:#C6D2E8;">&nbsp;confianza en la vocal «a»</span>
   </div>
-  <div style="flex:1;text-align:center;">
-    <div style="font-size:14.5px;font-weight:800;color:#A855F7;">Vocales con ruido: generalización</div>
-    <img class="fig" src="{FIG}/fig09_exp3_matriz_confusion.png" style="max-width:100%;max-height:225px;margin:auto;">
-    <div class="card" style="margin-top:5px;padding:8px;"><span style="font-size:13px;"><b>97.6 %</b> en 250 muestras de prueba<br>con 1–5 píxeles invertidos</span></div>
-  </div>
-  <div style="flex:0.95;display:flex;flex-direction:column;gap:10px;justify-content:center;">
-    <div class="card" style="text-align:center;background:#070B1E;color:#fff;">
-      <div class="kpi"><div class="v accent">52</div><div class="l">pruebas automatizadas del motor<br>(valores a mano + gradient checking)</div></div>
-    </div>
-    <div class="card" style="text-align:center;background:#070B1E;color:#fff;">
-      <div class="kpi"><div class="v" style="color:#A855F7;">30</div><div class="l">pruebas de la propuesta de limpieza<br>del repositorio oficial</div></div>
-    </div>
-    <div class="card" style="text-align:center;border-left:6px solid #F97316;">
-      <span style="font-size:12.5px;">Verificación numérica de gradientes en redes 2-4-1, 3-5-4-2 y 25-10-5</span>
-    </div>
+  <div style="background:#070B1E;border-radius:16px;padding:12px 34px;text-align:center;">
+    <span style="font-size:38px;font-weight:800;color:#F97316;">7.34 ms</span>
+    <span style="font-size:17px;color:#C6D2E8;">&nbsp;de cómputo total</span>
   </div>
 </div>''', num=10))
 
-# ---------- SLIDE 11: SOFTWARE / HERRAMIENTAS / IA ----------
+# ---------- SLIDE 11: VALIDACION ----------
 S.append(slide("light", f'''
-<h2><span class="n">11</span>Software, herramientas e IA generativa</h2>
-<div style="display:flex;gap:20px;margin-top:8px;">
-  <div class="card" style="flex:0.9;text-align:center;padding:18px;">
-    <div style="font-size:13px;font-weight:800;color:#6366F1;letter-spacing:1px;">ENLACE AL SOFTWARE</div>
-    <img src="{FIG}/qr_repositorio.png" style="width:150px;margin:10px auto;display:block;">
-    <div style="font-size:12.5px;font-family:monospace;line-height:1.5;">github.com/lanorrron/neural-network<br>github.com/Noxy-bit/Redes-Neuronales-Rust</div>
-    <div style="font-size:11.5px;font-family:monospace;background:#F1F5F9;border-radius:8px;padding:7px;margin-top:8px;">cargo run --release --<br>lineal | booleano | vocal a</div>
+<h2>Validación — XOR y vocales con ruido</h2>
+<div style="display:flex;gap:22px;margin-top:4px;">
+  <div style="flex:1;background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:14px;text-align:center;">
+    <div style="font-size:19px;font-weight:800;color:#6366F1;margin-bottom:4px;">Fronteras de decisión XOR</div>
+    <img class="fig" src="{FIG}/fig06_exp2_xor_frontera.png" style="max-width:100%;max-height:380px;">
+    <div style="font-size:16.5px;margin-top:4px;">Perceptrón <b style="color:#dc2626;">25 %</b> · Multicapa 2-4-1 <b style="color:#059669;">100 %</b></div>
   </div>
-  <div style="flex:1.1;">
-    <div class="card" style="margin-bottom:12px;">
-      <div style="font-size:13px;font-weight:800;color:#6366F1;letter-spacing:1px;margin-bottom:8px;">HERRAMIENTAS</div>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;">
-        ''' + "".join(f'<span style="background:#EEF2FF;border:1px solid #C7D2FE;border-radius:20px;padding:5px 13px;font-size:13px;font-weight:600;">{h}</span>'
-        for h in ["Rust + Cargo","Git & GitHub","LaTeX (XeLaTeX)","Python · matplotlib","draw.io","Zotero + OnlyOffice"]) + '''
-      </div>
-    </div>
-    <div class="card" style="border-left:6px solid #A855F7;">
-      <div style="font-size:13px;font-weight:800;color:#7E22CE;letter-spacing:1px;margin-bottom:6px;">USO DE IA GENERATIVA — ÉTICO Y TRANSPARENTE</div>
-      <ul class="b" style="font-size:13.5px;">
-        <li>Asistentes (<b>Gemini</b> y <b>Devin</b>) como apoyo en estructuración editorial, diseño del branding y automatización de scripts.</li>
-        <li>La <b>autoría, la validación matemática y la verificación experimental</b> permanecen en el equipo.</li>
-        <li>Toda métrica mostrada proviene de ejecuciones reales del binario.</li>
-      </ul>
-    </div>
+  <div style="flex:1;background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:14px;text-align:center;">
+    <div style="font-size:19px;font-weight:800;color:#A855F7;margin-bottom:4px;">Vocales con ruido — generalización</div>
+    <img class="fig" src="{FIG}/fig09_exp3_matriz_confusion.png" style="max-width:100%;max-height:380px;">
+    <div style="font-size:16.5px;margin-top:4px;"><b style="color:#059669;">97.6 %</b> en 250 muestras de prueba</div>
   </div>
+</div>
+<div style="background:#070B1E;border-radius:14px;margin-top:12px;padding:13px;text-align:center;color:#fff;font-size:20px;font-weight:700;">
+  <span class="accent" style="font-size:26px;">52 + 30</span> pruebas automatizadas aprobadas — con <i>gradient checking</i>
 </div>''', num=11))
 
-# ---------- SLIDE 12: CIERRE ----------
-S.append(slide("dark", f'''
-<h2 style="color:#fff;border-bottom:3px solid #00D4FF;padding-bottom:8px;"><span class="n">12</span>Conclusiones y próximos pasos</h2>
-<div style="display:flex;gap:22px;margin-top:14px;">
-  <div style="flex:1.35;">
-    <div class="card" style="margin-bottom:12px;">
-      <div style="font-size:12.5px;letter-spacing:2px;color:#00D4FF;font-weight:800;margin-bottom:8px;">CONCLUSIONES</div>
-      <ul class="b">
-        <li><b>6/6 objetivos completados:</b> la red aprende y generaliza, escrita íntegramente desde cero.</li>
-        <li>La IA puede ser <b>auditable y eficiente sin GPU</b>: 499.7 KiB, 7.34 ms de cómputo.</li>
-        <li>Programación 1 basta para abrir la caja negra: el proyecto es un <b>puente directo con INF120</b>.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <div style="font-size:12.5px;letter-spacing:2px;color:#A855F7;font-weight:800;margin-bottom:8px;">PRÓXIMOS PASOS</div>
-      <ul class="b">
-        <li>Extender el reconocimiento a los dígitos <b>0–9</b> con el mismo motor.</li>
-        <li>Proponer un <b>laboratorio abierto de INF120</b> para futuros semilleros.</li>
-      </ul>
-    </div>
+# ---------- SLIDE 12: SOFTWARE ----------
+S.append(slide("light", f'''
+<h2>Software, herramientas e IA generativa</h2>
+<div style="display:flex;gap:24px;margin-top:8px;">
+  <div style="flex:0.85;background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:18px;text-align:center;">
+    <div style="font-size:15px;font-weight:800;color:#6366F1;letter-spacing:1px;">CÓDIGO COMPLETO — QR</div>
+    <img src="{FIG}/qr_repositorio.png" style="width:185px;margin:10px auto;display:block;">
+    <div style="font-size:14.5px;font-family:monospace;">github.com/lanorrron/neural-network</div>
+    <div style="font-size:14px;font-family:monospace;background:#070B1E;color:#98c379;border-radius:10px;padding:9px;margin-top:10px;">cargo run --release -- vocal a</div>
   </div>
-  <div style="flex:1;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;">
-    <img src="{RN}/logo_rn_claro.svg" style="height:150px;">
-    <div style="font-size:23px;font-weight:800;margin-top:14px;"><span class="accent">Analiza</span> · <span class="purp">Aprende</span> · <span class="rust">Predice</span></div>
-    <div style="font-size:17px;color:#9FB2D0;margin-top:8px;">Muchas gracias</div>
-    <div style="font-size:12.5px;color:#8FA0C0;margin-top:16px;">Proyecto N.º 128 · Programación 1 — INF120 · Grupo SH<br>FICCT — UAGRM · 2026</div>
+  <div style="flex:1.15;display:flex;flex-direction:column;gap:14px;">
+    <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:16px;">
+      <div style="font-size:15px;font-weight:800;color:#6366F1;letter-spacing:1px;margin-bottom:10px;">HERRAMIENTAS</div>
+      <div style="display:flex;flex-wrap:wrap;gap:9px;">
+        ''' + "".join(f'<span style="background:#EEF2FF;border:1px solid #C7D2FE;border-radius:22px;padding:7px 16px;font-size:16.5px;font-weight:700;">{h}</span>'
+        for h in ["Rust / Cargo","GitHub","Python","LaTeX","draw.io","Zotero + OnlyOffice"]) + '''
+      </div>
+    </div>
+    <div style="background:linear-gradient(135deg,#070B1E,#2a1a52);border-radius:16px;padding:16px 20px;color:#fff;">
+      <div style="font-size:15px;font-weight:800;color:#A855F7;letter-spacing:1px;">IA GENERATIVA — USO ÉTICO</div>
+      <div style="font-size:18px;margin-top:7px;line-height:1.45;"><b>Gemini & Devin</b> · apoyo en diseño visual y estructura editorial</div>
+      <div style="font-size:18px;color:#00D4FF;font-weight:700;margin-top:5px;">Matemática y ejecución: 100 % verificadas por el equipo</div>
+    </div>
   </div>
 </div>''', num=12))
+
+# ---------- SLIDE 13: CIERRE ----------
+S.append(slide("dark", f'''
+<div style="text-align:center;margin-top:26px;">
+  <img src="{RN}/logo_rn_claro.svg" style="height:130px;">
+  <div style="font-size:30px;font-weight:800;margin-top:16px;"><span class="accent">Analiza</span> · <span class="purp">Aprende</span> · <span class="rust">Predice</span></div>
+</div>
+<div style="display:flex;gap:18px;margin-top:36px;">
+  <div style="flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(0,212,255,0.3);border-radius:16px;padding:20px;text-align:center;">
+    <div style="font-size:44px;font-weight:800;color:#00D4FF;">6/6</div>
+    <div style="font-size:17px;margin-top:4px;">objetivos<br>cumplidos</div>
+  </div>
+  <div style="flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(168,85,247,0.4);border-radius:16px;padding:20px;text-align:center;">
+    <div style="font-size:44px;font-weight:800;color:#A855F7;">499.7<span style="font-size:20px;"> KiB</span></div>
+    <div style="font-size:17px;margin-top:4px;">IA real<br>sin GPU</div>
+  </div>
+  <div style="flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(249,115,22,0.4);border-radius:16px;padding:20px;text-align:center;">
+    <div style="font-size:44px;font-weight:800;color:#F97316;">INF120</div>
+    <div style="font-size:17px;margin-top:4px;">laboratorio abierto<br>a futuros semilleros</div>
+  </div>
+</div>
+<div style="text-align:center;margin-top:44px;">
+  <div style="font-size:27px;font-weight:700;color:#fff;">Muchas gracias</div>
+  <div style="font-size:14px;color:#8FA0C0;margin-top:8px;">Proyecto N.º 128 · Programación 1 — INF120 · Grupo SH · FICCT — UAGRM · 2026</div>
+</div>''', num=13))
 
 html = "<!DOCTYPE html><html><head><meta charset='utf-8'><style>" + CSS + "</style></head><body>" + "\n".join(S) + "</body></html>"
 (BASE / "diapositivas.html").write_text(html)
@@ -373,4 +415,4 @@ def chrome():
 subprocess.run([chrome(), "--headless=new", "--disable-gpu", "--allow-file-access-from-files",
                 "--no-pdf-header-footer", f"--print-to-pdf={OUT}",
                 (BASE / "diapositivas.html").as_uri()], check=True, capture_output=True)
-print("PDF generado:", OUT)
+print("PDF generado")
