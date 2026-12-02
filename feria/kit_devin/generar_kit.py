@@ -19,9 +19,11 @@ from pathlib import Path
 PROY_NUM = "128"
 REPO_URL = "https://github.com/lanorrron/neural-network"
 CREDENCIALES = [  # (Nombre, Apellido, rol): en el frente va SOLO nombre y apellido
+    ("Ronal", "Miranda", "Líder · Expositor"),
     ("Oscar", "Nava", "Expositor"),
+    ("Alejandro", "Copa", "Expositor"),
 ]
-INTEGRANTES = ["Oscar Alejandro Nava Orihuela"]
+INTEGRANTES = ["Ronal Miranda Vasquez (Líder)", "Oscar Alejandro Nava Orihuela", "Alejandro Copa Machaca"]
 MATERIA = "Programación 1 · INF120 · Grupo SH"
 DOCENTE = "MSc. Ing. Víctor Hugo Acosta Ortega"
 CRED_MM = (90, 130)          # credencial vertical 9 × 13 cm
@@ -293,11 +295,11 @@ def svg_red_clara():
         nod += [f'<circle cx="{x}" cy="{y}" r="27" fill="{c}" opacity=".14"/><circle cx="{x}" cy="{y}" r="17" fill="#FFFFFF" '
                 f'stroke="{c}" stroke-width="6"/><circle cx="{x}" cy="{y}" r="6.5" fill="{c}"/>' for y in ys]
     et = 'font-family="Montserrat" font-weight="800" font-size="25" fill="#070B1E" text-anchor="middle" letter-spacing="2"'
-    return f"""<svg class="red" viewBox="0 0 740 380" xmlns="http://www.w3.org/2000/svg">
+    return f"""<svg class="red" viewBox="0 0 740 402" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="gRC" x1="120" y1="0" x2="620" y2="0" gradientUnits="userSpaceOnUse">
 <stop offset="0" stop-color="#00D4FF"/><stop offset="1" stop-color="#A855F7"/></linearGradient></defs>
 <g stroke="url(#gRC)" stroke-width="3" opacity=".55">{''.join(lin)}</g>{''.join(nod)}
-<text x="120" y="362" {et}>ENTRADA</text><text x="370" y="362" {et}>OCULTA</text><text x="620" y="362" {et}>SALIDA</text>
+<text x="120" y="360" {et}>ENTRADA</text><text x="370" y="360" {et}>OCULTA</text><text x="620" y="360" {et}>SALIDA</text>
 </svg>"""
 
 
@@ -397,18 +399,18 @@ def triptico(m):
   <div class="ceja">RUST PURO</div>
   <div class="h2">¿Por qué en<br>Rust puro?</div><div class="barra"></div>
   <div class="punto"><span class="cifra c-cian">{m['crates']}</span><span class="que">librerías externas · Rust puro</span>
-    <span class="det">Álgebra lineal propia, escrita desde cero.</span></div>
+    <span class="det">Álgebra lineal propia.</span></div>
   <div class="punto"><span class="cifra c-pur">{m['kib']}&nbsp;KiB</span><span class="que">binario completo</span>
-    <span class="det">Compilado en modo <i>release</i>.</span></div>
+    <span class="det">Binario <i>release</i>.</span></div>
   <div class="punto">{ICONO_ESCUDO}<span class="que">Memoria segura</span>
-    <span class="det">Sin GPU ni recolector de basura.</span></div>
+    <span class="det">Sin GPU ni GC.</span></div>
 </div></div>
 <div class="panel cen"><div class="caja contra" data-nombre="contraportada" data-panel="Contraportada">
   <div class="h2">Escanea para ver<br>el código y la tesis</div>
   <div class="qr-caja">{qr}</div>
   <div class="url">{re.sub(r'^https?://', '', REPO_URL)}</div>
   <div class="datos">{MATERIA}<br>Tutor: <b>{DOCENTE}</b></div>
-  <div class="equipo">AUTOR</div>
+  <div class="equipo">EQUIPO</div>
   <ul class="nombres">{''.join(f'<li>{n}</li>' for n in INTEGRANTES)}</ul>
 </div></div>
 <div class="panel der"><div class="caja portada" data-nombre="portada" data-panel="Portada">
@@ -425,9 +427,9 @@ def triptico(m):
 <div class="panel izq"><div class="caja" data-nombre="interior izquierdo" data-panel="Interior izquierdo">
   <div class="ceja">01</div>
   <div class="h2">Romper la<br>caja negra</div><div class="barra"></div>
-  <div class="texto"><p>Usamos IA a diario sin ver <b>cómo&nbsp;aprende</b>.</p>
-    <p>Programamos una red neuronal <b>desde&nbsp;cero</b>, sin frameworks.</p>
-    <p>Cada ecuación es código Rust trazable.</p></div>
+  <div class="texto"><p>Usamos IA sin ver <b>cómo aprende</b>.</p>
+    <p>La programamos <b>desde cero</b>, sin frameworks.</p>
+    <p>Cada ecuación es Rust trazable.</p></div>
   <div class="rotulo">ARQUITECTURA</div>
   <div class="bloque" style="--c:var(--cian)"><code>math</code><span>Vector · Matrix</span></div>{flecha}
   <div class="bloque" style="--c:#3B82F6"><code>neural</code><span>Neuron · Layer · Network</span></div>{flecha}
@@ -439,9 +441,9 @@ def triptico(m):
   <div class="h2">¿Cómo aprende<br>la red?</div><div class="barra"></div>
   {svg_red_clara()}
   <ol class="pasos">
-    <li style="--c:#00D4FF"><span class="n">1</span><div><b>Datos</b><span>Entradas x y objetivo y</span></div></li>
+    <li style="--c:#00D4FF"><span class="n">1</span><div><b>Datos</b><span>x e y objetivo</span></div></li>
     <li style="--c:#3B82F6"><span class="n">2</span><div><b>Forward</b><span>ŷ = σ(W·x + b)</span></div></li>
-    <li style="--c:#A855F7"><span class="n">3</span><div><b>Gradiente</b><span>Error MSE y ∇ de pesos</span></div></li>
+    <li style="--c:#A855F7"><span class="n">3</span><div><b>Gradiente</b><span>Error MSE → ∇W</span></div></li>
     <li style="--c:#F97316"><span class="n">4</span><div><b>Predicción</b><span>La red reconoce</span></div></li>
   </ol>
   <div class="repite">↻ Repite: W <span class="dv">←</span> W − α·∇</div>
@@ -450,12 +452,12 @@ def triptico(m):
   <div class="ceja">03</div>
   <div class="h2">Resultados<br>reales</div><div class="barra"></div>
   <div class="kpis">
-  <div class="kpi" style="--c:var(--verde)"><span class="v">3</span><span class="l"><b>experimentos</b>en vivo</span></div>
-  <div class="kpi" style="--c:#00A9CC"><span class="v">{m['y2x']}</span><span class="l"><b>y = 2x</b>error MSE</span></div>
-  <div class="kpi" style="--c:var(--purpura)"><span class="v">{m['bool']}</span><span class="l"><b>Booleano</b>0 falso · 1 verdadero</span></div>
-  <div class="kpi" style="--c:var(--rust)"><span class="v">{m['voc']}</span><span class="l"><b>Vocales</b>patrones 5×5</span></div>
+  <div class="kpi" style="--c:var(--verde)"><span class="v">3</span><span class="l"><b>experimentos</b></span></div>
+  <div class="kpi" style="--c:#00A9CC"><span class="v">{m['y2x']}</span><span class="l"><b>y = 2x</b>MSE</span></div>
+  <div class="kpi" style="--c:var(--purpura)"><span class="v">{m['bool']}</span><span class="l"><b>Booleano</b>0/1</span></div>
+  <div class="kpi" style="--c:var(--rust)"><span class="v">{m['voc']}</span><span class="l"><b>Vocales</b>5×5</span></div>
   </div>
-  <div class="tiempo"><span class="v">{m['ms']}&#8239;ms</span><span>entrena las vocales durante {m['ms_epocas']} épocas · 0 librerías externas</span></div>
+  <div class="tiempo"><span class="v">{m['ms']}&#8239;ms</span><span>{m['ms_epocas']} épocas · 0 librerías externas</span></div>
 </div></div>
 </section>"""
     css = css_base(D_TRIP) + css_triptico()

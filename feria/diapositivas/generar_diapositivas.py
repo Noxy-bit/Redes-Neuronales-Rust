@@ -11,7 +11,7 @@ OUT = BASE / "Proy-128-Diapositivas.PDF"
 CSS = """
 @page { size: 1280px 720px; margin: 0; }
 * { margin:0; padding:0; box-sizing:border-box; }
-body { font-family: 'DejaVu Sans', 'Liberation Sans', sans-serif; }
+html, body { margin:0; padding:0; font-family: 'DejaVu Sans', 'Liberation Sans', sans-serif; }
 .slide { width:1280px; height:720px; page-break-after:always; overflow:hidden; position:relative; padding:40px 56px; }
 .slide.dark { background:#070B1E; color:#E7ECF5; }
 .slide.light { background:#F8FAFC; color:#131B2E; }
@@ -21,6 +21,7 @@ h2 { font-size:34px; font-weight:800; margin-bottom:10px; }
 .dark h2 { color:#fff; }
 .kpi .v { font-size:54px; font-weight:800; line-height:1.05; }
 .kpi .l { font-size:15px; opacity:0.8; margin-top:4px; }
+.slide svg { max-width:100%; }
 .foot { position:absolute; bottom:14px; left:56px; right:56px; font-size:11px; opacity:0.5; display:flex; justify-content:space-between; }
 img.fig { display:block; margin:auto; }
 """
@@ -172,7 +173,7 @@ S.append(slide("dark", f'''
 </div>
 <div style="position:absolute;bottom:40px;left:56px;right:56px;text-align:center;font-size:13.5px;color:#8FA0C0;line-height:1.7;">
   Programación · Básico · Programación 1 — INF120 · Grupo SH<br>
-  <b style="color:#C6D2E8;">Oscar Alejandro Nava Orihuela · Alejandro Copa Machaca</b><br>
+  <b style="color:#C6D2E8;">Ronal Miranda Vasquez (Líder) · Oscar Alejandro Nava Orihuela · Alejandro Copa Machaca</b><br>
   Tutor: MSc. Ing. Víctor Hugo Acosta Ortega · Coord. IICCT: MSc. Edwin Vargas Yapura · Santa Cruz, 2026
 </div>''', num=1))
 
@@ -191,28 +192,40 @@ S.append(slide("light", f'''
 # ---------- SLIDE 3: EQUIPO ----------
 S.append(slide("light", '''
 <h2>Equipo — Grupo SH</h2>
-<div style="display:flex;gap:30px;margin-top:34px;">
-  <div style="flex:1;background:#fff;border:1px solid #E2E8F0;border-radius:18px;padding:30px;box-shadow:0 3px 12px rgba(19,27,46,0.07);">
-    <div style="display:flex;align-items:center;gap:16px;">
-      <div style="width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,#6366F1,#A855F7);color:#fff;display:flex;align-items:center;justify-content:center;font-size:29px;font-weight:800;">ON</div>
+<div style="display:flex;gap:24px;margin-top:34px;">
+  <div style="flex:1;background:#fff;border:1px solid #E2E8F0;border-radius:18px;padding:24px;box-shadow:0 3px 12px rgba(19,27,46,0.07);">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#F97316,#C2410C);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;">RM</div>
       <div>
-        <div style="font-size:23px;font-weight:800;">Oscar Alejandro<br>Nava Orihuela</div>
-        <div style="font-size:15px;color:#6366F1;font-weight:700;">Líder · Investigador · Expositor</div>
+        <div style="font-size:19px;font-weight:800;line-height:1.2;">Ronal Miranda Vasquez</div>
+        <div style="font-size:13.5px;color:#C2410C;font-weight:700;">Líder · Investigador · Expositor</div>
       </div>
     </div>
-    <div style="margin-top:18px;font-size:16.5px;color:#33415C;line-height:1.65;">
+    <div style="margin-top:14px;font-size:14.5px;color:#33415C;line-height:1.6;">
+      Reg. <b>226159787</b> · Ing. Informática<br>ORCID <b>0009-0003-9735-4920</b>
+    </div>
+  </div>
+  <div style="flex:1;background:#fff;border:1px solid #E2E8F0;border-radius:18px;padding:24px;box-shadow:0 3px 12px rgba(19,27,46,0.07);">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#6366F1,#A855F7);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;">ON</div>
+      <div>
+        <div style="font-size:19px;font-weight:800;line-height:1.2;">Oscar Alejandro Nava Orihuela</div>
+        <div style="font-size:13.5px;color:#6366F1;font-weight:700;">Investigador · Expositor</div>
+      </div>
+    </div>
+    <div style="margin-top:14px;font-size:14.5px;color:#33415C;line-height:1.6;">
       Reg. <b>226037215</b> · Ing. Informática<br>ORCID <b>0009-0001-0485-3030</b>
     </div>
   </div>
-  <div style="flex:1;background:#fff;border:1px solid #E2E8F0;border-radius:18px;padding:30px;box-shadow:0 3px 12px rgba(19,27,46,0.07);">
-    <div style="display:flex;align-items:center;gap:16px;">
-      <div style="width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,#00D4FF,#6366F1);color:#fff;display:flex;align-items:center;justify-content:center;font-size:29px;font-weight:800;">AC</div>
+  <div style="flex:1;background:#fff;border:1px solid #E2E8F0;border-radius:18px;padding:24px;box-shadow:0 3px 12px rgba(19,27,46,0.07);">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#00D4FF,#6366F1);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;">AC</div>
       <div>
-        <div style="font-size:23px;font-weight:800;">Alejandro<br>Copa Machaca</div>
-        <div style="font-size:15px;color:#00b4d8;font-weight:700;">Investigador · Expositor</div>
+        <div style="font-size:19px;font-weight:800;line-height:1.2;">Alejandro Copa Machaca</div>
+        <div style="font-size:13.5px;color:#00b4d8;font-weight:700;">Investigador · Expositor</div>
       </div>
     </div>
-    <div style="margin-top:18px;font-size:16.5px;color:#33415C;line-height:1.65;">
+    <div style="margin-top:14px;font-size:14.5px;color:#33415C;line-height:1.6;">
       Reg. <b>226035921</b> · Ing. Informática<br>ORCID <b>0009-0002-2765-3629</b>
     </div>
   </div>

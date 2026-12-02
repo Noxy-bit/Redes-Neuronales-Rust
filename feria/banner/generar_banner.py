@@ -23,7 +23,7 @@ FORMATOS = {  # nombre: (ancho_cm, alto_cm, ajustes de maquetación en rem = 1 %
 }  # Si el contenido no cabe, el generador reduce la escala global automáticamente (--escala).
 MATERIA = "Programación 1 · INF120 · Grupo SH"
 DOCENTE = "MSc. Ing. Víctor Hugo Acosta Ortega"
-INTEGRANTES = ["Oscar Alejandro Nava Orihuela"]
+INTEGRANTES = ["Equipo: Ronal Miranda Vasquez (Líder) · Oscar Alejandro Nava Orihuela · Alejandro Copa Machaca"]
 # ==========================================================================================
 
 DIR = Path(__file__).resolve().parent
@@ -330,7 +330,7 @@ def main():
     m, fuente_tests = metricas()
     comunes = {
         "PROY_NUM": a.proy, "MATERIA": MATERIA, "DOCENTE": DOCENTE,
-        "INTEGRANTES": "Autor: " + " · ".join(n.replace(" ", "&nbsp;") for n in INTEGRANTES),
+        "INTEGRANTES": INTEGRANTES[0].replace(" ", "&nbsp;"),
         "REPO_CORTO": re.sub(r"^https?://", "", REPO_URL),
         "FUENTE_MONTSERRAT": data_uri(DIR / "fuentes/Montserrat.ttf", "font/ttf"),
         "FUENTE_ORBITRON": data_uri(DIR / "fuentes/Orbitron.ttf", "font/ttf"),
