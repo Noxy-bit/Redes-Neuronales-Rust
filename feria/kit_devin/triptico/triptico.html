@@ -55,31 +55,38 @@ svg text{font-family:"Orbitron"}
 .punto .det{margin-top:1.2mm;font-size:8.6pt;color:var(--gris2);line-height:1.4}
 .c-cian{color:var(--cian)} .c-pur{color:var(--purpura)}
 /* Interior */
-.texto{margin-top:7mm;font-size:9.8pt;line-height:1.5;color:var(--tinta)}
-.texto p+p{margin-top:2.4mm}
+.int .caja{justify-content:space-between}
+.texto{margin-top:4mm;font-size:9.6pt;line-height:1.48;color:var(--tinta)}
+.texto p+p{margin-top:2.2mm}
 .texto b{color:var(--marino)}
-.rotulo{margin-top:auto;font-weight:800;font-size:6.6pt;letter-spacing:.26em;color:#64748B}
-.bloque{margin-top:2.6mm;border-radius:2.6mm;padding:3.4mm 4mm;background:#F4F7FB;border-left:1.2mm solid var(--c)}
-.bloque code{font-family:"JetBrains Mono","DejaVu Sans Mono",monospace;font-weight:700;font-size:9.4pt;color:var(--marino)}
-.bloque span{display:block;margin-top:.6mm;font-size:7.6pt;color:#475569}
-.flecha{align-self:center;margin-top:1.6mm;width:4mm;height:2.6mm}
-.cen .red{width:100%;margin-top:auto}
-.pasos{list-style:none;margin-top:auto}
-.pasos li{display:flex;align-items:center;gap:3.2mm;margin-top:3.2mm}
+.arq-wrap{display:flex;flex-direction:column;gap:1.8mm}
+.rotulo{margin-top:2mm;font-weight:800;font-size:6.6pt;letter-spacing:.26em;color:#64748B}
+.bloque{border-radius:2.6mm;padding:2.8mm 3.4mm;background:#F4F7FB;border-left:1.2mm solid var(--c);display:flex;align-items:center;gap:2.8mm}
+.bloque .chip-ico{width:6.8mm;height:6.8mm;flex:none}
+.bloque .mod-info{flex:1;min-width:0}
+.bloque code{font-family:"JetBrains Mono","DejaVu Sans Mono",monospace;font-weight:700;font-size:9.4pt;color:var(--marino);display:block}
+.bloque .chips{display:flex;flex-wrap:wrap;gap:1.2mm;margin-top:1mm}
+.bloque .chip{display:inline-block;padding:.5mm 1.8mm;border-radius:1.4mm;background:#fff;border:.25mm solid #CBD5E1;font-size:7.1pt;font-weight:600;color:#334155}
+.flecha{align-self:center;width:4mm;height:2.4mm;display:block}
+.cen .red{width:100%;margin:1mm 0}
+.pasos{list-style:none;display:flex;flex-direction:column;gap:2.6mm}
+.pasos li{display:flex;align-items:center;gap:3.2mm;background:#F8FAFC;border-radius:2.2mm;padding:2mm 2.8mm}
 .pasos .n{flex:none;width:7mm;height:7mm;border-radius:50%;background:var(--c);color:#fff;font-family:"Orbitron";
   font-weight:900;font-size:8.5pt;display:flex;align-items:center;justify-content:center}
-.pasos b{display:block;font-size:9.6pt;color:var(--marino)}
+.pasos b{display:block;font-size:9.5pt;color:var(--marino)}
 .pasos span{display:block;font-size:7.8pt;color:#475569;margin-top:.3mm}
-.repite{margin-top:4mm;font-size:7.4pt;color:var(--purpura);font-weight:700}
+.repite{margin-top:3mm;font-size:7.6pt;color:var(--purpura);font-weight:700;text-align:center;background:#FAF5FF;border-radius:2mm;padding:1.6mm 2mm}
 .dv{font-family:"DejaVu Sans";font-weight:700}
-.kpi{margin-top:5mm;border-radius:2.8mm;padding:5mm 4mm;background:#F4F7FB;border-left:1.2mm solid var(--c);
-  display:flex;align-items:center;justify-content:space-between;gap:3mm}
-.kpis{margin-top:3mm}
-.kpi .v{font-family:"Orbitron";font-weight:900;font-size:17pt;line-height:1;color:var(--c);white-space:nowrap}
+.kpis{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:3mm;margin:3.5mm 0}
+.kpi{border-radius:2.8mm;padding:3.4mm 3.8mm;background:#F4F7FB;border-left:1.2mm solid var(--c);
+  display:flex;align-items:center;justify-content:space-between;gap:2.5mm}
+.kpi .kpi-txt{display:flex;flex-direction:column;gap:.8mm;min-width:0}
+.kpi .v{font-family:"Orbitron";font-weight:900;font-size:16.5pt;line-height:1;color:var(--c);white-space:nowrap}
 .kpi .v sup{font-size:.55em;vertical-align:.75em;line-height:0}
-.kpi .l{text-align:right;font-size:7.8pt;line-height:1.35;color:#475569}
-.kpi .l b{display:block;font-size:9.6pt;color:var(--marino)}
-.tiempo{margin-top:auto;display:flex;align-items:baseline;gap:3mm;border-top:.3mm solid #E2E8F0;padding-top:3.6mm}
+.kpi .l{text-align:left;font-size:7.8pt;line-height:1.25;color:#475569}
+.kpi .l b{font-size:9.4pt;color:var(--marino);margin-right:1.2mm}
+.kpi .micro-svg{width:12.5mm;height:10mm;flex:none;display:block}
+.tiempo{display:flex;align-items:baseline;gap:3mm;border-top:.3mm solid #E2E8F0;padding-top:3.2mm}
 .tiempo .v{font-family:"Orbitron";font-weight:900;font-size:15pt;color:var(--rust);white-space:nowrap}
 .tiempo span{font-size:7.8pt;color:#475569;line-height:1.35}
 </style></head>
@@ -107,7 +114,7 @@ svg text{font-family:"Orbitron"}
 </div></div>
 <div class="panel der"><div class="caja portada" data-nombre="portada" data-panel="Portada">
   <div class="inst" style="width:100%"><img class="uagrm" src="../../banner/recursos/logo_uagrm.png" alt="UAGRM"><i></i>
-    <img class="ficct" src="../../banner/recursos/logo_ficct_escudo.png" alt="FICCT"><i></i><img class="iicct" src="../../banner/recursos/logo_iicct.png" alt="IICCT"></div>
+    <img class="ficct" src="../../../assets/logos/logo_ficct_escudo_transparente.png" alt="FICCT"><i></i><img class="iicct" src="../../banner/recursos/logo_iicct.png" alt="IICCT"></div>
   <div class="insignia">PROY. #128</div>
   <svg class="emblema" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00D4FF"/>
@@ -133,42 +140,52 @@ svg text{font-family:"Orbitron"}
 </div></div>
 </section><section class="hoja cara int"><i class="pliegue top"></i><i class="pliegue bot"></i><i class="pliegue b top"></i><i class="pliegue b bot"></i>
 <div class="panel izq"><div class="caja" data-nombre="interior izquierdo" data-panel="Interior izquierdo">
-  <div class="ceja">01</div>
-  <div class="h2">Romper la<br>caja negra</div><div class="barra"></div>
-  <div class="texto"><p>Usamos IA sin ver <b>cómo aprende</b>.</p>
-    <p>La programamos <b>desde cero</b>, sin frameworks.</p>
-    <p>Cada ecuación es Rust trazable.</p></div>
-  <div class="rotulo">ARQUITECTURA</div>
-  <div class="bloque" style="--c:var(--cian)"><code>math</code><span>Vector · Matrix</span></div><svg class="flecha" viewBox="0 0 16 10"><path d="M2 2 L8 8 L14 2" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <div class="bloque" style="--c:#3B82F6"><code>neural</code><span>Neuron · Layer · Network</span></div><svg class="flecha" viewBox="0 0 16 10"><path d="M2 2 L8 8 L14 2" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <div class="bloque" style="--c:var(--purpura)"><code>learning</code><span>MSE · Gradient · Optimizer</span></div><svg class="flecha" viewBox="0 0 16 10"><path d="M2 2 L8 8 L14 2" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <div class="bloque" style="--c:var(--rust)"><code>experiments</code><span>y = 2x · Booleano · Vocales</span></div>
+  <div class="enc">
+    <div class="ceja">01</div>
+    <div class="h2">Romper la<br>caja negra</div><div class="barra"></div>
+    <div class="texto"><p>Usamos IA sin ver <b>cómo aprende</b>.</p>
+      <p>La programamos <b>desde cero</b>, sin frameworks.</p>
+      <p>Cada ecuación es Rust trazable.</p></div>
+  </div>
+  <div class="arq-wrap">
+    <div class="rotulo">ARQUITECTURA</div>
+    <div class="bloque" style="--c:var(--cian)"><svg class="chip-ico" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="7" height="7" rx="1.5" fill="#00A9CC"/><rect x="16" y="5" width="7" height="7" rx="1.5" fill="#00A9CC" opacity=".6"/><rect x="5" y="16" width="7" height="7" rx="1.5" fill="#00A9CC" opacity=".6"/><rect x="16" y="16" width="7" height="7" rx="1.5" fill="#00A9CC"/></svg><div class="mod-info"><code>math</code><div class="chips"><span class="chip">Vector</span><span class="chip">Matrix</span></div></div></div><svg class="flecha" viewBox="0 0 16 10"><path d="M2 2 L8 8 L14 2" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="bloque" style="--c:#3B82F6"><svg class="chip-ico" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg"><line x1="7" y1="8" x2="21" y2="14" stroke="#3B82F6" stroke-width="2"/><line x1="7" y1="20" x2="21" y2="14" stroke="#3B82F6" stroke-width="2"/><circle cx="7" cy="8" r="3" fill="#3B82F6"/><circle cx="7" cy="20" r="3" fill="#3B82F6"/><circle cx="21" cy="14" r="3.5" fill="#3B82F6"/></svg><div class="mod-info"><code>neural</code><div class="chips"><span class="chip">Neuron</span><span class="chip">Layer</span><span class="chip">Network</span></div></div></div><svg class="flecha" viewBox="0 0 16 10"><path d="M2 2 L8 8 L14 2" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="bloque" style="--c:var(--purpura)"><svg class="chip-ico" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg"><path d="M5 7 C9 20 15 21 23 22" fill="none" stroke="#A855F7" stroke-width="2.5" stroke-linecap="round"/><circle cx="23" cy="22" r="2.5" fill="#A855F7"/></svg><div class="mod-info"><code>learning</code><div class="chips"><span class="chip">MSE</span><span class="chip">Gradient</span><span class="chip">Optimizer</span></div></div></div><svg class="flecha" viewBox="0 0 16 10"><path d="M2 2 L8 8 L14 2" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="bloque" style="--c:var(--rust)"><svg class="chip-ico" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg"><polygon points="8,6 22,14 8,22" fill="#F97316"/></svg><div class="mod-info"><code>experiments</code><div class="chips"><span class="chip">y = 2x</span><span class="chip">Booleano</span><span class="chip">Vocales</span></div></div></div>
+  </div>
 </div></div>
 <div class="panel cen"><div class="caja" data-nombre="interior central" data-panel="Interior central">
-  <div class="ceja">02</div>
-  <div class="h2">¿Cómo aprende<br>la red?</div><div class="barra"></div>
-  <svg class="red" viewBox="0 0 740 402" xmlns="http://www.w3.org/2000/svg">
+  <div class="enc">
+    <div class="ceja">02</div>
+    <div class="h2">¿Cómo aprende<br>la red?</div><div class="barra"></div>
+  </div>
+  <svg class="red" viewBox="-10 0 760 395" style="overflow:visible" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="gRC" x1="120" y1="0" x2="620" y2="0" gradientUnits="userSpaceOnUse">
 <stop offset="0" stop-color="#00D4FF"/><stop offset="1" stop-color="#A855F7"/></linearGradient></defs>
-<g stroke="url(#gRC)" stroke-width="3" opacity=".55"><line x1="120" y1="80" x2="370" y2="50"/><line x1="120" y1="80" x2="370" y2="130"/><line x1="120" y1="80" x2="370" y2="210"/><line x1="120" y1="80" x2="370" y2="290"/><line x1="120" y1="170" x2="370" y2="50"/><line x1="120" y1="170" x2="370" y2="130"/><line x1="120" y1="170" x2="370" y2="210"/><line x1="120" y1="170" x2="370" y2="290"/><line x1="120" y1="260" x2="370" y2="50"/><line x1="120" y1="260" x2="370" y2="130"/><line x1="120" y1="260" x2="370" y2="210"/><line x1="120" y1="260" x2="370" y2="290"/><line x1="370" y1="50" x2="620" y2="125"/><line x1="370" y1="50" x2="620" y2="215"/><line x1="370" y1="130" x2="620" y2="125"/><line x1="370" y1="130" x2="620" y2="215"/><line x1="370" y1="210" x2="620" y2="125"/><line x1="370" y1="210" x2="620" y2="215"/><line x1="370" y1="290" x2="620" y2="125"/><line x1="370" y1="290" x2="620" y2="215"/></g><circle cx="120" cy="80" r="27" fill="#00D4FF" opacity=".14"/><circle cx="120" cy="80" r="17" fill="#FFFFFF" stroke="#00D4FF" stroke-width="6"/><circle cx="120" cy="80" r="6.5" fill="#00D4FF"/><circle cx="120" cy="170" r="27" fill="#00D4FF" opacity=".14"/><circle cx="120" cy="170" r="17" fill="#FFFFFF" stroke="#00D4FF" stroke-width="6"/><circle cx="120" cy="170" r="6.5" fill="#00D4FF"/><circle cx="120" cy="260" r="27" fill="#00D4FF" opacity=".14"/><circle cx="120" cy="260" r="17" fill="#FFFFFF" stroke="#00D4FF" stroke-width="6"/><circle cx="120" cy="260" r="6.5" fill="#00D4FF"/><circle cx="370" cy="50" r="27" fill="#6366F1" opacity=".14"/><circle cx="370" cy="50" r="17" fill="#FFFFFF" stroke="#6366F1" stroke-width="6"/><circle cx="370" cy="50" r="6.5" fill="#6366F1"/><circle cx="370" cy="130" r="27" fill="#6366F1" opacity=".14"/><circle cx="370" cy="130" r="17" fill="#FFFFFF" stroke="#6366F1" stroke-width="6"/><circle cx="370" cy="130" r="6.5" fill="#6366F1"/><circle cx="370" cy="210" r="27" fill="#6366F1" opacity=".14"/><circle cx="370" cy="210" r="17" fill="#FFFFFF" stroke="#6366F1" stroke-width="6"/><circle cx="370" cy="210" r="6.5" fill="#6366F1"/><circle cx="370" cy="290" r="27" fill="#6366F1" opacity=".14"/><circle cx="370" cy="290" r="17" fill="#FFFFFF" stroke="#6366F1" stroke-width="6"/><circle cx="370" cy="290" r="6.5" fill="#6366F1"/><circle cx="620" cy="125" r="27" fill="#A855F7" opacity=".14"/><circle cx="620" cy="125" r="17" fill="#FFFFFF" stroke="#A855F7" stroke-width="6"/><circle cx="620" cy="125" r="6.5" fill="#A855F7"/><circle cx="620" cy="215" r="27" fill="#A855F7" opacity=".14"/><circle cx="620" cy="215" r="17" fill="#FFFFFF" stroke="#A855F7" stroke-width="6"/><circle cx="620" cy="215" r="6.5" fill="#A855F7"/>
-<text x="120" y="360" font-family="Montserrat" font-weight="800" font-size="25" fill="#070B1E" text-anchor="middle" letter-spacing="2">ENTRADA</text><text x="370" y="360" font-family="Montserrat" font-weight="800" font-size="25" fill="#070B1E" text-anchor="middle" letter-spacing="2">OCULTA</text><text x="620" y="360" font-family="Montserrat" font-weight="800" font-size="25" fill="#070B1E" text-anchor="middle" letter-spacing="2">SALIDA</text>
+<g stroke="url(#gRC)" stroke-width="3" opacity=".55"><line x1="120" y1="75" x2="370" y2="45"/><line x1="120" y1="75" x2="370" y2="125"/><line x1="120" y1="75" x2="370" y2="205"/><line x1="120" y1="75" x2="370" y2="285"/><line x1="120" y1="165" x2="370" y2="45"/><line x1="120" y1="165" x2="370" y2="125"/><line x1="120" y1="165" x2="370" y2="205"/><line x1="120" y1="165" x2="370" y2="285"/><line x1="120" y1="255" x2="370" y2="45"/><line x1="120" y1="255" x2="370" y2="125"/><line x1="120" y1="255" x2="370" y2="205"/><line x1="120" y1="255" x2="370" y2="285"/><line x1="370" y1="45" x2="620" y2="120"/><line x1="370" y1="45" x2="620" y2="210"/><line x1="370" y1="125" x2="620" y2="120"/><line x1="370" y1="125" x2="620" y2="210"/><line x1="370" y1="205" x2="620" y2="120"/><line x1="370" y1="205" x2="620" y2="210"/><line x1="370" y1="285" x2="620" y2="120"/><line x1="370" y1="285" x2="620" y2="210"/></g><circle cx="120" cy="75" r="26" fill="#00D4FF" opacity=".14"/><circle cx="120" cy="75" r="16" fill="#FFFFFF" stroke="#00D4FF" stroke-width="6"/><circle cx="120" cy="75" r="6" fill="#00D4FF"/><circle cx="120" cy="165" r="26" fill="#00D4FF" opacity=".14"/><circle cx="120" cy="165" r="16" fill="#FFFFFF" stroke="#00D4FF" stroke-width="6"/><circle cx="120" cy="165" r="6" fill="#00D4FF"/><circle cx="120" cy="255" r="26" fill="#00D4FF" opacity=".14"/><circle cx="120" cy="255" r="16" fill="#FFFFFF" stroke="#00D4FF" stroke-width="6"/><circle cx="120" cy="255" r="6" fill="#00D4FF"/><circle cx="370" cy="45" r="26" fill="#6366F1" opacity=".14"/><circle cx="370" cy="45" r="16" fill="#FFFFFF" stroke="#6366F1" stroke-width="6"/><circle cx="370" cy="45" r="6" fill="#6366F1"/><circle cx="370" cy="125" r="26" fill="#6366F1" opacity=".14"/><circle cx="370" cy="125" r="16" fill="#FFFFFF" stroke="#6366F1" stroke-width="6"/><circle cx="370" cy="125" r="6" fill="#6366F1"/><circle cx="370" cy="205" r="26" fill="#6366F1" opacity=".14"/><circle cx="370" cy="205" r="16" fill="#FFFFFF" stroke="#6366F1" stroke-width="6"/><circle cx="370" cy="205" r="6" fill="#6366F1"/><circle cx="370" cy="285" r="26" fill="#6366F1" opacity=".14"/><circle cx="370" cy="285" r="16" fill="#FFFFFF" stroke="#6366F1" stroke-width="6"/><circle cx="370" cy="285" r="6" fill="#6366F1"/><circle cx="620" cy="120" r="26" fill="#A855F7" opacity=".14"/><circle cx="620" cy="120" r="16" fill="#FFFFFF" stroke="#A855F7" stroke-width="6"/><circle cx="620" cy="120" r="6" fill="#A855F7"/><circle cx="620" cy="210" r="26" fill="#A855F7" opacity=".14"/><circle cx="620" cy="210" r="16" fill="#FFFFFF" stroke="#A855F7" stroke-width="6"/><circle cx="620" cy="210" r="6" fill="#A855F7"/>
+<text x="120" y="352" font-family="Montserrat" font-weight="800" font-size="24" fill="#070B1E" text-anchor="middle" letter-spacing="1.5">ENTRADA</text><text x="370" y="352" font-family="Montserrat" font-weight="800" font-size="24" fill="#070B1E" text-anchor="middle" letter-spacing="1.5">OCULTA</text><text x="620" y="352" font-family="Montserrat" font-weight="800" font-size="24" fill="#070B1E" text-anchor="middle" letter-spacing="1.5">SALIDA</text>
 </svg>
-  <ol class="pasos">
-    <li style="--c:#00D4FF"><span class="n">1</span><div><b>Datos</b><span>x e y objetivo</span></div></li>
-    <li style="--c:#3B82F6"><span class="n">2</span><div><b>Forward</b><span>ŷ = σ(W·x + b)</span></div></li>
-    <li style="--c:#A855F7"><span class="n">3</span><div><b>Gradiente</b><span>Error MSE → ∇W</span></div></li>
-    <li style="--c:#F97316"><span class="n">4</span><div><b>Predicción</b><span>La red reconoce</span></div></li>
-  </ol>
-  <div class="repite">↻ Repite: W <span class="dv">←</span> W − α·∇</div>
+  <div class="flujo-wrap">
+    <ol class="pasos">
+      <li style="--c:#00D4FF"><span class="n">1</span><div><b>Datos</b><span>x e y objetivo</span></div></li>
+      <li style="--c:#3B82F6"><span class="n">2</span><div><b>Forward</b><span>ŷ = σ(W·x + b)</span></div></li>
+      <li style="--c:#A855F7"><span class="n">3</span><div><b>Gradiente</b><span>Error MSE → ∇W</span></div></li>
+      <li style="--c:#F97316"><span class="n">4</span><div><b>Predicción</b><span>La red reconoce</span></div></li>
+    </ol>
+    <div class="repite">↻ Repite: W <span class="dv">←</span> W − α·∇</div>
+  </div>
 </div></div>
 <div class="panel der"><div class="caja" data-nombre="interior derecho" data-panel="Interior derecho">
-  <div class="ceja">03</div>
-  <div class="h2">Resultados<br>reales</div><div class="barra"></div>
+  <div class="enc">
+    <div class="ceja">03</div>
+    <div class="h2">Resultados<br>reales</div><div class="barra"></div>
+  </div>
   <div class="kpis">
-  <div class="kpi" style="--c:var(--verde)"><span class="v">3</span><span class="l"><b>experimentos</b></span></div>
-  <div class="kpi" style="--c:#00A9CC"><span class="v">9.5×10<sup>−13</sup></span><span class="l"><b>y = 2x</b>MSE</span></div>
-  <div class="kpi" style="--c:var(--purpura)"><span class="v">100&#8239;%</span><span class="l"><b>Booleano</b>0/1</span></div>
-  <div class="kpi" style="--c:var(--rust)"><span class="v">5/5</span><span class="l"><b>Vocales</b>5×5</span></div>
+  <div class="kpi" style="--c:var(--verde)"><div class="kpi-txt"><span class="v">3</span><span class="l"><b>experimentos</b></span></div><svg class="micro-svg" viewBox="0 0 54 44" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="22" width="10" height="16" rx="2.5" fill="#00D4FF"/><rect x="22" y="14" width="10" height="24" rx="2.5" fill="#A855F7"/><rect x="38" y="6" width="10" height="32" rx="2.5" fill="#16A34A"/></svg></div>
+  <div class="kpi" style="--c:#00A9CC"><div class="kpi-txt"><span class="v">9.5×10<sup>−13</sup></span><span class="l"><b>y = 2x</b>MSE</span></div><svg class="micro-svg" viewBox="0 0 64 44" xmlns="http://www.w3.org/2000/svg"><line x1="6" y1="38" x2="60" y2="38" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/><line x1="6" y1="6" x2="6" y2="38" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="33" x2="58" y2="33" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 3"/><path d="M9 9 C14 27 24 31 58 33" fill="none" stroke="#00A9CC" stroke-width="3.2" stroke-linecap="round"/><circle cx="58" cy="33" r="3" fill="#00A9CC"/></svg></div>
+  <div class="kpi" style="--c:var(--purpura)"><div class="kpi-txt"><span class="v">100&#8239;%</span><span class="l"><b>Booleano</b>0/1</span></div><svg class="micro-svg" viewBox="0 0 64 44" xmlns="http://www.w3.org/2000/svg"><line x1="6" y1="22" x2="58" y2="22" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M8 36 C24 36 28 8 56 8" fill="none" stroke="#A855F7" stroke-width="3.2" stroke-linecap="round"/><circle cx="12" cy="36" r="3" fill="#A855F7"/><circle cx="52" cy="8" r="3" fill="#A855F7"/></svg></div>
+  <div class="kpi" style="--c:var(--rust)"><div class="kpi-txt"><span class="v">5/5</span><span class="l"><b>Vocales</b>5×5</span></div><svg class="micro-svg" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="8" height="8" rx="1.8" fill="#E2E8F0"/><rect x="11" y="1" width="8" height="8" rx="1.8" fill="#F97316"/><rect x="21" y="1" width="8" height="8" rx="1.8" fill="#F97316"/><rect x="31" y="1" width="8" height="8" rx="1.8" fill="#F97316"/><rect x="41" y="1" width="8" height="8" rx="1.8" fill="#E2E8F0"/><rect x="1" y="11" width="8" height="8" rx="1.8" fill="#F97316"/><rect x="11" y="11" width="8" height="8" rx="1.8" fill="#E2E8F0"/><rect x="21" y="11" width="8" height="8" rx="1.8" fill="#E2E8F0"/><rect x="31" y="11" width="8" height="8" rx="1.8" fill="#E2E8F0"/><rect x="41" y="11" width="8" height="8" rx="1.8" fill="#F97316"/><rect x="1" y="21" width="8" height="8" rx="1.8" fill="#F97316"/><rect x="11" y="21" width="8" height="8" rx="1.8" fill="#F97316"/><rect x="21" y="21" width="8" height="8" rx="1.8" fill="#F97316"/><rect x="31" y="21" width="8" height="8" rx="1.8" fill="#F97316"/><rect x="41" y="21" width="8" height="8" rx="1.8" fill="#F97316"/><rect x="1" y="31" width="8" height="8" rx="1.8" fill="#F97316"/><rect x="11" y="31" width="8" height="8" rx="1.8" fill="#E2E8F0"/><rect x="21" y="31" width="8" height="8" rx="1.8" fill="#E2E8F0"/><rect x="31" y="31" width="8" height="8" rx="1.8" fill="#E2E8F0"/><rect x="41" y="31" width="8" height="8" rx="1.8" fill="#F97316"/><rect x="1" y="41" width="8" height="8" rx="1.8" fill="#F97316"/><rect x="11" y="41" width="8" height="8" rx="1.8" fill="#E2E8F0"/><rect x="21" y="41" width="8" height="8" rx="1.8" fill="#E2E8F0"/><rect x="31" y="41" width="8" height="8" rx="1.8" fill="#E2E8F0"/><rect x="41" y="41" width="8" height="8" rx="1.8" fill="#F97316"/></svg></div>
   </div>
   <div class="tiempo"><span class="v">7.3&#8239;ms</span><span>500 épocas · 0 librerías externas</span></div>
 </div></div>

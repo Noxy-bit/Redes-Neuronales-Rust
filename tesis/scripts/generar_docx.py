@@ -36,9 +36,14 @@ RAIZ = TESIS.parent
 AUX = TESIS / "build/docx"
 AUX.mkdir(parents=True, exist_ok=True)
 SALIDA = TESIS / (sys.argv[1] if len(sys.argv) > 1 else "build/Proy-38-Doc-Final.docx")
-MARINO = RGBColor(0, 0, 0)
-PIZARRA = RGBColor(0, 0, 0)
+MARINO = RGBColor(0x11, 0x18, 0x27)
+PIZARRA = RGBColor(0x11, 0x18, 0x27)
+ACENTO = RGBColor(0x9A, 0x34, 0x12)
+TEXTO = RGBColor(0x11, 0x18, 0x27)
 GRIS = "444444"
+MARINO_TAB = "C2410C"
+FILA_PAR = "FFF7ED"
+BORDE_TAB = "E5E7EB"
 TITULO_CORTO = "Redes Neuronales desde Cero en Rust"
 
 
@@ -231,7 +236,7 @@ def estilizar_referencia(ruta):
     for nombre in ("Normal", "Body Text", "First Paragraph", "Compact"):
         if nombre in [s.name for s in est]:
             e = est[nombre]
-            fuente(e, "Times New Roman", 12, RGBColor(0, 0, 0))
+            fuente(e, "Times New Roman", 12, TEXTO)
             e.paragraph_format.line_spacing = 1.15
             e.paragraph_format.space_after = Pt(3)
     if "Body Text" in [s.name for s in est]:
@@ -247,24 +252,24 @@ def estilizar_referencia(ruta):
         fuente(est["Title"], "Times New Roman", 20, MARINO, True)
     for nombre in ("Source Code", "Verbatim Char"):
         if nombre in [s.name for s in est]:
-            fuente(est[nombre], "Consolas", 8)
+            fuente(est[nombre], "Consolas", 8, TEXTO)
     if "Source Code" in [s.name for s in est]:
         est["Source Code"].paragraph_format.line_spacing = 1.0
         est["Source Code"].paragraph_format.space_after = Pt(0)
         est["Source Code"].paragraph_format.space_before = Pt(0)
     for nombre in ("Caption", "Table Caption", "Image Caption"):
         if nombre in [s.name for s in est]:
-            fuente(est[nombre], "Times New Roman", 11, RGBColor(0, 0, 0), False, True)
+            fuente(est[nombre], "Times New Roman", 11, TEXTO, False, True)
             est[nombre].paragraph_format.keep_with_next = True
     if "Bibliography" in [s.name for s in est]:
         b = est["Bibliography"]
-        fuente(b, "Times New Roman", 12, RGBColor(0, 0, 0))
+        fuente(b, "Times New Roman", 12, TEXTO)
         b.paragraph_format.left_indent = Cm(1.27)
         b.paragraph_format.first_line_indent = Cm(-1.27)
         b.paragraph_format.line_spacing = 1.15
     for nombre in ("Hyperlink",):
         if nombre in [s.name for s in est]:
-            est[nombre].font.color.rgb = MARINO
+            est[nombre].font.color.rgb = ACENTO
     doc.save(ruta)
 
 
@@ -277,14 +282,26 @@ def borde(celda_o_tabla_pr, lado, valor="single", tam=8, color=GRIS):
     celda_o_tabla_pr.append(b)
 
 
-def estilo_parrafo(doc, nombre, base="Normal", tam=12, negrita=False, cursiva=False, centrado=False):
+def sombrear(celda, relleno):
+    """Fondo de celda (w:shd): encabezado azul marino y filas alternadas."""
+    tcpr = celda._tc.get_or_add_tcPr()
+    for viejo in tcpr.findall(qn("w:shd")):
+        tcpr.remove(viejo)
+    shd = OxmlElement("w:shd")
+    shd.set(qn("w:val"), "clear")
+    shd.set(qn("w:color"), "auto")
+    shd.set(qn("w:fill"), relleno)
+    tcpr.append(shd)
+
+
+def estilo_parrafo(doc, nombre, base="Normal", tam=12, negrita=False, cursiva=False, centrado=False, color=TEXTO):
     est = doc.styles
     if nombre in [x.name for x in est]:
         return est[nombre]
     from docx.enum.style import WD_STYLE_TYPE
     e = est.add_style(nombre, WD_STYLE_TYPE.PARAGRAPH)
     e.base_style = est[base]
-    fuente(e, "Times New Roman", tam, RGBColor(0, 0, 0), negrita, cursiva)
+    fuente(e, "Times New Roman", tam, color, negrita, cursiva)
     e.paragraph_format.first_line_indent = Cm(0)
     e.paragraph_format.keep_with_next = True
     e.paragraph_format.space_before = Pt(6)
@@ -387,8 +404,8 @@ def ajustar(ruta):
     rot_fig = estilo_parrafo(doc, "Rotulo Figura", "Normal", 12)
     rot_tab = estilo_parrafo(doc, "Rotulo Tabla", "Normal", 12)
     rot_cod = estilo_parrafo(doc, "Rotulo Codigo", "Normal", 12)
-    etiqueta_cap = estilo_parrafo(doc, "Etiqueta Capitulo", "Normal", 13, negrita=True, centrado=True)
-    titulo_indice = estilo_parrafo(doc, "Titulo Indice", "Normal", 16, negrita=True, centrado=True)
+    etiqueta_cap = estilo_parrafo(doc, "Etiqueta Capitulo", "Normal", 13, negrita=True, centrado=True, color=ACENTO)
+    titulo_indice = estilo_parrafo(doc, "Titulo Indice", "Normal", 16, negrita=True, centrado=True, color=MARINO)
 
     # Índices compactos (estilos TOC de Word)
     from docx.enum.style import WD_STYLE_TYPE
@@ -399,40 +416,38 @@ def ajustar(ruta):
         except KeyError:
             e = doc.styles.add_style(nombre, WD_STYLE_TYPE.PARAGRAPH)
             e.base_style = doc.styles["Normal"]
-        fuente(e, "Times New Roman", 11, RGBColor(0, 0, 0))
+        fuente(e, "Times New Roman", 11, TEXTO)
         e.paragraph_format.line_spacing = 1.0
         e.paragraph_format.space_after = Pt(2)
         e.paragraph_format.space_before = Pt(0)
         e.paragraph_format.first_line_indent = Cm(0)
         e.paragraph_format.left_indent = Cm(0.6 * (nivel - 1))
 
-    # Tablas APA: solo reglas horizontales finas (gris neutro), encabezado en negrita
+    # Tablas encuadradas: bordes finos #E5E7EB, encabezado naranja Rust #C2410C con texto blanco, filas alternas #FFF7ED
     for t in doc.tables:
         tblpr = t._tbl.tblPr
         for viejo in tblpr.findall(qn("w:tblBorders")):
             tblpr.remove(viejo)
         bordes = OxmlElement("w:tblBorders")
-        borde(bordes, "top", tam=8)
-        borde(bordes, "bottom", tam=8)
-        for lado in ("left", "right", "insideV", "insideH"):
-            borde(bordes, lado, valor="nil")
+        for lado in ("top", "left", "bottom", "right", "insideH", "insideV"):
+            borde(bordes, lado, tam=6, color=BORDE_TAB)
         tblpr.append(bordes)
-        if t.rows:
-            for celda in t.rows[0].cells:
-                tcpr = celda._tc.get_or_add_tcPr()
-                bb = OxmlElement("w:tcBorders")
-                borde(bb, "bottom", tam=4)
-                tcpr.append(bb)
-                for p in celda.paragraphs:
-                    for r in p.runs:
-                        r.font.bold = True
-        for fila in t.rows:
+        for i, fila in enumerate(t.rows):
             for celda in fila.cells:
+                if i == 0:
+                    sombrear(celda, MARINO_TAB)
+                elif i % 2 == 0:
+                    sombrear(celda, FILA_PAR)
                 for p in celda.paragraphs:
                     p.paragraph_format.first_line_indent = Cm(0)
-                    p.paragraph_format.line_spacing = 1.0
+                    p.paragraph_format.line_spacing = 1.08
                     for r in p.runs:
-                        r.font.size = Pt(9.5)
+                        r.font.size = Pt(10)
+                        if i == 0:
+                            r.font.bold = True
+                            r.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+                        else:
+                            r.font.color.rgb = TEXTO
 
     # Numeración jerárquica, etiquetas de capítulo y rótulos
     cap, sec, sub, fig, tab = "", 0, 0, 0, 0
@@ -447,7 +462,7 @@ def ajustar(ruta):
                 numerar = False
                 p.paragraph_format.page_break_before = True
             else:
-                if texto.startswith("Salida de"):
+                if texto.startswith("Evidencia de verificación"):
                     anexo, n = True, 0
                 n = (n + 1) if cap else 1
                 cap = chr(64 + n) if anexo else str(n)

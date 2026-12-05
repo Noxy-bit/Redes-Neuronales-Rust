@@ -80,20 +80,54 @@ def metricas():
         "CRATES_ML": r["crates_ml"],
         "EXPERIMENTOS": "3",
         "Y2X_VAL": f"MSE {sci(g('lineal_mse_final'))}",
-        "Y2X_DET": f"peso aprendido w = {r['lineal_peso']}<br>"
-                   f"{miles(r['lineal_epocas'])} épocas · α = {r['lineal_alpha']}",
+        "Y2X_DET": f"w = {r['lineal_peso']}<br>{miles(r['lineal_epocas'])} épocas",
         "BOOL_VAL": pct(g("booleano_exactitud")),
-        "BOOL_DET": f"P(verdadero | 1) = {g('booleano_p1'):.2f}<br>"
-                   f"P(verdadero | 0) = {g('booleano_p0'):.2f}",
+        "BOOL_DET": f"p = {g('booleano_p1'):.2f} / {g('booleano_p0'):.2f}<br>umbral 0.5",
         "VOC_VAL": pct(g("vocales_exactitud")),
-        "VOC_DET": f"patrones 5×5 · softmax<br>"
-                   f"confianza <span style=\"white-space:nowrap\">{g('vocales_confianza_min'):.1f}–{g('vocales_confianza_max'):.1f}&#8239;%</span>",
+        "VOC_DET": f"5×5 · softmax<br>{g('vocales_confianza_min'):.1f}–{g('vocales_confianza_max'):.1f}&#8239;%",
         "BENCH_VAL": f"{g('computo_ms_vocales'):.1f}&#8239;ms",
-        "BENCH_QUE": f"entrena la red de vocales 25&#8239;→&#8239;5 durante {miles(r['vocales_epocas'])} épocas",
-        "BENCH_DET": f"<code>--release</code> · sin pausas de demostración"
-                     f" · binario de {g('binario_kib'):.0f}&#8239;KiB",
+        "BENCH_QUE": f"vocales 25&#8239;→&#8239;5 · {miles(r['vocales_epocas'])} épocas",
+        "BENCH_DET": f"<code>--release</code> · {g('binario_kib'):.0f}&#8239;KiB",
     }
     return m, fuente
+
+
+def micro_svgs():
+    """Micro-SVGs limpios para las cifras clave de RESULTADOS REALES DEL MOTOR."""
+    crates = ('<svg class="micro" viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">'
+              '<path d="M32 4 L52 12 V26 C52 38 43 46 32 50 C21 46 12 38 12 26 V12 Z" '
+              'fill="rgba(0,212,255,0.12)" stroke="#00D4FF" stroke-width="3.4" stroke-linejoin="round"/>'
+              '<path d="M22 26 L29 33 L42 19" fill="none" stroke="#00D4FF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    exps = ('<svg class="micro" viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">'
+            '<rect x="8" y="28" width="12" height="18" rx="3" fill="#00D4FF"/>'
+            '<rect x="26" y="18" width="12" height="28" rx="3" fill="#6366F1"/>'
+            '<rect x="44" y="8" width="12" height="38" rx="3" fill="#A855F7"/></svg>')
+    vel = ('<svg class="micro" viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">'
+           '<path d="M36 4 L16 29 H31 L27 48 L48 22 H33 Z" '
+           'fill="rgba(249,115,22,0.18)" stroke="#F97316" stroke-width="3" stroke-linejoin="round"/></svg>')
+    y2x = ('<svg class="micro-exp" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg">'
+           '<line x1="6" y1="38" x2="50" y2="38" stroke="#475569" stroke-width="2" stroke-linecap="round"/>'
+           '<line x1="6" y1="6" x2="6" y2="38" stroke="#475569" stroke-width="2" stroke-linecap="round"/>'
+           '<path d="M9 9 C14 27 24 32 49 34" fill="none" stroke="#00D4FF" stroke-width="3.2" stroke-linecap="round"/>'
+           '<circle cx="49" cy="34" r="3" fill="#00D4FF"/></svg>')
+    booleano = ('<svg class="micro-exp" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg">'
+                '<line x1="6" y1="22" x2="50" y2="22" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 3"/>'
+                '<path d="M8 36 C22 36 26 8 48 8" fill="none" stroke="#7C9BFF" stroke-width="3.2" stroke-linecap="round"/>'
+                '<circle cx="11" cy="36" r="3" fill="#7C9BFF"/><circle cx="45" cy="8" r="3" fill="#7C9BFF"/></svg>')
+    patron = [".###.", "#...#", "#####", "#...#", "#...#"]
+    rects = "".join(
+        f'<rect x="{c*8+8}" y="{r*8+2}" width="6.5" height="6.5" rx="1.4" fill="{"#A855F7" if ch == "#" else "#1E293B"}"/>'
+        for r, fila in enumerate(patron) for c, ch in enumerate(fila)
+    )
+    vocales = f'<svg class="micro-exp" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg">{rects}</svg>'
+    return {
+        "SVG_KPI_CRATES": crates,
+        "SVG_KPI_EXPS": exps,
+        "SVG_KPI_VEL": vel,
+        "SVG_EXP_Y2X": y2x,
+        "SVG_EXP_BOOL": booleano,
+        "SVG_EXP_VOC": vocales,
+    }
 
 
 # ------------------------------------- Recursos -----------------------------------------
@@ -102,11 +136,11 @@ def data_uri(ruta, mime):
 
 
 def preparar_logos():
-    """Recorta márgenes y lleva a blanco puro el fondo casi blanco de los sellos."""
+    """Recorta márgenes y lleva a blanco puro el fondo de UAGRM/IICCT; usa el escudo FICCT transparente."""
     import numpy as np
     from PIL import Image
     salida = {}
-    for clave, nombre in (("UAGRM", "logo_uagrm"), ("FICCT", "logo_ficct_escudo"), ("IICCT", "logo_iicct")):
+    for clave, nombre in (("UAGRM", "logo_uagrm"), ("IICCT", "logo_iicct")):
         im = np.array(Image.open(RAIZ / f"assets/logos/{nombre}.jpeg").convert("RGB")).astype(int)
         fondo = im.min(axis=2) > 232
         im[fondo] = 255
@@ -116,19 +150,25 @@ def preparar_logos():
         ruta = DIR / f"recursos/{nombre}.png"
         Image.fromarray(im.astype("uint8")).save(ruta, optimize=True)
         salida[f"LOGO_{clave}"] = data_uri(ruta, "image/png")
+    ficct_trans = RAIZ / "assets/logos/logo_ficct_escudo_transparente.png"
+    salida["LOGO_FICCT"] = data_uri(ficct_trans, "image/png")
     return salida
 
 
 def svg_qr(url):
-    import segno
-    qr = segno.make(url, error="q")
-    buf = io.BytesIO()
-    qr.save(buf, kind="svg", scale=10, border=4, dark="#070B1E", light="#FFFFFF",
-            xmldecl=False, svgns=True, nl=False)
-    svg = buf.getvalue().decode()
-    (RAIZ / "feria/qr").mkdir(parents=True, exist_ok=True)
-    qr.save(RAIZ / "feria/qr/qr_repositorio.svg", scale=10, border=4, dark="#070B1E")
-    qr.save(RAIZ / "feria/qr/qr_repositorio.png", scale=40, border=4, dark="#070B1E")
+    try:
+        import segno
+        qr = segno.make(url, error="q")
+        buf = io.BytesIO()
+        qr.save(buf, kind="svg", scale=10, border=4, dark="#070B1E", light="#FFFFFF",
+                xmldecl=False, svgns=True, nl=False)
+        svg = buf.getvalue().decode()
+        (RAIZ / "feria/qr").mkdir(parents=True, exist_ok=True)
+        qr.save(RAIZ / "feria/qr/qr_repositorio.svg", scale=10, border=4, dark="#070B1E")
+        qr.save(RAIZ / "feria/qr/qr_repositorio.png", scale=40, border=4, dark="#070B1E")
+    except ImportError:
+        svg = (RAIZ / "feria/qr/qr_repositorio.svg").read_text(encoding="utf-8")
+        svg = re.sub(r"<\?xml[^>]*\?>\s*", "", svg)
     return re.sub(r'width="(\d+)" height="(\d+)"', r'viewBox="0 0 \1 \2"', svg, count=1)
 
 
@@ -279,10 +319,10 @@ def svg_fondo(alto_u):
 
 # -------------------------------------- Exportación --------------------------------------
 def buscar_chrome():
-    for nombre in ("google-chrome", "chromium", "chromium-browser", "google-chrome-stable"):
+    for nombre in ("brave-browser", "google-chrome", "chromium", "chromium-browser", "google-chrome-stable"):
         if shutil.which(nombre):
             return shutil.which(nombre)
-    sys.exit("Se requiere Google Chrome o Chromium para exportar el PDF")
+    sys.exit("Se requiere Google Chrome, Brave o Chromium para exportar el PDF")
 
 
 def exportar_pdf(html, pdf):
@@ -292,30 +332,50 @@ def exportar_pdf(html, pdf):
 
 
 def paginas(pdf):
-    import pymupdf
-    return len(pymupdf.open(pdf))
+    try:
+        import pymupdf
+        return len(pymupdf.open(pdf))
+    except ImportError:
+        info = subprocess.run(["pdfinfo", str(pdf)], check=True, capture_output=True, text=True).stdout
+        m = re.search(r"Pages:\s+(\d+)", info)
+        return int(m.group(1)) if m else 0
 
 
 def verificar(pdf, ancho, alto, preview):
-    import pymupdf
-    doc = pymupdf.open(pdf)
-    pag = doc[0]
     esperado = (ancho / 2.54 * 72, alto / 2.54 * 72)
-    assert len(doc) == 1, f"{pdf.name}: {len(doc)} páginas (contenido desbordado)"
-    assert abs(pag.rect.width - esperado[0]) < 2 and abs(pag.rect.height - esperado[1]) < 2, \
-        f"{pdf.name}: medida {pag.rect} distinta de {esperado}"
-    pag.get_pixmap(dpi=round(2400 / (alto / 2.54))).save(preview)
+    try:
+        import pymupdf
+        doc = pymupdf.open(pdf)
+        pag = doc[0]
+        assert len(doc) == 1, f"{pdf.name}: {len(doc)} páginas (contenido desbordado)"
+        assert abs(pag.rect.width - esperado[0]) < 2 and abs(pag.rect.height - esperado[1]) < 2, \
+            f"{pdf.name}: medida {pag.rect} distinta de {esperado}"
+        pag.get_pixmap(dpi=round(2400 / (alto / 2.54))).save(preview)
+        fuentes = sorted({f[3] for f in pag.get_fonts()})
+    except ImportError:
+        info = subprocess.run(["pdfinfo", str(pdf)], check=True, capture_output=True, text=True).stdout
+        m_pags = re.search(r"Pages:\s+(\d+)", info)
+        assert m_pags and int(m_pags.group(1)) == 1, f"{pdf.name}: páginas distintas de 1"
+        m_sz = re.search(r"Page size:\s+([\d.]+)\s+x\s+([\d.]+)\s+pts", info)
+        assert m_sz, f"{pdf.name}: sin Page size"
+        rw, rh = float(m_sz.group(1)), float(m_sz.group(2))
+        assert abs(rw - esperado[0]) < 2 and abs(rh - esperado[1]) < 2, \
+            f"{pdf.name}: medida {(rw, rh)} distinta de {esperado}"
+        dpi = round(2400 / (alto / 2.54))
+        base = BUILD / f"{pdf.stem}_prev"
+        subprocess.run(["pdftoppm", "-png", "-r", str(dpi), "-f", "1", "-l", "1", "-singlefile", str(pdf), str(base)], check=True)
+        shutil.move(f"{base}.png", preview)
+        ff = subprocess.run(["pdffonts", str(pdf)], check=True, capture_output=True, text=True).stdout.splitlines()[2:]
+        fuentes = sorted({l.split()[0] for l in ff if l.strip()})
     estado_qr = "no verificado (instale opencv-python-headless)"
     try:
-        import cv2, numpy as np
-        pix = pag.get_pixmap(dpi=round(4000 / (alto / 2.54)))
-        img = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width, pix.n)[:, :, :3]
-        texto, _, _ = cv2.QRCodeDetector().detectAndDecode(np.ascontiguousarray(img[:, :, ::-1]))
+        import cv2
+        img = cv2.imread(str(preview))
+        texto, _, _ = cv2.QRCodeDetector().detectAndDecode(img)
         assert texto == REPO_URL, f"QR ilegible en {pdf.name} (leído: {texto!r})"
         estado_qr = "legible"
     except ImportError:
         pass
-    fuentes = sorted({f[3] for f in pag.get_fonts()})
     return estado_qr, fuentes
 
 
@@ -324,6 +384,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--proy", default=PROY_NUM)
     ap.add_argument("--repo", default=REPO_URL)
+    ap.add_argument("--formato", default=None, help="Solo generar un formato (ej. 60x120)")
     a = ap.parse_args()
     REPO_URL = a.repo
     BUILD.mkdir(exist_ok=True)
@@ -335,14 +396,15 @@ def main():
         "FUENTE_MONTSERRAT": data_uri(DIR / "fuentes/Montserrat.ttf", "font/ttf"),
         "FUENTE_ORBITRON": data_uri(DIR / "fuentes/Orbitron.ttf", "font/ttf"),
         "SVG_QR": svg_qr(REPO_URL), "SVG_ISOTIPO": svg_isotipo(), "SVG_TITULO": svg_titulo(),
-        "SVG_RED": svg_red(), "SVG_FLUJO": svg_flujo(), **preparar_logos(), **m,
+        "SVG_RED": svg_red(), "SVG_FLUJO": svg_flujo(), **preparar_logos(), **micro_svgs(), **m,
     }
     (DIR / "recursos/isotipo_rn.svg").write_text(svg_isotipo().replace(' class="emblema"', ""), encoding="utf-8")
     plantilla = (DIR / "banner_template.html").read_text(encoding="utf-8")
     print(f"Métricas reales del repositorio oficial ({fuente_tests.relative_to(RAIZ)}):")
     for k, v in m.items():
         print(f"  {k:10s} {re.sub(r'<[^>]+>', ' ', v).replace('&#8239;', ' ')}")
-    for nombre, (ancho, alto, aj) in FORMATOS.items():
+    seleccion = {a.formato: FORMATOS[a.formato]} if a.formato else FORMATOS
+    for nombre, (ancho, alto, aj) in seleccion.items():
         ruta_html = BUILD / f"banner_{nombre}.html"
         pdf = DIR / f"Proy-{a.proy}-BANNER-{nombre}.pdf"
 

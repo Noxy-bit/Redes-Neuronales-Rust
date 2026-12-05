@@ -9,13 +9,13 @@
 \vspace{2pt}
 {\bfseries FACULTAD DE INGENIERÍA EN CIENCIAS DE LA COMPUTACIÓN\\ Y TELECOMUNICACIONES\par}
 \vspace{10pt}
-\includegraphics[height=5.0cm]{\LogoFICCT}\par
+\includegraphics[height=5.2cm]{\LogoFICCT}\par
 \vspace{10pt}
 {\small \Evento\par}
 \vspace{14pt}
 {\color{marino}\LARGE\bfseries \Titulo\ \raisebox{-0.30\height}{\includegraphics[height=1.05cm]{figuras/ferris.png}}\par}
 \vspace{8pt}
-{\large Proyecto N.º \ProyNum\par}
+{\large\bfseries\color{enlace} Proyecto N.º \ProyNum\par}
 \vspace{10pt}
 \begin{tabular}{@{}rl@{}}
 \textbf{Área:} & Programación \\
@@ -26,18 +26,22 @@
 \textbf{Coordinador IICCT:} & \CoordinadorIICCT{} \\
 \end{tabular}\par
 \vspace{10pt}
-{\bfseries Integrantes\par}\vspace{2pt}
-{\small
-\begin{tabular}{@{}ll@{}}
-\toprule
-Nombre completo & ORCID \\
-\midrule
-Oscar Alejandro Nava Orihuela & 0009-0001-0485-3030 \\
-Alejandro Copa Machaca & 0009-0002-2765-3629 \\
-\bottomrule
+{\bfseries Integrantes\par}\vspace{3pt}
+{\small\renewcommand{\arraystretch}{1.15}
+\rowcolors{2}{white}{filapar}
+\begin{tabular}{|l|l|l|}
+\hline
+\rowcolor{marinotab} {\color{white}\bfseries Nombre completo} & {\color{white}\bfseries Registro} & {\color{white}\bfseries ORCID} \\
+\hline
+Ronal Miranda Vasquez (Líder) & 226159787 & 0009-0003-9735-4920 \\
+\hline
+Oscar Alejandro Nava Orihuela & 226037215 & 0009-0001-0485-3030 \\
+\hline
+Alejandro Copa Machaca & 226035921 & 0009-0002-2765-3629 \\
+\hline
 \end{tabular}\par}
 \vfill
-{\bfseries \Ciudad, \Anio\par}
+{\bfseries \Ciudad\\[2pt]\Anio\par}
 \end{titlepage}
 \AddToShipoutPictureBG{\MarcoSimple}
 
@@ -49,16 +53,36 @@ ORCID (\emph{Open Researcher and Contributor ID}) es un identificador digital pe
 
 \begin{table}[H]
 \caption{Identificación de los integrantes del proyecto}\label{tab:integrantes}
-\small\setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright}X l >{\raggedright}p{2.3cm} l l >{\raggedright\arraybackslash}p{2.4cm}@{}}
-\toprule
-Nombre completo & Registro & Carrera & Grupo & ORCID & Rol \\
-\midrule
-Oscar Alejandro Nava Orihuela & 226037215 & Ing. Informática & SH & 0009-0001-0485-3030 & Líder -- Investigador -- Expositor \\
-Alejandro Copa Machaca & 226035921 & Ing. Informática & SH & 0009-0002-2765-3629 & Investigador -- Expositor \\
-\bottomrule
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.22}
+\rowcolors{2}{white}{filapar}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.7cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{marinotab} {\color{white}\bfseries Nombre completo} & {\color{white}\bfseries Registro} & {\color{white}\bfseries Carrera} & {\color{white}\bfseries ORCID} \\
+\hline
+Ronal Miranda Vasquez (Líder) & 226159787 & Ing. Informática & \href{https://orcid.org/0009-0003-9735-4920}{orcid.org/0009-0003-9735-4920} \\
+\hline
+Oscar Alejandro Nava Orihuela & 226037215 & Ing. Informática & \href{https://orcid.org/0009-0001-0485-3030}{orcid.org/0009-0001-0485-3030} \\
+\hline
+Alejandro Copa Machaca & 226035921 & Ing. en Sistemas & \href{https://orcid.org/0009-0002-2765-3629}{orcid.org/0009-0002-2765-3629} \\
+\hline
 \end{tabularx}
-\par\smallskip{\footnotesize\emph{Nota.} Los integrantes pertenecen al grupo SH de la asignatura Programación 1 (INF120). Correo institucional del líder: \texttt{oanavao126@ficct.uagrm.edu.bo}. Las áreas de trabajo se describen en el Anexo~\ref{anx:roles}.}
+\par\smallskip{\footnotesize\emph{Nota.} Los integrantes pertenecen al grupo SH de la asignatura Programación 1 (INF120). Correo institucional de contacto: \texttt{oanavao126@ficct.uagrm.edu.bo}. Los identificadores ORCID se abren con un clic desde la versión digital. Los roles y las áreas de trabajo se detallan en el Anexo~\ref{anx:roles}.}
+\end{table}
+
+\begin{table}[H]
+\caption{Enlaces públicos del proyecto}\label{tab:enlaces}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.22}
+\rowcolors{2}{white}{filapar}
+\begin{tabularx}{\textwidth}{|>{\raggedright}p{5.2cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{marinotab} {\color{white}\bfseries Recurso} & {\color{white}\bfseries Enlace} \\
+\hline
+Repositorio oficial del motor neuronal & \url{https://github.com/lanorrron/neural-network} \\
+\hline
+Repositorio complementario del proyecto & \url{https://github.com/Noxy-bit/Redes-Neuronales-Rust} \\
+\hline
+\end{tabularx}
+\fuente{Ambos repositorios son públicos y permiten descargar el código, las gráficas y la documentación del proyecto.}
 \end{table}
 
 % ================= AGRADECIMIENTOS =================

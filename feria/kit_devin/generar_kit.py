@@ -287,20 +287,70 @@ def svg_titulo():
 
 def svg_red_clara():
     """Red 3-4-2 en versión clara (misma geometría y colores del banner)."""
-    capas = [(120, [80, 170, 260], "#00D4FF"), (370, [50, 130, 210, 290], "#6366F1"), (620, [125, 215], "#A855F7")]
+    capas = [(120, [75, 165, 255], "#00D4FF"), (370, [45, 125, 205, 285], "#6366F1"), (620, [120, 210], "#A855F7")]
     lin, nod = [], []
     for (x1, ys1, _), (x2, ys2, _) in zip(capas, capas[1:]):
         lin += [f'<line x1="{x1}" y1="{a}" x2="{x2}" y2="{b}"/>' for a in ys1 for b in ys2]
     for x, ys, c in capas:
-        nod += [f'<circle cx="{x}" cy="{y}" r="27" fill="{c}" opacity=".14"/><circle cx="{x}" cy="{y}" r="17" fill="#FFFFFF" '
-                f'stroke="{c}" stroke-width="6"/><circle cx="{x}" cy="{y}" r="6.5" fill="{c}"/>' for y in ys]
-    et = 'font-family="Montserrat" font-weight="800" font-size="25" fill="#070B1E" text-anchor="middle" letter-spacing="2"'
-    return f"""<svg class="red" viewBox="0 0 740 402" xmlns="http://www.w3.org/2000/svg">
+        nod += [f'<circle cx="{x}" cy="{y}" r="26" fill="{c}" opacity=".14"/><circle cx="{x}" cy="{y}" r="16" fill="#FFFFFF" '
+                f'stroke="{c}" stroke-width="6"/><circle cx="{x}" cy="{y}" r="6" fill="{c}"/>' for y in ys]
+    et = 'font-family="Montserrat" font-weight="800" font-size="24" fill="#070B1E" text-anchor="middle" letter-spacing="1.5"'
+    return f"""<svg class="red" viewBox="-10 0 760 395" style="overflow:visible" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="gRC" x1="120" y1="0" x2="620" y2="0" gradientUnits="userSpaceOnUse">
 <stop offset="0" stop-color="#00D4FF"/><stop offset="1" stop-color="#A855F7"/></linearGradient></defs>
 <g stroke="url(#gRC)" stroke-width="3" opacity=".55">{''.join(lin)}</g>{''.join(nod)}
-<text x="120" y="360" {et}>ENTRADA</text><text x="370" y="360" {et}>OCULTA</text><text x="620" y="360" {et}>SALIDA</text>
+<text x="120" y="352" {et}>ENTRADA</text><text x="370" y="352" {et}>OCULTA</text><text x="620" y="352" {et}>SALIDA</text>
 </svg>"""
+
+
+def svg_vocal_a(color="#F97316", vacio="#E2E8F0"):
+    """Micro-SVG matriz 5x5 de la vocal A."""
+    patron = [".###.", "#...#", "#####", "#...#", "#...#"]
+    rects = []
+    for r, fila in enumerate(patron):
+        for c, ch in enumerate(fila):
+            fill = color if ch == "#" else vacio
+            rects.append(f'<rect x="{c*10+1}" y="{r*10+1}" width="8" height="8" rx="1.8" fill="{fill}"/>')
+    return f'<svg class="micro-svg" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">{"".join(rects)}</svg>'
+
+
+def svg_curva_mse(color="#00A9CC"):
+    """Micro-SVG mini curva MSE descendente."""
+    return (f'<svg class="micro-svg" viewBox="0 0 64 44" xmlns="http://www.w3.org/2000/svg">'
+            f'<line x1="6" y1="38" x2="60" y2="38" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>'
+            f'<line x1="6" y1="6" x2="6" y2="38" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>'
+            f'<line x1="8" y1="33" x2="58" y2="33" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 3"/>'
+            f'<path d="M9 9 C14 27 24 31 58 33" fill="none" stroke="{color}" stroke-width="3.2" stroke-linecap="round"/>'
+            f'<circle cx="58" cy="33" r="3" fill="{color}"/></svg>')
+
+
+def svg_sigmoide(color="#A855F7"):
+    """Micro-SVG curva sigmoide 0/1."""
+    return (f'<svg class="micro-svg" viewBox="0 0 64 44" xmlns="http://www.w3.org/2000/svg">'
+            f'<line x1="6" y1="22" x2="58" y2="22" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="3 3"/>'
+            f'<path d="M8 36 C24 36 28 8 56 8" fill="none" stroke="{color}" stroke-width="3.2" stroke-linecap="round"/>'
+            f'<circle cx="12" cy="36" r="3" fill="{color}"/><circle cx="52" cy="8" r="3" fill="{color}"/></svg>')
+
+
+def svg_tres_exps(color="#16A34A"):
+    """Micro-SVG tres barras/experimentos."""
+    return (f'<svg class="micro-svg" viewBox="0 0 54 44" xmlns="http://www.w3.org/2000/svg">'
+            f'<rect x="6" y="22" width="10" height="16" rx="2.5" fill="#00D4FF"/>'
+            f'<rect x="22" y="14" width="10" height="24" rx="2.5" fill="#A855F7"/>'
+            f'<rect x="38" y="6" width="10" height="32" rx="2.5" fill="{color}"/></svg>')
+
+
+def svg_chip_mod(color, tipo):
+    """Micro-SVG icono limpio para cada módulo de arquitectura."""
+    if tipo == "math":
+        inner = f'<rect x="5" y="5" width="7" height="7" rx="1.5" fill="{color}"/><rect x="16" y="5" width="7" height="7" rx="1.5" fill="{color}" opacity=".6"/><rect x="5" y="16" width="7" height="7" rx="1.5" fill="{color}" opacity=".6"/><rect x="16" y="16" width="7" height="7" rx="1.5" fill="{color}"/>'
+    elif tipo == "neural":
+        inner = f'<line x1="7" y1="8" x2="21" y2="14" stroke="{color}" stroke-width="2"/><line x1="7" y1="20" x2="21" y2="14" stroke="{color}" stroke-width="2"/><circle cx="7" cy="8" r="3" fill="{color}"/><circle cx="7" cy="20" r="3" fill="{color}"/><circle cx="21" cy="14" r="3.5" fill="{color}"/>'
+    elif tipo == "learning":
+        inner = f'<path d="M5 7 C9 20 15 21 23 22" fill="none" stroke="{color}" stroke-width="2.5" stroke-linecap="round"/><circle cx="23" cy="22" r="2.5" fill="{color}"/>'
+    else:
+        inner = f'<polygon points="8,6 22,14 8,22" fill="{color}"/>'
+    return f'<svg class="chip-ico" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">{inner}</svg>'
 
 
 ICONO_FERRIS = """<svg viewBox="0 0 100 100" class="ferris"><g fill="#F97316"><path fill-rule="evenodd" d="M8,32 A9,9 0 1 1 26,32 A9,9 0 1 1 8,32 Z M17,32 L13.6,19.4 L4.4,28.6 Z"/><path fill-rule="evenodd" d="M74,32 A9,9 0 1 1 92,32 A9,9 0 1 1 74,32 Z M83,32 L86.4,19.4 L95.6,28.6 Z"/><ellipse cx="50" cy="62" rx="26" ry="15"/><circle cx="40" cy="38" r="4.2"/><circle cx="60" cy="38" r="4.2"/></g><g fill="none" stroke="#F97316" stroke-linecap="round"><path d="M42,52 L40,40 M58,52 L60,40" stroke-width="3.5"/><path d="M30,58 L14,54 M28,64 L10,64 M30,70 L14,76 M70,58 L86,54 M72,64 L90,64 M70,70 L86,76" stroke-width="4"/></g></svg>"""
@@ -357,31 +407,38 @@ def css_triptico():
 .punto .det{{margin-top:1.2mm;font-size:8.6pt;color:var(--gris2);line-height:1.4}}
 .c-cian{{color:var(--cian)}} .c-pur{{color:var(--purpura)}}
 /* Interior */
-.texto{{margin-top:7mm;font-size:9.8pt;line-height:1.5;color:var(--tinta)}}
-.texto p+p{{margin-top:2.4mm}}
+.int .caja{{justify-content:space-between}}
+.texto{{margin-top:4mm;font-size:9.6pt;line-height:1.48;color:var(--tinta)}}
+.texto p+p{{margin-top:2.2mm}}
 .texto b{{color:var(--marino)}}
-.rotulo{{margin-top:auto;font-weight:800;font-size:6.6pt;letter-spacing:.26em;color:#64748B}}
-.bloque{{margin-top:2.6mm;border-radius:2.6mm;padding:3.4mm 4mm;background:#F4F7FB;border-left:1.2mm solid var(--c)}}
-.bloque code{{font-family:"JetBrains Mono","DejaVu Sans Mono",monospace;font-weight:700;font-size:9.4pt;color:var(--marino)}}
-.bloque span{{display:block;margin-top:.6mm;font-size:7.6pt;color:#475569}}
-.flecha{{align-self:center;margin-top:1.6mm;width:4mm;height:2.6mm}}
-.cen .red{{width:100%;margin-top:auto}}
-.pasos{{list-style:none;margin-top:auto}}
-.pasos li{{display:flex;align-items:center;gap:3.2mm;margin-top:3.2mm}}
+.arq-wrap{{display:flex;flex-direction:column;gap:1.8mm}}
+.rotulo{{margin-top:2mm;font-weight:800;font-size:6.6pt;letter-spacing:.26em;color:#64748B}}
+.bloque{{border-radius:2.6mm;padding:2.8mm 3.4mm;background:#F4F7FB;border-left:1.2mm solid var(--c);display:flex;align-items:center;gap:2.8mm}}
+.bloque .chip-ico{{width:6.8mm;height:6.8mm;flex:none}}
+.bloque .mod-info{{flex:1;min-width:0}}
+.bloque code{{font-family:"JetBrains Mono","DejaVu Sans Mono",monospace;font-weight:700;font-size:9.4pt;color:var(--marino);display:block}}
+.bloque .chips{{display:flex;flex-wrap:wrap;gap:1.2mm;margin-top:1mm}}
+.bloque .chip{{display:inline-block;padding:.5mm 1.8mm;border-radius:1.4mm;background:#fff;border:.25mm solid #CBD5E1;font-size:7.1pt;font-weight:600;color:#334155}}
+.flecha{{align-self:center;width:4mm;height:2.4mm;display:block}}
+.cen .red{{width:100%;margin:1mm 0}}
+.pasos{{list-style:none;display:flex;flex-direction:column;gap:2.6mm}}
+.pasos li{{display:flex;align-items:center;gap:3.2mm;background:#F8FAFC;border-radius:2.2mm;padding:2mm 2.8mm}}
 .pasos .n{{flex:none;width:7mm;height:7mm;border-radius:50%;background:var(--c);color:#fff;font-family:"Orbitron";
   font-weight:900;font-size:8.5pt;display:flex;align-items:center;justify-content:center}}
-.pasos b{{display:block;font-size:9.6pt;color:var(--marino)}}
+.pasos b{{display:block;font-size:9.5pt;color:var(--marino)}}
 .pasos span{{display:block;font-size:7.8pt;color:#475569;margin-top:.3mm}}
-.repite{{margin-top:4mm;font-size:7.4pt;color:var(--purpura);font-weight:700}}
+.repite{{margin-top:3mm;font-size:7.6pt;color:var(--purpura);font-weight:700;text-align:center;background:#FAF5FF;border-radius:2mm;padding:1.6mm 2mm}}
 .dv{{font-family:"DejaVu Sans";font-weight:700}}
-.kpi{{margin-top:5mm;border-radius:2.8mm;padding:5mm 4mm;background:#F4F7FB;border-left:1.2mm solid var(--c);
-  display:flex;align-items:center;justify-content:space-between;gap:3mm}}
-.kpis{{margin-top:3mm}}
-.kpi .v{{font-family:"Orbitron";font-weight:900;font-size:17pt;line-height:1;color:var(--c);white-space:nowrap}}
+.kpis{{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:3mm;margin:3.5mm 0}}
+.kpi{{border-radius:2.8mm;padding:3.4mm 3.8mm;background:#F4F7FB;border-left:1.2mm solid var(--c);
+  display:flex;align-items:center;justify-content:space-between;gap:2.5mm}}
+.kpi .kpi-txt{{display:flex;flex-direction:column;gap:.8mm;min-width:0}}
+.kpi .v{{font-family:"Orbitron";font-weight:900;font-size:16.5pt;line-height:1;color:var(--c);white-space:nowrap}}
 .kpi .v sup{{font-size:.55em;vertical-align:.75em;line-height:0}}
-.kpi .l{{text-align:right;font-size:7.8pt;line-height:1.35;color:#475569}}
-.kpi .l b{{display:block;font-size:9.6pt;color:var(--marino)}}
-.tiempo{{margin-top:auto;display:flex;align-items:baseline;gap:3mm;border-top:.3mm solid #E2E8F0;padding-top:3.6mm}}
+.kpi .l{{text-align:left;font-size:7.8pt;line-height:1.25;color:#475569}}
+.kpi .l b{{font-size:9.4pt;color:var(--marino);margin-right:1.2mm}}
+.kpi .micro-svg{{width:12.5mm;height:10mm;flex:none;display:block}}
+.tiempo{{display:flex;align-items:baseline;gap:3mm;border-top:.3mm solid #E2E8F0;padding-top:3.2mm}}
 .tiempo .v{{font-family:"Orbitron";font-weight:900;font-size:15pt;color:var(--rust);white-space:nowrap}}
 .tiempo span{{font-size:7.8pt;color:#475569;line-height:1.35}}
 """
@@ -391,6 +448,7 @@ def triptico(m):
     emblema = svg_inline(BANNER / "recursos/isotipo_rn.svg", "emblema")
     qr = svg_inline(RAIZ / "feria/qr/qr_repositorio.svg", "qr")
     lg = logos(D_TRIP)
+    lg["FICCT"] = rel(RAIZ / "assets/logos/logo_ficct_escudo_transparente.png", D_TRIP)
     pliegues = ('<i class="pliegue top"></i><i class="pliegue bot"></i>'
                 '<i class="pliegue b top"></i><i class="pliegue b bot"></i>')
     flecha = '<svg class="flecha" viewBox="0 0 16 10"><path d="M2 2 L8 8 L14 2" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -425,37 +483,47 @@ def triptico(m):
 </section>"""
     interior = f"""<section class="hoja cara int">{pliegues}
 <div class="panel izq"><div class="caja" data-nombre="interior izquierdo" data-panel="Interior izquierdo">
-  <div class="ceja">01</div>
-  <div class="h2">Romper la<br>caja negra</div><div class="barra"></div>
-  <div class="texto"><p>Usamos IA sin ver <b>cómo aprende</b>.</p>
-    <p>La programamos <b>desde cero</b>, sin frameworks.</p>
-    <p>Cada ecuación es Rust trazable.</p></div>
-  <div class="rotulo">ARQUITECTURA</div>
-  <div class="bloque" style="--c:var(--cian)"><code>math</code><span>Vector · Matrix</span></div>{flecha}
-  <div class="bloque" style="--c:#3B82F6"><code>neural</code><span>Neuron · Layer · Network</span></div>{flecha}
-  <div class="bloque" style="--c:var(--purpura)"><code>learning</code><span>MSE · Gradient · Optimizer</span></div>{flecha}
-  <div class="bloque" style="--c:var(--rust)"><code>experiments</code><span>y = 2x · Booleano · Vocales</span></div>
+  <div class="enc">
+    <div class="ceja">01</div>
+    <div class="h2">Romper la<br>caja negra</div><div class="barra"></div>
+    <div class="texto"><p>Usamos IA sin ver <b>cómo aprende</b>.</p>
+      <p>La programamos <b>desde cero</b>, sin frameworks.</p>
+      <p>Cada ecuación es Rust trazable.</p></div>
+  </div>
+  <div class="arq-wrap">
+    <div class="rotulo">ARQUITECTURA</div>
+    <div class="bloque" style="--c:var(--cian)">{svg_chip_mod("#00A9CC", "math")}<div class="mod-info"><code>math</code><div class="chips"><span class="chip">Vector</span><span class="chip">Matrix</span></div></div></div>{flecha}
+    <div class="bloque" style="--c:#3B82F6">{svg_chip_mod("#3B82F6", "neural")}<div class="mod-info"><code>neural</code><div class="chips"><span class="chip">Neuron</span><span class="chip">Layer</span><span class="chip">Network</span></div></div></div>{flecha}
+    <div class="bloque" style="--c:var(--purpura)">{svg_chip_mod("#A855F7", "learning")}<div class="mod-info"><code>learning</code><div class="chips"><span class="chip">MSE</span><span class="chip">Gradient</span><span class="chip">Optimizer</span></div></div></div>{flecha}
+    <div class="bloque" style="--c:var(--rust)">{svg_chip_mod("#F97316", "exp")}<div class="mod-info"><code>experiments</code><div class="chips"><span class="chip">y = 2x</span><span class="chip">Booleano</span><span class="chip">Vocales</span></div></div></div>
+  </div>
 </div></div>
 <div class="panel cen"><div class="caja" data-nombre="interior central" data-panel="Interior central">
-  <div class="ceja">02</div>
-  <div class="h2">¿Cómo aprende<br>la red?</div><div class="barra"></div>
+  <div class="enc">
+    <div class="ceja">02</div>
+    <div class="h2">¿Cómo aprende<br>la red?</div><div class="barra"></div>
+  </div>
   {svg_red_clara()}
-  <ol class="pasos">
-    <li style="--c:#00D4FF"><span class="n">1</span><div><b>Datos</b><span>x e y objetivo</span></div></li>
-    <li style="--c:#3B82F6"><span class="n">2</span><div><b>Forward</b><span>ŷ = σ(W·x + b)</span></div></li>
-    <li style="--c:#A855F7"><span class="n">3</span><div><b>Gradiente</b><span>Error MSE → ∇W</span></div></li>
-    <li style="--c:#F97316"><span class="n">4</span><div><b>Predicción</b><span>La red reconoce</span></div></li>
-  </ol>
-  <div class="repite">↻ Repite: W <span class="dv">←</span> W − α·∇</div>
+  <div class="flujo-wrap">
+    <ol class="pasos">
+      <li style="--c:#00D4FF"><span class="n">1</span><div><b>Datos</b><span>x e y objetivo</span></div></li>
+      <li style="--c:#3B82F6"><span class="n">2</span><div><b>Forward</b><span>ŷ = σ(W·x + b)</span></div></li>
+      <li style="--c:#A855F7"><span class="n">3</span><div><b>Gradiente</b><span>Error MSE → ∇W</span></div></li>
+      <li style="--c:#F97316"><span class="n">4</span><div><b>Predicción</b><span>La red reconoce</span></div></li>
+    </ol>
+    <div class="repite">↻ Repite: W <span class="dv">←</span> W − α·∇</div>
+  </div>
 </div></div>
 <div class="panel der"><div class="caja" data-nombre="interior derecho" data-panel="Interior derecho">
-  <div class="ceja">03</div>
-  <div class="h2">Resultados<br>reales</div><div class="barra"></div>
+  <div class="enc">
+    <div class="ceja">03</div>
+    <div class="h2">Resultados<br>reales</div><div class="barra"></div>
+  </div>
   <div class="kpis">
-  <div class="kpi" style="--c:var(--verde)"><span class="v">3</span><span class="l"><b>experimentos</b></span></div>
-  <div class="kpi" style="--c:#00A9CC"><span class="v">{m['y2x']}</span><span class="l"><b>y = 2x</b>MSE</span></div>
-  <div class="kpi" style="--c:var(--purpura)"><span class="v">{m['bool']}</span><span class="l"><b>Booleano</b>0/1</span></div>
-  <div class="kpi" style="--c:var(--rust)"><span class="v">{m['voc']}</span><span class="l"><b>Vocales</b>5×5</span></div>
+  <div class="kpi" style="--c:var(--verde)"><div class="kpi-txt"><span class="v">3</span><span class="l"><b>experimentos</b></span></div>{svg_tres_exps()}</div>
+  <div class="kpi" style="--c:#00A9CC"><div class="kpi-txt"><span class="v">{m['y2x']}</span><span class="l"><b>y = 2x</b>MSE</span></div>{svg_curva_mse()}</div>
+  <div class="kpi" style="--c:var(--purpura)"><div class="kpi-txt"><span class="v">{m['bool']}</span><span class="l"><b>Booleano</b>0/1</span></div>{svg_sigmoide()}</div>
+  <div class="kpi" style="--c:var(--rust)"><div class="kpi-txt"><span class="v">{m['voc']}</span><span class="l"><b>Vocales</b>5×5</span></div>{svg_vocal_a()}</div>
   </div>
   <div class="tiempo"><span class="v">{m['ms']}&#8239;ms</span><span>{m['ms_epocas']} épocas · 0 librerías externas</span></div>
 </div></div>
@@ -469,10 +537,10 @@ def triptico(m):
 
 # ----------------------------------- Exportación ----------------------------------------
 def chrome():
-    for n in ("google-chrome", "chromium", "chromium-browser", "google-chrome-stable"):
+    for n in ("brave-browser", "google-chrome", "chromium", "chromium-browser", "google-chrome-stable"):
         if shutil.which(n):
             return shutil.which(n)
-    sys.exit("Se requiere Google Chrome o Chromium")
+    sys.exit("Se requiere Google Chrome, Brave o Chromium")
 
 
 def exportar(html, pdf):
@@ -487,13 +555,24 @@ def exportar(html, pdf):
 
 
 def verificar_pdf(pdf, paginas, ancho_mm, alto_mm):
-    import pymupdf
-    doc = pymupdf.open(pdf)
-    assert len(doc) == paginas, f"{pdf.name}: {len(doc)} páginas (se esperaban {paginas})"
-    for p in doc:
-        w, h = p.rect.width * 25.4 / 72, p.rect.height * 25.4 / 72
+    try:
+        import pymupdf
+        doc = pymupdf.open(pdf)
+        assert len(doc) == paginas, f"{pdf.name}: {len(doc)} páginas (se esperaban {paginas})"
+        for p in doc:
+            w, h = p.rect.width * 25.4 / 72, p.rect.height * 25.4 / 72
+            assert abs(w - ancho_mm) < .8 and abs(h - alto_mm) < .8, f"{pdf.name}: página {w:.1f}×{h:.1f} mm"
+        return sum(len(p.get_fonts()) for p in doc)
+    except ImportError:
+        info = subprocess.run(["pdfinfo", str(pdf)], check=True, capture_output=True, text=True).stdout
+        m_pags = re.search(r"Pages:\s+(\d+)", info)
+        assert m_pags and int(m_pags.group(1)) == paginas, f"{pdf.name}: páginas distintas de {paginas}"
+        m_sz = re.search(r"Page size:\s+([\d.]+)\s+x\s+([\d.]+)\s+pts", info)
+        assert m_sz, f"{pdf.name}: sin Page size en pdfinfo"
+        w = float(m_sz.group(1)) * 25.4 / 72
+        h = float(m_sz.group(2)) * 25.4 / 72
         assert abs(w - ancho_mm) < .8 and abs(h - alto_mm) < .8, f"{pdf.name}: página {w:.1f}×{h:.1f} mm"
-    return sum(len(p.get_fonts()) for p in doc)
+        return 0
 
 
 def png(pdf, pagina, salida, dpi=150):
@@ -514,19 +593,27 @@ def leer_qr(ruta, cantidad=1):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--solo-triptico", action="store_true", help="Regenera solo el tríptico sin tocar credenciales")
+    args = ap.parse_args()
+
     BUILD.mkdir(exist_ok=True)
-    D_CRED.mkdir(exist_ok=True)
     D_TRIP.mkdir(exist_ok=True)
     m = metricas()
     print("Cifras reales:", {k: re.sub(r"<[^>]+>|&#8239;", "", str(v)) for k, v in m.items()})
 
-    ind_html, pl_html = credenciales()
     trip_html = triptico(m)
     trabajos = [
-        (ind_html, D_CRED / f"Proy-{PROY_NUM}-CREDENCIALES-INDIVIDUALES.pdf", 2 * len(CREDENCIALES), CRED_MM),
-        (pl_html, D_CRED / f"Proy-{PROY_NUM}-CREDENCIALES-IMPRIMIR-CARTA.pdf", 2 * math.ceil(len(CREDENCIALES) / 4), CARTA_MM),
         (trip_html, D_TRIP / f"Proy-{PROY_NUM}-TRIPTICO.pdf", 2, (CARTA_MM[1], CARTA_MM[0])),
     ]
+    if not args.solo_triptico:
+        D_CRED.mkdir(exist_ok=True)
+        ind_html, pl_html = credenciales()
+        trabajos = [
+            (ind_html, D_CRED / f"Proy-{PROY_NUM}-CREDENCIALES-INDIVIDUALES.pdf", 2 * len(CREDENCIALES), CRED_MM),
+            (pl_html, D_CRED / f"Proy-{PROY_NUM}-CREDENCIALES-IMPRIMIR-CARTA.pdf", 2 * math.ceil(len(CREDENCIALES) / 4), CARTA_MM),
+        ] + trabajos
     for html, pdf, n, (w, h) in trabajos:
         v = exportar(html, pdf)
         assert not v["fallos"], f"{html.name}: texto fuera de zona segura:\n  " + "\n  ".join(v["fallos"])
@@ -539,23 +626,24 @@ def main():
         print(f"{pdf.relative_to(RAIZ)}: {n} págs. de {w / 10:g}×{h / 10:g} cm, sin desbordes{extra}; Montserrat y Orbitron incrustadas")
 
     # Vistas previas (pdftoppm) y lectura del QR en cada pieza.
-    from PIL import Image
-    ind = trabajos[0][1]
-    f, r = png(ind, 1, BUILD / "frente.png", 300), png(ind, 2, BUILD / "reverso.png", 300)
-    leer_qr(r)
-    a, b = Image.open(f), Image.open(r)
-    sep = 60
-    lienzo = Image.new("RGB", (a.width + b.width + sep * 3, a.height + sep * 2), "#E2E8F0")
-    lienzo.paste(a, (sep, sep)); lienzo.paste(b, (a.width + 2 * sep, sep))
-    lienzo.save(D_CRED / "preview_credencial.png", optimize=True)
-    for i in range(1, 2 * len(CREDENCIALES) + 1, 2):
-        png(ind, i, BUILD / f"frente_{(i + 1) // 2}.png", 120)
-    leer_qr(png(trabajos[1][1], 2, BUILD / "plancha_reverso.png", 200), min(4, len(CREDENCIALES)))
-    png(trabajos[1][1], 1, D_CRED / "preview_plancha.png", 110)
-    trip = trabajos[2][1]
+    if not args.solo_triptico:
+        from PIL import Image
+        ind = trabajos[0][1]
+        f, r = png(ind, 1, BUILD / "frente.png", 300), png(ind, 2, BUILD / "reverso.png", 300)
+        leer_qr(r)
+        a, b = Image.open(f), Image.open(r)
+        sep = 60
+        lienzo = Image.new("RGB", (a.width + b.width + sep * 3, a.height + sep * 2), "#E2E8F0")
+        lienzo.paste(a, (sep, sep)); lienzo.paste(b, (a.width + 2 * sep, sep))
+        lienzo.save(D_CRED / "preview_credencial.png", optimize=True)
+        for i in range(1, 2 * len(CREDENCIALES) + 1, 2):
+            png(ind, i, BUILD / f"frente_{(i + 1) // 2}.png", 120)
+        leer_qr(png(trabajos[1][1], 2, BUILD / "plancha_reverso.png", 200), min(4, len(CREDENCIALES)))
+        png(trabajos[1][1], 1, D_CRED / "preview_plancha.png", 110)
+    trip = trabajos[-1][1]
     leer_qr(png(trip, 1, D_TRIP / "preview_triptico_ext.png", 150))
     png(trip, 2, D_TRIP / "preview_triptico_int.png", 150)
-    print("QR legible en credencial, plancha y tríptico; vistas previas PNG generadas con pdftoppm.")
+    print("QR legible en tríptico; vistas previas PNG generadas con pdftoppm.")
 
 
 if __name__ == "__main__":

@@ -75,24 +75,30 @@ body{width:var(--ancho);height:var(--alto);background:var(--marino);color:#fff;
 .kpi.p{border-color:rgba(168,85,247,.75)}
 .kpi.r{border-color:rgba(249,115,22,.75)}
 .kpi.ancho{grid-column:1 / -1}
+.kpi-top{display:flex;align-items:center;justify-content:space-between;gap:1.6rem}
+.kpi .micro{width:8.2rem;height:6.4rem;flex:none;display:block}
 .kpi .cifra{font-family:"Orbitron";font-weight:900;font-size:var(--cifra);line-height:1;color:var(--cian)}
 .kpi.p .cifra{color:var(--purpura2)}
 .kpi.r .cifra{color:var(--rust)}
-.kpi .que{font-weight:800;font-size:2.55rem;line-height:1.2;margin-top:1rem}
-.kpi .det{font-weight:500;font-size:1.85rem;line-height:1.3;color:var(--gris2);margin-top:.6rem}
+.kpi .que{font-weight:800;font-size:2.45rem;line-height:1.2;margin-top:.8rem}
+.kpi .det{font-weight:500;font-size:1.85rem;line-height:1.3;color:var(--gris2);margin-top:.5rem}
 .kpi .det code,.exp code{font-family:"JetBrains Mono",monospace;color:var(--gris)}
-.fila-kpi{display:flex;align-items:center;gap:3rem}
+.fila-kpi{display:flex;align-items:center;gap:2.4rem}
 .fila-kpi .cifra{flex:none}
+.fila-kpi .micro{width:7.2rem;height:6.4rem;flex:none;display:block}
+.fila-kpi .que{margin-top:0}
 .exps{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
 .exp{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 1.2rem}
 .exp+.exp{border-left:.25rem solid rgba(203,213,225,.18)}
 .exp .nom{font-family:"JetBrains Mono",monospace;font-weight:800;font-size:2.1rem;color:var(--gris)}
-.exp .val{font-family:"Orbitron";font-weight:900;font-size:var(--cifra-exp);line-height:1;margin:1.2rem 0 .8rem;white-space:nowrap}
+.exp .val{font-family:"Orbitron";font-weight:900;font-size:var(--cifra-exp);line-height:1;margin:1rem 0 .8rem;white-space:nowrap}
 .exp .val sup{font-size:.5em;vertical-align:.9em}
 .exp:nth-child(1) .val{color:var(--cian)}
 .exp:nth-child(2) .val{color:#7C9BFF}
 .exp:nth-child(3) .val{color:var(--purpura2)}
-.exp .det{font-weight:600;font-size:1.7rem;line-height:1.3;color:var(--gris2)}
+.exp .exp-vis{display:flex;align-items:center;justify-content:center;gap:1.2rem;margin-top:.2rem}
+.exp .micro-exp{width:5.4rem;height:4.2rem;flex:none;display:block}
+.exp .det{font-weight:600;font-size:1.75rem;line-height:1.25;color:var(--gris2);text-align:left}
 .exp .det sup{font-size:.7em}
 
 /* ---------- Pie ---------- */
@@ -145,25 +151,24 @@ body{width:var(--ancho);height:var(--alto);background:var(--marino);color:#fff;
     <div class="rotulo">RESULTADOS REALES DEL MOTOR</div>
     <div class="kpis">
       <div class="kpi">
-        <div class="cifra">{{CRATES_ML}}</div>
+        <div class="kpi-top"><div class="cifra">{{CRATES_ML}}</div>{{SVG_KPI_CRATES}}</div>
         <div class="que">crates externos de ML</div>
-        <div class="det">Álgebra lineal propia</div>
       </div>
       <div class="kpi p">
-        <div class="cifra">{{EXPERIMENTOS}}</div>
+        <div class="kpi-top"><div class="cifra">{{EXPERIMENTOS}}</div>{{SVG_KPI_EXPS}}</div>
         <div class="que">experimentos en vivo</div>
-        <div class="det"><code>cargo run</code> · lineal · booleano · vocal</div>
       </div>
       <div class="kpi ancho">
         <div class="exps">
-          <div class="exp"><span class="nom">y = 2x</span><span class="val">{{Y2X_VAL}}</span><span class="det">{{Y2X_DET}}</span></div>
-          <div class="exp"><span class="nom">Booleano 0&#8239;/&#8239;1</span><span class="val">{{BOOL_VAL}}</span><span class="det">{{BOOL_DET}}</span></div>
-          <div class="exp"><span class="nom">Vocales A·E·I·O·U</span><span class="val">{{VOC_VAL}}</span><span class="det">{{VOC_DET}}</span></div>
+          <div class="exp"><span class="nom">y = 2x</span><span class="val">{{Y2X_VAL}}</span><div class="exp-vis">{{SVG_EXP_Y2X}}<span class="det">{{Y2X_DET}}</span></div></div>
+          <div class="exp"><span class="nom">Booleano 0&#8239;/&#8239;1</span><span class="val">{{BOOL_VAL}}</span><div class="exp-vis">{{SVG_EXP_BOOL}}<span class="det">{{BOOL_DET}}</span></div></div>
+          <div class="exp"><span class="nom">Vocales A·E·I·O·U</span><span class="val">{{VOC_VAL}}</span><div class="exp-vis">{{SVG_EXP_VOC}}<span class="det">{{VOC_DET}}</span></div></div>
         </div>
       </div>
       <div class="kpi r ancho">
         <div class="fila-kpi">
           <div class="cifra">{{BENCH_VAL}}</div>
+          {{SVG_KPI_VEL}}
           <div><div class="que">{{BENCH_QUE}}</div><div class="det">{{BENCH_DET}}</div></div>
         </div>
       </div>

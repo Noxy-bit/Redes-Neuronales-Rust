@@ -2,6 +2,7 @@
 """Actualiza los índices (TOC, figuras, tablas, códigos) y la paginación del DOCX con LibreOffice (UNO)
 y exporta un PDF de verificación.  Uso: python3 scripts/actualizar_indices_docx.py entrada.docx salida.docx verif.pdf
 """
+import os
 import subprocess
 import sys
 import time
@@ -44,9 +45,17 @@ def main():
         print(f"índices actualizados: {doc.getDocumentIndexes().getCount()}")
         doc.storeToURL(salida.as_uri(), (prop("FilterName", "MS Word 2007 XML"),))
         doc.storeToURL(pdf.as_uri(), (prop("FilterName", "writer_pdf_Export"),))
-        doc.close(True)
     finally:
         proc.terminate()
+        try:
+            proc.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+    # El cierre del intérprete con el puente UNO activo provoca una violación de
+    # segmento posterior a la escritura de los archivos. Salir de forma explícita
+    # evita ese fallo de teardown y devuelve código 0 al flujo de compilación.
+    sys.stdout.flush()
+    os._exit(0)
 
 
 if __name__ == "__main__":

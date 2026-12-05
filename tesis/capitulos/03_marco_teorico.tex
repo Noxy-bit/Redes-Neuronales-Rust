@@ -1,5 +1,5 @@
 \chapter{Marco Teórico}\label{cap:marco}
-El marco teórico reúne los fundamentos matemáticos que sustentan el funcionamiento de una red neuronal artificial y los fundamentos técnicos del lenguaje Rust que justifican su elección. El capítulo avanza desde los objetos elementales ---vectores y matrices--- hasta el algoritmo completo de entrenamiento, y cada ecuación numerada tiene una implementación directa en el código fuente del proyecto, indicada en el texto para facilitar la trazabilidad entre la teoría y la práctica.
+El marco teórico reúne los fundamentos matemáticos que sustentan el funcionamiento de una red neuronal artificial y los fundamentos técnicos del lenguaje Rust que justifican su elección. El capítulo avanza desde los objetos elementales, vectores y matrices, hasta el algoritmo completo de entrenamiento, y cada ecuación numerada tiene una implementación directa en el código fuente del proyecto, indicada en el texto para facilitar la trazabilidad entre la teoría y la práctica.
 
 \section{Fundamentos de álgebra lineal}
 El álgebra lineal proporciona el lenguaje con el que se describen los datos y las transformaciones de una red neuronal. Una entrada se representa como un vector, los parámetros de una capa como una matriz y un vector, y el procesamiento de la capa como una transformación afín seguida de una función no lineal \citep{strang2016,deisenroth2020}.
@@ -182,19 +182,26 @@ La elección de Rust se contrastó con las dos alternativas más frecuentes para
 
 \begin{table}[!htbp]
 \caption{Comparación cualitativa de Rust puro frente a Python/NumPy y C++ con fines educativos}\label{tab:comparacion}
-\footnotesize\setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright}p{2.5cm} >{\raggedright}X >{\raggedright}X >{\raggedright\arraybackslash}X@{}}
-\toprule
-Criterio & Rust (sin crates de ML) & Python con NumPy & C++ estándar \\
-\midrule
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.15}
+\rowcolors{2}{white}{filapar}
+\begin{tabularx}{\textwidth}{|>{\raggedright}p{2.5cm}|>{\raggedright}X|>{\raggedright}X|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{marinotab} {\color{white}\bfseries Criterio} & {\color{white}\bfseries Rust (sin crates de ML)} & {\color{white}\bfseries Python con NumPy} & {\color{white}\bfseries C++ estándar} \\
+\hline
 Seguridad de memoria & Garantizada en compilación por propiedad y préstamos & Gestionada por el intérprete y el recolector de basura & Responsabilidad del programador; errores posibles en ejecución \\
+\hline
 Errores de dimensión & Comprobados con \texttt{assert!} o \texttt{Result} & Excepciones en ejecución o difusión (\emph{broadcasting}) silenciosa & Comprobación manual; acceso fuera de rango no detectado por defecto \\
+\hline
 Rendimiento & Compilado y optimizado (LLVM), sin recolector & Alto en operaciones vectorizadas de NumPy; bajo en ciclos de Python & Compilado y optimizado, comparable a Rust \\
+\hline
 Distribución & Binario único de \OfBinKiB~KiB & Requiere intérprete y paquetes instalados & Binario único; dependencias según bibliotecas \\
+\hline
 Visibilidad del algoritmo & Cada operación implementada a mano & Las operaciones matriciales quedan ocultas en NumPy & Cada operación implementada a mano \\
+\hline
 Curva de depuración & Exigente al compilar; menos errores en ejecución & Baja al inicio; errores aparecen al ejecutar & Exigente; errores de memoria difíciles de rastrear \\
+\hline
 Pruebas integradas & \texttt{cargo test} incluido en la herramienta & Requiere \texttt{unittest} o \texttt{pytest} & Requiere un marco externo de pruebas \\
-\bottomrule
+\hline
 \end{tabularx}
 \fuente{Elaboración propia. El tamaño del binario proviene de \path{resultados/oficial/resumen.csv}; el resto de los criterios son cualitativos.}
 \end{table}

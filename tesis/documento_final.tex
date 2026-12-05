@@ -29,13 +29,21 @@
 \renewcommand{\cftlottitlefont}{\hfill\LARGE\bfseries\color{marino}}\renewcommand{\cftafterlottitle}{\hfill}
 \usepackage[round]{natbib}
 \setcitestyle{authoryear,round,aysep={,},yysep={;},notesep={, }}
-\usepackage[hidelinks]{hyperref}
+\usepackage{hyperref}
 \usepackage{xurl}
 
-% Estética sobria de ingeniería: texto y títulos en negro; gris neutro solo para filetes finos y notas
-\definecolor{marino}{HTML}{000000}
-\definecolor{pizarra}{HTML}{000000}
+% Identidad visual Rust: terracota académico, crema suave y carbón
+\definecolor{marino}{HTML}{111827}
+\definecolor{pizarra}{HTML}{111827}
+\definecolor{texto}{HTML}{111827}
+\definecolor{enlace}{HTML}{9A3412}
 \definecolor{gris}{HTML}{444444}
+% Paleta de tablas encuadradas: encabezado terracota, filetes claros y filas crema
+\definecolor{marinotab}{HTML}{C2410C}
+\definecolor{bordetab}{HTML}{E5E7EB}
+\definecolor{filapar}{HTML}{FFF7ED}
+\hypersetup{colorlinks=true,linkcolor=enlace,urlcolor=enlace,citecolor=enlace}
+\raggedbottom
 
 \input{config_caratula}
 \input{generado/resultados}
@@ -52,7 +60,7 @@
 \setcounter{topnumber}{3}
 \setcounter{totalnumber}{4}
 
-\titleformat{\chapter}[display]{\normalfont\bfseries\color{marino}\centering}{\large CAPÍTULO \thechapter}{4pt}{\LARGE}
+\titleformat{\chapter}[display]{\normalfont\bfseries\color{marino}\centering}{\large\color{enlace} CAPÍTULO \thechapter}{4pt}{\LARGE}
 \titlespacing*{\chapter}{0pt}{-12pt}{20pt}
 \titleformat{\section}{\needspace{6\baselineskip}\normalfont\large\bfseries\color{marino}}{\thesection}{0.6em}{}
 \titleformat{\subsection}{\needspace{4\baselineskip}\normalfont\bfseries\color{pizarra}}{\thesubsection}{0.6em}{}
@@ -74,15 +82,16 @@
   \end{tikzpicture}}
 
 
-% Tablas APA: reglas horizontales finas en gris neutro, sin bordes verticales
-\arrayrulecolor{gris}
+% Tablas encuadradas: grilla completa con filetes finos en gris azulado
+\arrayrulecolor{bordetab}
+\setlength{\arrayrulewidth}{0.4pt}
 
 \lstdefinelanguage{Rust}{morekeywords={fn,let,mut,pub,struct,enum,impl,trait,for,in,if,else,match,return,use,mod,self,Self,where,const,as,ref,while,loop,break,continue,crate,super,dyn,type,Some,None,Ok,Err},
   sensitive=true,morecomment=[l]{//},morestring=[b]"}
 \lstdefinelanguage{TOML}{morecomment=[l]{\#},morestring=[b]"}
 \lstset{language=Rust,basicstyle=\ttfamily\footnotesize\linespread{1}\selectfont,numbers=left,numberstyle=\tiny\color{gris},
-  keywordstyle=\bfseries,commentstyle=\color{gris}\itshape,stringstyle=\color{black},
-  frame=lines,rulecolor=\color{gris},breaklines=true,columns=fullflexible,
+  keywordstyle=\color{enlace}\bfseries,commentstyle=\color{gris}\itshape,stringstyle=\color{texto},
+  frame=lines,rulecolor=\color{bordetab},breaklines=true,columns=fullflexible,
   postbreak=\mbox{\textcolor{gris}{$\hookrightarrow$}\space},
   keepspaces=true,showstringspaces=false,xleftmargin=1.8em,framexleftmargin=1.8em,aboveskip=5pt,belowskip=5pt,
   literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {¿}{{?`}}1 {¡}{{!`}}1 {·}{{$\cdot$}}1 {×}{{$\times$}}1 {α}{{$\alpha$}}1 {δ}{{$\delta$}}1 {σ}{{$\sigma$}}1 {ε}{{$\varepsilon$}}1 {⊙}{{$\odot$}}1 {ᵀ}{{$^T$}}1 {≫}{{$\gg$}}1 {→}{{$\to$}}1 {←}{{$\leftarrow$}}1 {≤}{{$\le$}}1 {≥}{{$\ge$}}1 {≈}{{$\approx$}}1 {∂}{{$\partial$}}1 {∑}{{$\Sigma$}}1 {—}{{---}}1 {–}{{--}}1 {ℝ}{{$\mathbb{R}$}}1 {²}{{$^2$}}1 {⁻}{{$^-$}}1 {¹}{{$^1$}}1 {∈}{{$\in$}}1 {θ}{{$\theta$}}1 {η}{{$\eta$}}1 {λ}{{$\lambda$}}1 {∇}{{$\nabla$}}1 {°}{{$^\circ$}}1 {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1 {…}{{\dots}}1}
@@ -97,8 +106,8 @@
 \renewcommand{\lstlistlistingname}{Lista de Códigos}
 \renewcommand{\bibname}{Bibliografía}
 
-% Nota técnica: párrafo con título en negrita, sin recuadro ni fondo
-\newenvironment{nota}[1][Nota técnica]{\par\medskip\noindent\textbf{#1.}\ }{\par\medskip}
+% Nota técnica: párrafo con título en negrita y acento Rust, sin recuadro ni fondo
+\newenvironment{nota}[1][Nota técnica]{\par\medskip\noindent{\bfseries\color{enlace}#1.}\ }{\par\medskip}
 
 \newcommand{\fuente}[1]{\par\smallskip{\footnotesize\raggedright\emph{Nota.} #1\par}}
 
@@ -106,6 +115,7 @@
 \setlength{\bibhang}{1.27cm}\setlength{\bibsep}{6pt}
 
 \begin{document}
+\color{texto}%
 \pagenumbering{roman}
 \input{capitulos/00_preliminares}
 \clearpage\pagenumbering{arabic}

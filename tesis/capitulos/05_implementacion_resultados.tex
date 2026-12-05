@@ -15,9 +15,9 @@ Las activaciones Sigmoid y ReLU se implementan según las Ecuaciones~\eqref{eq:s
 \lstinputlisting[caption={Descenso de gradiente (\texttt{src/learning/optimizer.rs})},label=cod:of-optimizer]{generado/codigo/of_optimizer.rs}
 
 \subsection{Softmax y decisión multiclase}
-El experimento de vocales convierte las cinco salidas lineales en probabilidades con la función softmax de la Ecuación~\eqref{eq:softmax} (Código~\ref{cod:of-softmax}). Antes de exponenciar se resta el máximo, lo que no altera el resultado pero evita desbordamientos. La clase reconocida es la de mayor probabilidad mediante el \emph{argmax} del Código~\ref{cod:argmax}.
+El experimento de vocales convierte las cinco salidas lineales en probabilidades con la función softmax de la Ecuación~\eqref{eq:softmax} (Código~\ref{cod:of-softmax}). Antes de exponenciar se resta el máximo, lo que no altera el resultado pero evita desbordamientos. La clase reconocida es la de mayor probabilidad mediante el \emph{argmax} descrito en la Figura~\ref{fig:inf120-rust}.
 
-\lstinputlisting[caption={Softmax numéricamente estable (\texttt{src/experiments/vowels.rs})},label=cod:of-softmax]{generado/codigo/of_softmax.rs}
+\needspace{18\baselineskip}\lstinputlisting[caption={Softmax numéricamente estable (\texttt{src/experiments/vowels.rs})},label=cod:of-softmax]{generado/codigo/of_softmax.rs}
 
 \section{Experimento oficial 1: aprender $y=2x$}\label{sec:of-lineal}
 Una neurona lineal con peso y bias iniciales en cero aprende la relación $y=2x$ a partir de \OfLinN{} muestras ($x\in\{1,2,3,4,7,8\}$), con $\alpha=\OfLinAlpha$ y pérdida MSE. En cada época se acumula el gradiente de todas las muestras y se actualizan los parámetros una sola vez (descenso de gradiente por lote completo); el entrenamiento se detiene cuando el MSE es menor o igual que $10^{-12}$ o al llegar a 10\,000 épocas.
@@ -35,12 +35,13 @@ La meta se alcanzó en la época \OfLinEpocas{}: el MSE descendió de \OfLinMseI
 \begin{table}[!htbp]
 \caption{Evolución del entrenamiento oficial de $y=2x$}\label{tab:of-lineal}
 \small
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrr@{}}
-\toprule
-Época & Peso $w$ & Bias $b$ & MSE \\
-\midrule
+\rowcolors{2}{white}{filapar}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}|r|r|r|r|}
+\hline
+\rowcolor{marinotab} {\color{white}\bfseries Época} & {\color{white}\bfseries Peso $w$} & {\color{white}\bfseries Bias $b$} & {\color{white}\bfseries MSE} \\
+\hline
 \TablaOfLineal
-\bottomrule
+\hline
 \end{tabular*}
 \fuente{Fuente: \path{resultados/oficial/lineal.csv}, extraído de la salida de \texttt{cargo run -- lineal}.}
 \end{table}
@@ -54,12 +55,13 @@ La meta se alcanzó en la época \OfLinEpocas{}: el MSE descendió de \OfLinMseI
 \begin{table}[!htbp]
 \caption{Predicciones finales del experimento oficial $y=2x$}\label{tab:of-linpred}
 \small
-\begin{tabular*}{0.7\textwidth}{@{\extracolsep{\fill}}rrrr@{}}
-\toprule
-$x$ & Esperado & Predicción & Error \\
-\midrule
+\rowcolors{2}{white}{filapar}
+\begin{tabular*}{0.7\textwidth}{@{\extracolsep{\fill}}|r|r|r|r|}
+\hline
+\rowcolor{marinotab} {\color{white}\bfseries $x$} & {\color{white}\bfseries Esperado} & {\color{white}\bfseries Predicción} & {\color{white}\bfseries Error} \\
+\hline
 \TablaOfLinPred
-\bottomrule
+\hline
 \end{tabular*}
 \fuente{Error $=\hat{y}-y$, con la precisión que imprime el programa. Fuente: \path{resultados/oficial/lineal_predicciones.csv}.}
 \end{table}
@@ -82,12 +84,13 @@ Al final, $w=\OfBoolW$ y $b=\OfBoolB$; la probabilidad de verdadero es \OfBoolPc
 \begin{table}[!htbp]
 \caption{Traza del experimento oficial de clasificación booleana}\label{tab:of-bool}
 \footnotesize
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
-\toprule
-Época & $\nabla w$ & $\nabla b$ & $w$ & $b$ & $\sigma(b)$ & $\sigma(w+b)$ \\
-\midrule
+\rowcolors{2}{white}{filapar}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}|r|r|r|r|r|r|r|}
+\hline
+\rowcolor{marinotab} {\color{white}\bfseries Época} & {\color{white}\bfseries $\nabla w$} & {\color{white}\bfseries $\nabla b$} & {\color{white}\bfseries $w$} & {\color{white}\bfseries $b$} & {\color{white}\bfseries $\sigma(b)$} & {\color{white}\bfseries $\sigma(w+b)$} \\
+\hline
 \TablaOfBool
-\bottomrule
+\hline
 \end{tabular*}
 \fuente{$\sigma(b)$ y $\sigma(w+b)$ son la probabilidad de verdadero para las entradas 0 y 1, calculadas con los parámetros impresos al final de cada época. Fuente: \path{resultados/oficial/booleano.csv}.}
 \end{table}
@@ -124,12 +127,13 @@ La red reconoce las cinco vocales con una confianza final entre \OfVocConfMin{} 
 \begin{table}[!htbp]
 \caption{Probabilidad de la clase correcta por época en el experimento oficial de vocales}\label{tab:of-voc}
 \footnotesize
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrlrr@{}}
-\toprule
-Vocal & Ép. 1 & Ép. 10 & Ép. 50 & Ép. 100 & Ép. 500 & Reconocida & Confianza (\%) & \texttt{vocal a} (\%) \\
-\midrule
+\rowcolors{2}{white}{filapar}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}|l|r|r|r|r|r|l|r|r|}
+\hline
+\rowcolor{marinotab} {\color{white}\bfseries Vocal} & {\color{white}\bfseries Ép. 1} & {\color{white}\bfseries Ép. 10} & {\color{white}\bfseries Ép. 50} & {\color{white}\bfseries Ép. 100} & {\color{white}\bfseries Ép. 500} & {\color{white}\bfseries Reconocida} & {\color{white}\bfseries Confianza (\%)} & {\color{white}\bfseries \texttt{vocal a} (\%)} \\
+\hline
 \TablaOfVoc
-\bottomrule
+\hline
 \end{tabular*}
 \fuente{Probabilidades con dos decimales, como las imprime el programa. La última columna es la probabilidad asignada a cada vocal al evaluar el patrón A. Fuente: \path{resultados/oficial/vocales.csv} y \path{resultados/oficial/vocal_a.csv}.}
 \end{table}
@@ -148,12 +152,13 @@ El programa oficial incluye pausas \texttt{thread::sleep} para que la demostraci
 \begin{table}[!htbp]
 \caption{Tiempos de ejecución del repositorio oficial}\label{tab:of-tiempos}
 \small
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrr@{}}
-\toprule
-Experimento & Orden & Pared (s) & Cómputo sin pausas (ms) \\
-\midrule
+\rowcolors{2}{white}{filapar}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}|l|l|r|r|}
+\hline
+\rowcolor{marinotab} {\color{white}\bfseries Experimento} & {\color{white}\bfseries Orden} & {\color{white}\bfseries Pared (s)} & {\color{white}\bfseries Cómputo sin pausas (ms)} \\
+\hline
 \TablaOfTiempos
-\bottomrule
+\hline
 \end{tabular*}
 \fuente{Linux x86\_64, rustc \OfRustc, perfil \emph{release}. Fuente: \path{resultados/oficial/resumen.csv}.}
 \end{table}
@@ -162,7 +167,7 @@ Experimento & Orden & Pared (s) & Cómputo sin pausas (ms) \\
 El repositorio oficial no define pruebas automatizadas ni entrena redes con capas ocultas. El motor extendido, escrito por el equipo en la etapa previa con la misma base matemática, cubre esos aspectos: implementa la retropropagación multicapa (Ecuaciones~\eqref{eq:deltaL}--\eqref{eq:gradW}) en \texttt{f64}, valida los gradientes con 52 pruebas automatizadas, resuelve XOR, evalúa las vocales con ruido y mide tiempos de entrenamiento e inferencia. Sus resultados no sustituyen a los del repositorio oficial: verifican de forma independiente las ecuaciones que este utiliza y muestran hasta dónde puede extenderse.
 
 \subsection{Resultados de verificación}
-La suite de pruebas cuenta con 52 pruebas automatizadas (51 en la biblioteca y 1 en la CLI), todas aprobadas. Incluyen valores calculados a mano, errores de dimensión, propiedades matemáticas, determinismo del PRNG, convergencia real de $y=2x$ y XOR, y verificación numérica de gradientes según la Ecuación~\eqref{eq:gradcheck} sobre redes 2-4-1, 3-5-4-2 y 25-10-5. La salida completa de las pruebas se reproduce en el Anexo~\ref{anx:tests}. Adicionalmente, la propuesta de limpieza del repositorio oficial incluida en este proyecto (\path{propuesta_pr_oficial/}) incorpora 30 pruebas unitarias y de integración que validan directamente sus componentes ---\texttt{Matrix}, \texttt{Vector}, \texttt{Network}, activaciones, pérdida, gradientes y la convergencia de los tres experimentos---, todas aprobadas.
+La suite de pruebas cuenta con 52 pruebas automatizadas (51 en la biblioteca y 1 en la CLI), todas aprobadas. Incluyen valores calculados a mano, errores de dimensión, propiedades matemáticas, determinismo del PRNG, convergencia real de $y=2x$ y XOR, y verificación numérica de gradientes según la Ecuación~\eqref{eq:gradcheck} sobre redes 2-4-1, 3-5-4-2 y 25-10-5. La salida completa de las pruebas se reproduce en el Anexo~\ref{anx:tests}. Adicionalmente, la propuesta de limpieza del repositorio oficial incluida en este proyecto (\path{propuesta_pr_oficial/}) incorpora 30 pruebas unitarias y de integración que validan directamente sus componentes (\texttt{Matrix}, \texttt{Vector}, \texttt{Network}, activaciones, pérdida, gradientes y la convergencia de los tres experimentos), todas aprobadas.
 
 \subsection{Prueba de escritorio}\label{sec:escritorio}
 La prueba de escritorio registra cada operación de las primeras iteraciones del entrenamiento y permite verificar con calculadora que el código ejecuta exactamente las fórmulas del marco teórico. Para la neurona lineal de $y=2x$ ($\alpha = 0.01$), la primera iteración con $x=1$, $y=2$ y parámetros iniciales $w_0 = \EunoPesoIni$, $b_0 = 0$ es:
@@ -177,12 +182,13 @@ La Tabla~\ref{tab:escritorio} resume las diez primeras iteraciones (dos épocas)
 \begin{table}[!htbp]
 \caption{Prueba de escritorio de la neurona lineal para $y=2x$ (primeras 10 iteraciones)}\label{tab:escritorio}
 \footnotesize\setlength{\tabcolsep}{3.5pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrrrrrr@{}}
-\toprule
-It. & $x$ & $y$ & $w$ & $b$ & $z$ & $e$ & $\partial\mathcal{L}/\partial w$ & $w'$ & $b'$ \\
-\midrule
+\rowcolors{2}{white}{filapar}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}|r|r|r|r|r|r|r|r|r|r|}
+\hline
+\rowcolor{marinotab} {\color{white}\bfseries It.} & {\color{white}\bfseries $x$} & {\color{white}\bfseries $y$} & {\color{white}\bfseries $w$} & {\color{white}\bfseries $b$} & {\color{white}\bfseries $z$} & {\color{white}\bfseries $e$} & {\color{white}\bfseries $\partial\mathcal{L}/\partial w$} & {\color{white}\bfseries $w'$} & {\color{white}\bfseries $b'$} \\
+\hline
 \TablaEscritorio
-\bottomrule
+\hline
 \end{tabular*}
 \fuente{$e = \hat{y}-y$; $w'$ y $b'$ son los parámetros después de la actualización. Fuente: \path{resultados/prueba_escritorio.csv}.}
 \end{table}
@@ -207,12 +213,13 @@ El perceptrón terminó con MSE de \EdosMsePer{} y exactitud de \EdosAccPer, mie
 \begin{table}[!htbp]
 \caption{Predicciones finales para XOR}\label{tab:exp2}
 \small
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrr@{}}
-\toprule
-Entrada & Objetivo & Perceptrón 2-1 & Multicapa 2-4-1 \\
-\midrule
+\rowcolors{2}{white}{filapar}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}|l|r|r|r|}
+\hline
+\rowcolor{marinotab} {\color{white}\bfseries Entrada} & {\color{white}\bfseries Objetivo} & {\color{white}\bfseries Perceptrón 2-1} & {\color{white}\bfseries Multicapa 2-4-1} \\
+\hline
 \TablaEdos
-\bottomrule
+\hline
 \end{tabular*}
 \fuente{Se clasifica como 1 cuando la salida es $\ge 0.5$. Fuente: \path{resultados/exp2_xor.csv}.}
 \end{table}
@@ -233,12 +240,13 @@ La Tabla~\ref{tab:exp2lr} y la Figura~\ref{fig:lr} resumen el comportamiento de 
 \begin{table}[!htbp]
 \caption{Efecto de la tasa de aprendizaje en la red 2-4-1 para XOR}\label{tab:exp2lr}
 \small
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrl@{}}
-\toprule
-Escenario & $\alpha$ & MSE final & Exactitud & Época de convergencia \\
-\midrule
+\rowcolors{2}{white}{filapar}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}|l|r|r|r|l|}
+\hline
+\rowcolor{marinotab} {\color{white}\bfseries Escenario} & {\color{white}\bfseries $\alpha$} & {\color{white}\bfseries MSE final} & {\color{white}\bfseries Exactitud} & {\color{white}\bfseries Época de convergencia} \\
+\hline
 \TablaEdosLr
-\bottomrule
+\hline
 \end{tabular*}
 \fuente{Convergencia: primera época con MSE $<0.01$. Fuente: \path{resultados/exp2_xor_lr.csv}.}
 \end{table}
@@ -281,12 +289,13 @@ La red 25-10-5 (Sigmoid/Sigmoid, 315 parámetros) se entrenó durante \EtresEpoc
 \begin{table}[!htbp]
 \caption{Exactitud de prueba por nivel de ruido}\label{tab:ruido}
 \small
-\begin{tabular*}{0.7\textwidth}{@{\extracolsep{\fill}}rrr@{}}
-\toprule
-Píxeles invertidos & Muestras & Exactitud \\
-\midrule
+\rowcolors{2}{white}{filapar}
+\begin{tabular*}{0.7\textwidth}{@{\extracolsep{\fill}}|r|r|r|}
+\hline
+\rowcolor{marinotab} {\color{white}\bfseries Píxeles invertidos} & {\color{white}\bfseries Muestras} & {\color{white}\bfseries Exactitud} \\
+\hline
 \TablaEtresRuido
-\bottomrule
+\hline
 \end{tabular*}
 \fuente{Fuente: \path{resultados/resumen.csv}.}
 \end{table}
@@ -294,12 +303,13 @@ Píxeles invertidos & Muestras & Exactitud \\
 \begin{table}[!htbp]
 \caption{Matriz de confusión del conjunto de prueba}\label{tab:confusion}
 \small
-\begin{tabular*}{0.7\textwidth}{@{\extracolsep{\fill}}l ccccc@{}}
-\toprule
-Real / Predicha & A & E & I & O & U \\
-\midrule
+\rowcolors{2}{white}{filapar}
+\begin{tabular*}{0.7\textwidth}{@{\extracolsep{\fill}}|l|c|c|c|c|c|}
+\hline
+\rowcolor{marinotab} {\color{white}\bfseries Real / Predicha} & {\color{white}\bfseries A} & {\color{white}\bfseries E} & {\color{white}\bfseries I} & {\color{white}\bfseries O} & {\color{white}\bfseries U} \\
+\hline
 \TablaConfusion
-\bottomrule
+\hline
 \end{tabular*}
 \fuente{Filas: clase real; columnas: clase predicha. Fuente: \path{resultados/exp3_confusion.csv}.}
 \end{table}
@@ -313,12 +323,13 @@ La matriz de confusión registra 6 errores sobre 250 muestras, todos con 4 o 5 p
 \begin{table}[!htbp]
 \caption{Distancia de Hamming entre los prototipos $5\times5$ de las vocales}\label{tab:hamming}
 \small
-\begin{tabular*}{0.6\textwidth}{@{\extracolsep{\fill}}l ccccc@{}}
-\toprule
-Vocal & A & E & I & O & U \\
-\midrule
+\rowcolors{2}{white}{filapar}
+\begin{tabular*}{0.6\textwidth}{@{\extracolsep{\fill}}|l|c|c|c|c|c|}
+\hline
+\rowcolor{marinotab} {\color{white}\bfseries Vocal} & {\color{white}\bfseries A} & {\color{white}\bfseries E} & {\color{white}\bfseries I} & {\color{white}\bfseries O} & {\color{white}\bfseries U} \\
+\hline
 \TablaHamming
-\bottomrule
+\hline
 \end{tabular*}
 \fuente{Número de píxeles distintos entre prototipos. Calculado desde \path{resultados/dataset_vocales.csv}.}
 \end{table}
@@ -331,12 +342,13 @@ Los tiempos se midieron con \texttt{std::time::Instant} sobre el binario compila
 \begin{table}[!htbp]
 \caption{Tiempos reales de entrenamiento e inferencia}\label{tab:bench}
 \small
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrr@{}}
-\toprule
-Experimento & Red & Parám. & Épocas & Entren. (ms) & µs/época & Inferencia (ns) \\
-\midrule
+\rowcolors{2}{white}{filapar}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}|l|l|r|r|r|r|r|}
+\hline
+\rowcolor{marinotab} {\color{white}\bfseries Experimento} & {\color{white}\bfseries Red} & {\color{white}\bfseries Parám.} & {\color{white}\bfseries Épocas} & {\color{white}\bfseries Entren. (ms)} & {\color{white}\bfseries µs/época} & {\color{white}\bfseries Inferencia (ns)} \\
+\hline
 \TablaBench
-\bottomrule
+\hline
 \end{tabular*}
 \fuente{Los tiempos dependen del equipo utilizado. Fuente: \path{resultados/benchmarks.csv}.}
 \end{table}

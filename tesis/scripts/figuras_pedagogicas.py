@@ -12,10 +12,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch
 
-NEGRO = "#111111"
-GRIS = "#444444"
-MARINO = "#0F2A5F"
-GRIS_CLARO = "#E8EAEE"
+NEGRO = "#111827"
+GRIS = "#4B5563"
+MARINO = "#C2410C"
+ACENTO = "#9A3412"
+GRIS_CLARO = "#FFF7ED"
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
@@ -177,7 +178,78 @@ def flujo_vocal():
     fig.savefig("figuras/fig_flujo_vocal.png", bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
+# ---------------------------------------------------------------- INF120 -> Rust
+def inf120_rust():
+    fig, ax = plt.subplots(figsize=(11.6, 5.4), dpi=300)
+    ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis("off")
+
+    ax.text(0.5, 0.99, "De Programación 1 al código del proyecto", ha="center", va="top",
+            fontsize=15.0, fontweight="bold", color=MARINO)
+    ax.text(0.5, 0.925, "tres construcciones de la asignatura implementadas en módulos de Rust",
+            ha="center", va="top", fontsize=11.0, color=GRIS)
+
+    casos = [
+        ("Producto punto",
+         "función con parámetros,\nreferencias y ciclo acumulador",
+         "fn dot(&self, otro: &Vector<T>) -> f32",
+         "src/math/vector.rs",
+         "valida longitudes y acumula\nlos productos"),
+        ("Selección de experimento",
+         "estructura condicional\nmúltiple (match)",
+         'match arg.as_str() { "lineal" => … }',
+         "src/main.rs",
+         "el compilador exige cubrir\ntodos los casos"),
+        ("Índice del máximo",
+         "recorrido de arreglo\ny comparación",
+         "iter().enumerate().max_by(…)",
+         "src/experiments/vowels.rs",
+         "convierte cinco probabilidades\nen una clase"),
+    ]
+
+    x0, ancho, alto, dy = 0.02, 0.305, 0.65, 0.327
+    for i, (titulo, inf120, rust, ruta, nota) in enumerate(casos):
+        x = x0 + i * dy
+        ax.add_patch(FancyBboxPatch((x, 0.11), ancho, alto, boxstyle="round,pad=0.004,rounding_size=0.012",
+                                    facecolor="white", edgecolor=MARINO, linewidth=1.3, zorder=2))
+        cab = FancyBboxPatch((x + 0.004, 0.11 + alto - 0.068), ancho - 0.008, 0.064,
+                             boxstyle="round,pad=0.0,rounding_size=0.010",
+                             facecolor=MARINO, edgecolor=MARINO, linewidth=1.1, zorder=3)
+        ax.add_patch(cab)
+        ax.text(x + ancho / 2, 0.11 + alto - 0.036, titulo, ha="center", va="center",
+                fontsize=11.2, fontweight="bold", color="white", zorder=4)
+
+        ax.text(x + ancho / 2, 0.11 + alto - 0.105, "PROGRAMACIÓN 1", ha="center", va="center",
+                fontsize=8.4, color=ACENTO, fontweight="bold")
+        ax.text(x + ancho / 2, 0.11 + alto - 0.180, inf120, ha="center", va="center",
+                fontsize=9.8, color=NEGRO, linespacing=1.4)
+
+        ax.add_patch(FancyArrowPatch((x + ancho / 2, 0.11 + alto - 0.235),
+                                     (x + ancho / 2, 0.11 + alto - 0.280),
+                                     arrowstyle="-|>", mutation_scale=13, linewidth=1.4, color=ACENTO))
+        ax.text(x + ancho / 2, 0.11 + alto - 0.312, "EN RUST", ha="center", va="center",
+                fontsize=8.4, color=ACENTO, fontweight="bold")
+        ax.text(x + ancho / 2, 0.11 + alto - 0.368, rust, ha="center", va="center",
+                fontsize=8.0, color=MARINO, fontweight="bold", family="monospace")
+
+        ax.add_patch(FancyArrowPatch((x + ancho / 2, 0.11 + alto - 0.415),
+                                     (x + ancho / 2, 0.11 + alto - 0.455),
+                                     arrowstyle="-|>", mutation_scale=13, linewidth=1.4, color=ACENTO))
+        ax.add_patch(FancyBboxPatch((x + 0.015, 0.11 + 0.095), ancho - 0.030, 0.048,
+                                    boxstyle="round,pad=0.0,rounding_size=0.008",
+                                    facecolor=GRIS_CLARO, edgecolor="#E5E7EB", linewidth=0.9, zorder=3))
+        ax.text(x + ancho / 2, 0.11 + 0.119, ruta, ha="center", va="center",
+                fontsize=8.4, color=NEGRO, family="monospace", zorder=4)
+        ax.text(x + ancho / 2, 0.11 + 0.045, nota, ha="center", va="center",
+                fontsize=8.2, color=GRIS, style="italic", linespacing=1.35)
+
+    ax.text(0.5, 0.045, "Cada fragmento del repositorio oficial implementa una construcción de la asignatura; "
+                        "el texto de este capítulo las recorre una por una.",
+            ha="center", va="center", fontsize=9.6, color=GRIS, style="italic")
+    fig.savefig("figuras/fig_inf120_rust.png", bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
 neurona()
 ciclo()
 flujo_vocal()
+inf120_rust()
 print("figuras pedagogicas OK")

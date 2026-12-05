@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Proy-38 · Tríptico Carta</title>
+<style>@page{size:279.4mm 215.9mm;margin:0}
+@font-face{font-family:"Montserrat";src:url("../../banner/fuentes/Montserrat.ttf") format("truetype");font-weight:100 900}
+@font-face{font-family:"Orbitron";src:url("../../banner/fuentes/Orbitron.ttf") format("truetype");font-weight:400 900}
+:root{--marino:#070B1E;--marino2:#0F1736;--cian:#00D4FF;--purpura:#A855F7;--rust:#F97316;--blanco:#FFFFFF}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:"Montserrat",sans-serif;
+  background:var(--marino)}
+.hoja{position:relative;overflow:hidden;break-after:page;background:var(--marino)}
+.hoja:last-child{break-after:auto}
+svg text{font-family:"Orbitron"}
+
+.cara{position:relative;width:279.4mm;height:215.9mm;display:grid;
+  grid-template-columns:repeat(3,93.133mm)}
+.ext{color:var(--blanco);background:linear-gradient(180deg,var(--marino2) 0%,var(--marino) 62%)}
+.int{background:var(--blanco);color:var(--marino)}
+.panel{position:relative;height:215.9mm}
+.pliegue{position:absolute;width:.22mm;height:4mm;background:rgba(255,255,255,.28);z-index:2}
+.int .pliegue{background:rgba(7,11,30,.22)}
+.pliegue.a{left:93.133mm} .pliegue.b{left:186.267mm}
+.pliegue.arriba{top:0} .pliegue.abajo{bottom:0}
+.panel .caja{position:absolute;top:15mm;bottom:13mm;display:flex;flex-direction:column}
+.panel.izq .caja{left:13mm;right:11mm}
+.panel.cen .caja{left:11mm;right:11mm}
+.panel.der .caja{left:11mm;right:13mm}
+.ceja{font-weight:800;font-size:6.6pt;letter-spacing:.26em;color:var(--rust)}
+.ext .ceja{color:var(--cian)}
+.cuerpo{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.izq-c{justify-content:space-between;padding-top:16mm}
+.der-c{justify-content:flex-start;padding-top:16mm}
+.h2{margin-top:3.2mm;font-weight:800;font-size:18pt;line-height:1.1;letter-spacing:-.01em}
+.regla{width:11mm;height:.6mm;margin-top:4mm;border-radius:1mm;
+  background:linear-gradient(90deg,var(--cian),var(--purpura) 70%,var(--rust))}
+.ext .regla{width:11mm}
+/* Solapa */
+.datos-col{flex:1;display:flex;flex-direction:column;justify-content:center;gap:13mm}
+.dato .v{display:block;font-weight:900;font-size:22pt;line-height:1;letter-spacing:-.025em;
+  font-variant-numeric:tabular-nums;color:var(--cian)}
+.dato .v.pur{color:var(--purpura)} .dato .v.rus{color:var(--rust)}
+.dato .l{display:block;margin-top:2.2mm;font-weight:800;font-size:8.4pt;color:var(--blanco)}
+.dato .d{display:block;margin-top:.8mm;font-size:7.2pt;line-height:1.35;color:rgba(255,255,255,.55)}
+/* Contraportada */
+.contra{align-items:center;text-align:center}
+.contra .cuerpo{align-items:center;justify-content:center;gap:2.6mm}
+.contra .qr-card{width:60mm;height:60mm;background:var(--blanco);border-radius:2.6mm;padding:2.8mm}
+.contra .qr-card svg{width:100%;height:100%;display:block}
+.contra .url{margin-top:2.6mm;font-weight:600;font-size:6.2pt;color:var(--cian)}
+.contra .datos{margin-top:7mm;font-size:7.4pt;line-height:1.5;color:rgba(255,255,255,.72)}
+.contra .datos b{color:var(--blanco);font-weight:700}
+.contra .equipo{margin-top:3mm;padding-top:3.5mm;border-top:.2mm solid rgba(255,255,255,.18);width:100%;
+  font-size:7.4pt;line-height:1.62;color:rgba(255,255,255,.85);font-weight:600}
+/* Portada */
+.portada{align-items:center;text-align:center}
+.portada .cuerpo{align-items:center;justify-content:center}
+.inst{width:100%;height:14mm;background:var(--blanco);border-radius:2.2mm;display:flex;align-items:center;
+  justify-content:space-evenly;padding:0 2.4mm}
+.inst img{display:block;object-fit:contain}
+.inst .uagrm{height:7.6mm} .inst .ficct{height:11.6mm} .inst .iicct{height:6.6mm}
+.inst-txt{margin-top:2.4mm;font-weight:700;font-size:5.5pt;letter-spacing:.2em;color:rgba(255,255,255,.5)}
+.badge{font-family:"Orbitron";font-weight:800;font-size:7.6pt;letter-spacing:.14em;
+  color:var(--cian);border:.3mm solid rgba(0,212,255,.6);border-radius:3mm;padding:1.5mm 4mm 1.3mm}
+.portada .emblema{width:31mm;height:31mm;margin-top:9mm}
+.titulo{margin-top:9mm;font-weight:800;font-size:18pt;line-height:1.16;letter-spacing:-.02em;color:var(--blanco)}
+.eslogan{margin-top:14mm;font-family:"Orbitron";font-weight:700;font-size:6.4pt;letter-spacing:.26em;color:var(--cian)}
+/* Interior */
+.int .h2{color:var(--marino)}
+.texto{margin-top:7mm;font-size:9.2pt;line-height:1.55;color:#1E293B}
+.texto b{color:var(--marino);font-weight:700}
+.mods{margin-top:0;display:flex;flex-direction:column;gap:1.2mm}
+.mod{display:flex;align-items:baseline;gap:2.6mm}
+.mod code{font-family:"Orbitron";font-weight:700;font-size:8.6pt;color:var(--marino);letter-spacing:.04em}
+.mod span{font-size:7.2pt;color:#475569}
+.mod .pto{margin-left:auto;width:2mm;height:2mm;border-radius:50%;background:var(--c)}
+.mod+.mod{border-top:.2mm solid #E8EDF4;padding-top:2.4mm}
+/* Esquema 4 pasos */
+.flujo{display:flex;align-items:flex-start;justify-content:space-between;position:relative}
+.flujo .paso{width:15mm;display:flex;flex-direction:column;align-items:center;text-align:center}
+.flujo .n{width:7.4mm;height:7.4mm;border-radius:50%;border:.45mm solid var(--c);color:var(--c);
+  font-family:"Orbitron";font-weight:800;font-size:8pt;display:flex;align-items:center;justify-content:center}
+.flujo .t{margin-top:2.4mm;font-weight:800;font-size:7.6pt;color:var(--marino)}
+.flujo .s{margin-top:.6mm;font-size:6.2pt;line-height:1.3;color:#64748B}
+.flujo .ln{flex:1;height:.25mm;background:#D8E0EB;margin-top:3.7mm}
+.formula{margin-top:10mm;text-align:center;font-size:7.2pt;color:#475569;
+  border-top:.2mm solid #E8EDF4;padding-top:3.6mm}
+.formula b{font-weight:800;color:var(--marino)}
+/* KPIs */
+.kpis{}
+.kpi{display:flex;align-items:baseline;justify-content:space-between;gap:3mm;
+  border-top:.2mm solid #E8EDF4;padding:5.2mm 0}
+.kpi:last-child{border-bottom:.2mm solid #E8EDF4}
+.kpi .v{font-weight:900;font-size:16.5pt;line-height:1;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;color:var(--c);white-space:nowrap}
+.kpi .v sup{font-size:.5em;vertical-align:.7em;line-height:0}
+.kpi .l{text-align:right;font-size:7pt;line-height:1.3;color:#475569}
+.kpi .l b{display:block;font-size:8.2pt;color:var(--marino)}
+</style></head><body><section class="hoja cara ext"><i class="pliegue a arriba"></i><i class="pliegue a abajo"></i><i class="pliegue b arriba"></i><i class="pliegue b abajo"></i>
+<div class="panel izq"><div class="caja" data-nombre="solapa" data-panel="Solapa">
+  <div class="ceja">RUST PURO</div>
+  <div class="h2">¿Por qué Rust puro?</div><div class="regla"></div>
+  <div class="datos-col">
+    <div class="dato"><span class="v">0</span><span class="l">crates de ML</span>
+      <span class="d">Solo biblioteca estándar: álgebra lineal propia.</span></div>
+    <div class="dato"><span class="v pur">682.6&#8239;KiB</span><span class="l">binario completo</span>
+      <span class="d">Compilado en <i>release</i>, sin dependencias.</span></div>
+    <div class="dato"><span class="v rus">CPU</span><span class="l">sin GPU</span>
+      <span class="d">Entrena y predice en cualquier equipo.</span></div>
+  </div>
+</div></div>
+<div class="panel cen"><div class="caja contra" data-nombre="contraportada" data-panel="Contraportada">
+  <div class="cuerpo">
+    <div class="qr-card"><svg class="qr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 450" class="segno"><path transform="scale(10)" class="qrline" stroke="#070b1e" d="M4 4.5h7m4 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m4 0h7m-37 1h1m5 0h1m1 0h4m2 0h2m1 0h1m2 0h1m2 0h3m4 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m2 0h4m2 0h1m1 0h2m2 0h3m1 0h4m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h2m1 0h5m1 0h3m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h4m1 0h4m2 0h1m4 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m3 0h1m2 0h1m3 0h1m1 0h1m3 0h1m1 0h2m3 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h1m4 0h1m1 0h1m3 0h1m4 0h1m1 0h3m-28 1h1m1 0h4m1 0h1m1 0h1m1 0h2m3 0h2m3 0h1m2 0h2m2 0h2m1 0h2m1 0h1m-36 1h1m4 0h1m1 0h1m1 0h1m1 0h2m1 0h5m2 0h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m-35 1h2m1 0h2m1 0h1m3 0h2m1 0h1m3 0h1m3 0h3m1 0h1m1 0h4m1 0h3m1 0h1m-36 1h1m1 0h1m7 0h1m1 0h4m3 0h1m1 0h3m1 0h1m1 0h4m1 0h2m1 0h1m-33 1h5m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m3 0h1m2 0h1m2 0h2m4 0h1m-36 1h1m1 0h1m3 0h6m5 0h1m1 0h1m2 0h1m2 0h4m1 0h2m1 0h1m-35 1h1m1 0h2m2 0h1m2 0h2m4 0h3m2 0h3m1 0h2m1 0h1m1 0h1m2 0h5m-37 1h1m1 0h2m4 0h1m1 0h2m1 0h1m2 0h1m2 0h1m9 0h1m2 0h3m-33 1h3m1 0h5m1 0h1m2 0h2m4 0h1m1 0h1m1 0h4m1 0h1m3 0h1m-35 1h4m3 0h3m1 0h1m1 0h1m3 0h2m4 0h2m2 0h1m1 0h2m3 0h2m-30 1h1m2 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h2m4 0h1m3 0h1m-36 1h2m1 0h1m2 0h1m4 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h7m2 0h1m1 0h2m-37 1h1m2 0h1m1 0h3m2 0h2m5 0h1m1 0h2m3 0h1m1 0h1m1 0h3m1 0h2m2 0h1m-36 1h5m1 0h2m4 0h2m5 0h4m2 0h3m1 0h7m-37 1h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m2 0h1m2 0h3m1 0h2m1 0h2m1 0h2m2 0h1m-37 1h1m1 0h3m2 0h1m2 0h3m1 0h3m1 0h3m5 0h6m1 0h2m1 0h1m-35 1h2m2 0h2m3 0h4m3 0h4m2 0h3m1 0h3m2 0h1m-34 1h3m1 0h2m3 0h4m2 0h1m2 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h2m-34 1h2m3 0h2m2 0h1m1 0h2m4 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m1 0h1m1 0h2m1 0h2m4 0h2m1 0h2m1 0h1m3 0h2m2 0h1m1 0h1m2 0h3m-35 1h1m3 0h4m4 0h1m2 0h2m2 0h1m2 0h2m1 0h1m2 0h5m1 0h3m-29 1h2m4 0h1m1 0h1m2 0h3m3 0h1m2 0h1m3 0h4m-36 1h7m3 0h2m1 0h1m1 0h1m1 0h1m5 0h1m1 0h1m2 0h1m1 0h1m1 0h5m-37 1h1m5 0h1m1 0h1m1 0h1m2 0h1m2 0h6m2 0h2m1 0h2m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h10m1 0h3m1 0h2m1 0h7m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m1 0h2m1 0h1m1 0h1m2 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m9 0h2m2 0h1m2 0h2m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h6m10 0h1m4 0h1m1 0h4m-37 1h7m2 0h1m1 0h4m1 0h5m1 0h1m1 0h1m3 0h2m2 0h2m2 0h1"/></svg>
+</div>
+    <div class="url">github.com/Noxy-bit/Redes-Neuronales-Rust</div>
+    <div class="datos">Programación 1 · INF120 · Grupo SH-SD<br>Tutor: <b>MSc. Ing. Víctor Hugo Acosta Ortega</b></div>
+    <div class="equipo">Ronal Miranda<br>Oscar Nava<br>Carla Cano<br>Diana Diaz<br>Julio Piuca</div>
+  </div>
+</div></div>
+<div class="panel der"><div class="caja portada" data-nombre="portada" data-panel="Portada">
+  <div class="inst"><img class="uagrm" src="../../banner/recursos/logo_uagrm.png" alt="UAGRM">
+    <img class="ficct" src="../../banner/recursos/logo_ficct_escudo.png" alt="FICCT"><img class="iicct" src="../../banner/recursos/logo_iicct.png" alt="IICCT"></div>
+  <div class="inst-txt">UAGRM · FICCT · IICCT</div>
+  <div class="cuerpo">
+    <div class="badge">PROY. #38</div>
+    <svg class="emblema" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="gCt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00D4FF"/>
+<stop offset=".5" stop-color="#3B82F6"/><stop offset="1" stop-color="#A855F7"/></linearGradient>
+<linearGradient id="gLt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00D4FF"/><stop offset="1" stop-color="#A855F7"/></linearGradient>
+<radialGradient id="gFt" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#1A2A66"/><stop offset="1" stop-color="#0A1027"/></radialGradient></defs>
+<circle cx="250" cy="250" r="244" fill="#00D4FF" opacity=".08"/>
+<circle cx="250" cy="250" r="232" fill="url(#gFt)" stroke="url(#gCt)" stroke-width="12"/>
+<circle cx="250" cy="250" r="208" fill="none" stroke="#00D4FF" stroke-opacity=".3" stroke-width="2.5" stroke-dasharray="10 9"/>
+<g stroke="url(#gLt)" stroke-width="4" stroke-linecap="round" opacity=".8"><line x1="150" y1="150" x2="250" y2="110"/><line x1="150" y1="150" x2="250" y2="180"/><line x1="150" y1="150" x2="250" y2="250"/><line x1="150" y1="150" x2="250" y2="320"/><line x1="150" y1="225" x2="250" y2="110"/><line x1="150" y1="225" x2="250" y2="180"/><line x1="150" y1="225" x2="250" y2="250"/><line x1="150" y1="225" x2="250" y2="320"/><line x1="150" y1="300" x2="250" y2="110"/><line x1="150" y1="300" x2="250" y2="180"/><line x1="150" y1="300" x2="250" y2="250"/><line x1="150" y1="300" x2="250" y2="320"/><line x1="250" y1="110" x2="350" y2="185"/><line x1="250" y1="110" x2="350" y2="265"/><line x1="250" y1="180" x2="350" y2="185"/><line x1="250" y1="180" x2="350" y2="265"/><line x1="250" y1="250" x2="350" y2="185"/><line x1="250" y1="250" x2="350" y2="265"/><line x1="250" y1="320" x2="350" y2="185"/><line x1="250" y1="320" x2="350" y2="265"/></g>
+<circle cx="150" cy="150" r="30" fill="#00D4FF" opacity=".16"/><circle cx="150" cy="150" r="17" fill="#0B122B" stroke="#00D4FF" stroke-width="6"/><circle cx="150" cy="150" r="7" fill="#00D4FF"/><circle cx="150" cy="225" r="30" fill="#00D4FF" opacity=".16"/><circle cx="150" cy="225" r="17" fill="#0B122B" stroke="#00D4FF" stroke-width="6"/><circle cx="150" cy="225" r="7" fill="#00D4FF"/><circle cx="150" cy="300" r="30" fill="#00D4FF" opacity=".16"/><circle cx="150" cy="300" r="17" fill="#0B122B" stroke="#00D4FF" stroke-width="6"/><circle cx="150" cy="300" r="7" fill="#00D4FF"/><circle cx="250" cy="110" r="30" fill="#6366F1" opacity=".16"/><circle cx="250" cy="110" r="17" fill="#0B122B" stroke="#6366F1" stroke-width="6"/><circle cx="250" cy="110" r="7" fill="#6366F1"/><circle cx="250" cy="180" r="30" fill="#6366F1" opacity=".16"/><circle cx="250" cy="180" r="17" fill="#0B122B" stroke="#6366F1" stroke-width="6"/><circle cx="250" cy="180" r="7" fill="#6366F1"/><circle cx="250" cy="250" r="30" fill="#6366F1" opacity=".16"/><circle cx="250" cy="250" r="17" fill="#0B122B" stroke="#6366F1" stroke-width="6"/><circle cx="250" cy="250" r="7" fill="#6366F1"/><circle cx="250" cy="320" r="30" fill="#6366F1" opacity=".16"/><circle cx="250" cy="320" r="17" fill="#0B122B" stroke="#6366F1" stroke-width="6"/><circle cx="250" cy="320" r="7" fill="#6366F1"/><circle cx="350" cy="185" r="30" fill="#C084FC" opacity=".16"/><circle cx="350" cy="185" r="17" fill="#0B122B" stroke="#C084FC" stroke-width="6"/><circle cx="350" cy="185" r="7" fill="#FFFFFF"/><circle cx="350" cy="265" r="30" fill="#C084FC" opacity=".16"/><circle cx="350" cy="265" r="17" fill="#0B122B" stroke="#C084FC" stroke-width="6"/><circle cx="350" cy="265" r="7" fill="#FFFFFF"/>
+<ellipse cx="250" cy="398" rx="168" ry="34" fill="none" stroke="#00D4FF" stroke-width="4" opacity=".55" transform="rotate(-7 250 398)"/>
+<text x="250" y="436" text-anchor="middle" font-family="Orbitron" font-weight="900" font-size="104" fill="#FFFFFF" letter-spacing="6">RN</text>
+<circle cx="414" cy="378" r="7" fill="#F97316"/>
+</svg>
+    <div class="titulo">REDES NEURONALES<br>DESDE CERO<br>EN RUST</div>
+    <div class="eslogan">ANALIZA · APRENDE · PREDICE</div>
+  </div>
+</div></div>
+</section><section class="hoja cara int"><i class="pliegue a arriba"></i><i class="pliegue a abajo"></i><i class="pliegue b arriba"></i><i class="pliegue b abajo"></i>
+<div class="panel izq"><div class="caja" data-nombre="interior izquierdo" data-panel="Interior izquierdo">
+  <div class="ceja">01</div>
+  <div class="h2">El problema de la caja negra</div><div class="regla"></div>
+  <div class="cuerpo izq-c">
+    <div class="texto">Usamos IA a diario sin ver <b>cómo aprende</b>. Aquí cada ecuación es código
+      Rust legible, probado y reproducible.</div>
+    <div class="mods">
+      <div class="mod" style="--c:#00D4FF"><code>math</code><span>Matriz · Vector</span><i class="pto"></i></div>
+      <div class="mod" style="--c:#A855F7"><code>nn</code><span>Neurona · Capa · Red</span><i class="pto"></i></div>
+      <div class="mod" style="--c:#F97316"><code>experiments</code><span>y = 2x · XOR · Vocales</span><i class="pto"></i></div>
+    </div>
+  </div>
+</div></div>
+<div class="panel cen"><div class="caja" data-nombre="interior central" data-panel="Interior central">
+  <div class="ceja">02</div>
+  <div class="h2">¿Cómo aprende la red?</div><div class="regla"></div>
+  <div class="cuerpo">
+    <div class="flujo">
+      <div class="paso" style="--c:#00D4FF"><span class="n">1</span><span class="t">Datos</span><span class="s">x, y</span></div>
+      <i class="ln"></i>
+      <div class="paso" style="--c:#3B82F6"><span class="n">2</span><span class="t">Forward</span><span class="s">ŷ = σ(Wx+b)</span></div>
+      <i class="ln"></i>
+      <div class="paso" style="--c:#A855F7"><span class="n">3</span><span class="t">Error</span><span class="s">MSE</span></div>
+      <i class="ln"></i>
+      <div class="paso" style="--c:#F97316"><span class="n">4</span><span class="t">Ajuste</span><span class="s">W ← W − α∇</span></div>
+    </div>
+    <div class="formula">Repite hasta converger · <b>1000</b> épocas</div>
+  </div>
+</div></div>
+<div class="panel der"><div class="caja" data-nombre="interior derecho" data-panel="Interior derecho">
+  <div class="ceja">03</div>
+  <div class="h2">Resultados reales</div><div class="regla"></div>
+  <div class="cuerpo der-c"><div class="kpis">
+    <div class="kpi" style="--c:#16A34A"><span class="v">52</span><span class="l"><b>pruebas</b>cargo test</span></div>
+    <div class="kpi" style="--c:#00A9CC"><span class="v">4.6×10<sup>−18</sup></span><span class="l"><b>y = 2x</b>error MSE</span></div>
+    <div class="kpi" style="--c:#A855F7"><span class="v">100&#8239;%</span><span class="l"><b>XOR</b>red 2-4-1</span></div>
+    <div class="kpi" style="--c:#F97316"><span class="v">97,6&#8239;%</span><span class="l"><b>Vocales</b>con ruido</span></div>
+    <div class="kpi" style="--c:#070B1E"><span class="v">51.9&#8239;ms</span><span class="l"><b>Entrenar XOR</b>10 000 épocas</span></div>
+  </div></div>
+</div></div>
+</section><script>
+addEventListener('load', async () => {
+  await document.fonts.ready;
+  const fallos = [];
+  document.querySelectorAll('.caja').forEach((caja, i) => {
+    const r = caja.getBoundingClientRect(), cs = getComputedStyle(caja);
+    const z = {l: r.left + parseFloat(cs.paddingLeft) - .5, t: r.top + parseFloat(cs.paddingTop) - .5,
+               r: r.right - parseFloat(cs.paddingRight) + .5, b: r.bottom - parseFloat(cs.paddingBottom) + .5};
+    caja.querySelectorAll('*').forEach(el => {
+      if (el.closest('svg') && el.tagName.toLowerCase() !== 'svg') return;
+      const e = el.getBoundingClientRect();
+      if (!e.width || !e.height) return;
+      if (e.left < z.l || e.top < z.t || e.right > z.r || e.bottom > z.b)
+        fallos.push((caja.dataset.nombre || 'caja ' + i) + ' → ' + el.tagName + ' «' +
+                    (el.textContent || '').trim().slice(0, 30) + '»');
+    });
+    if (caja.scrollHeight > caja.clientHeight + 1 || caja.scrollWidth > caja.clientWidth + 1)
+      fallos.push((caja.dataset.nombre || 'caja ' + i) + ' → desborde de contenido');
+  });
+  const palabras = {};
+  document.querySelectorAll('[data-panel]').forEach(p => {
+    palabras[p.dataset.panel] = p.innerText.replace(/[·→←−=|•]/g, ' ').split(/\s+/)
+      .filter(w => /[\p{L}\p{N}]/u.test(w)).length;
+  });
+  const pre = document.createElement('pre');
+  pre.id = 'verificacion'; pre.style.display = 'none';
+  const fuentes = [...document.fonts].map(f => f.family.replace(/"/g, '') + ':' + f.status);
+  pre.textContent = JSON.stringify({fallos, palabras, fuentes});
+  document.body.appendChild(pre);
+});
+</script></body></html>

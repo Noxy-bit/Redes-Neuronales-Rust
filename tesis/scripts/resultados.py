@@ -221,6 +221,9 @@ out += "\n".join(M) + "\n"
 for n, t in (("TablaEuno", T1), ("TablaEdos", T2), ("TablaEdosLr", T3), ("TablaEtresRuido", T4),
              ("TablaConfusion", T5), ("TablaEscritorio", T6), ("TablaBench", T7), ("TablaEscritorioXor", T8), ("TablaHamming", T9),
              ("TablaOfLineal", TO1), ("TablaOfLinPred", TO2), ("TablaOfBool", TO3), ("TablaOfVoc", TO4), ("TablaOfTiempos", TO5)):
-    out += f"\\newcommand{{\\{n}}}{{%\n{t}\n}}\n"
+    # Filete horizontal entre filas para conservar la grilla completa del estilo de tablas.
+    filas = [fila for fila in t.split("\n") if fila.strip()]
+    cuerpo = "\n\\hline\n".join(filas)
+    out += f"\\newcommand{{\\{n}}}{{%\n{cuerpo}\n}}\n"
 (GEN / "resultados.tex").write_text(out, encoding="utf-8")
 print("resultados.tex y figuras generadas")

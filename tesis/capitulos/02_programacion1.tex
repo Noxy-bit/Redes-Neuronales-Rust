@@ -1,5 +1,5 @@
 \chapter{Relación con la Asignatura Programación 1 (INF120)}\label{cap:inf120}
-Este capítulo muestra que el proyecto no es un tema ajeno a la asignatura, sino una aplicación integradora de sus contenidos. Cada concepto de Programación 1 ---tipos de datos, estructuras de control, ciclos, funciones, arreglos, matrices, registros, modularidad, manejo de errores y entrada de argumentos--- aparece en el código fuente cumpliendo una función concreta dentro del sistema que aprende. La exposición sigue el orden habitual del programa de la asignatura y cada sección se ilustra con un fragmento extraído automáticamente del repositorio, de modo que el texto y el código no puedan divergir.
+Este capítulo muestra que el proyecto no es un tema ajeno a la asignatura, sino una aplicación integradora de sus contenidos. Cada concepto de Programación 1 (tipos de datos, estructuras de control, ciclos, funciones, arreglos, matrices, registros, modularidad, manejo de errores y entrada de argumentos) aparece en el código fuente cumpliendo una función concreta dentro del sistema que aprende. La exposición sigue el orden habitual del programa de la asignatura y cada sección se ilustra con una figura o un fragmento extraído del repositorio, de modo que el texto y el código no puedan divergir.
 
 \section{Correspondencia entre contenidos y código}
 La Tabla~\ref{tab:inf120} resume la correspondencia entre los contenidos de \Sigla{} y los elementos del proyecto. La columna central indica la construcción de Rust utilizada y la columna derecha, el lugar del código donde puede observarse.
@@ -7,43 +7,55 @@ La Tabla~\ref{tab:inf120} resume la correspondencia entre los contenidos de \Sig
 \begin{table}[!htbp]
 \caption{Correspondencia entre contenidos de Programación 1 y el código del proyecto}\label{tab:inf120}
 \small
-\begin{tabularx}{\textwidth}{@{}>{\raggedright}p{3.6cm} >{\raggedright}X >{\raggedright\arraybackslash}p{4.3cm}@{}}
-\toprule
-Contenido de \Sigla & Construcción en Rust & Ubicación en el proyecto \\
-\midrule
+\rowcolors{2}{white}{filapar}
+\begin{tabularx}{\textwidth}{|>{\raggedright}p{3.6cm}|>{\raggedright}X|>{\raggedright\arraybackslash}p{4.3cm}|}
+\hline
+\rowcolor{marinotab} {\color{white}\bfseries Contenido de \Sigla} & {\color{white}\bfseries Construcción en Rust} & {\color{white}\bfseries Ubicación en el proyecto} \\
+\hline
 Variables y tipos de datos & \texttt{f32}, \texttt{usize}, \texttt{char}, \texttt{\&str}; inmutabilidad por defecto y \texttt{let mut} & Todos los módulos \\
+\hline
 Operadores y expresiones & Aritméticos, relacionales, lógicos; \texttt{exp()}, \texttt{max} & \texttt{Activacion}, softmax \\
+\hline
 Estructuras condicionales & \texttt{if}/\texttt{else}, \texttt{match} con patrones & \texttt{main.rs}, \texttt{parse\_vowel} \\
+\hline
 Ciclos & \texttt{for} sobre rangos, \texttt{for} con \texttt{enumerate}, iteradores & Épocas y muestras de cada experimento \\
+\hline
 Funciones y parámetros & Paso por valor y por referencia (\texttt{\&}, \texttt{\&mut}) & \texttt{forward}, \texttt{update\_weights} \\
+\hline
 Arreglos y vectores & \texttt{Vec<T>}, rebanadas \texttt{\&[f32]}, arreglos fijos \texttt{[[\&str; 5]; 5]} & \texttt{Vector<T>}, patrones de vocales \\
+\hline
 Matrices & Almacenamiento por filas; patrones $5\times5$ aplanados & \texttt{Matrix<T>}, \texttt{encode} \\
+\hline
 Registros & \texttt{struct} con métodos en bloques \texttt{impl} & \texttt{Neuron}, \texttt{Layer}, \texttt{Network} \\
+\hline
 Genéricos & \texttt{Vector<T>} con restricciones de traits & \texttt{math/} \\
+\hline
 Modularidad & \texttt{mod}, \texttt{pub}, \texttt{use} & \texttt{math/}, \texttt{neural/}, \texttt{learning/}, \texttt{experiments/} \\
+\hline
 Validación y errores & \texttt{assert\_eq!}, \texttt{Result<T, E>}, \texttt{Option} & Dimensiones, vocal ingresada \\
+\hline
 Pruebas y depuración & Trazas por época, prueba de escritorio, \texttt{\#[test]} & Capítulo~\ref{cap:implementacion}, motor complementario \\
-\bottomrule
+\hline
 \end{tabularx}
 \fuente{Elaboración propia a partir del código fuente de \url{\Repositorio}.}
 \end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figuras/fig_inf120_rust.png}
+\caption{De Programación 1 al código del proyecto: producto punto, selección de experimento e índice máximo, con la construcción de Rust y el módulo donde se implementan}
+\label{fig:inf120-rust}
+\fuente{Elaboración propia a partir de \texttt{src/math/vector.rs}, \texttt{src/main.rs} y \texttt{src/experiments/vowels.rs} del repositorio oficial.}
+\end{figure}
 
 \section{Tipos de datos, variables y expresiones}
 Toda la aritmética de la red del repositorio oficial se realiza con números de punto flotante de precisión simple (\texttt{f32}, IEEE~754), que representan unas siete cifras decimales significativas. Es una elección adecuada para una demostración: los tres experimentos alcanzan su objetivo, y el error final de la regresión $y=2x$ (\OfLinMseFin) se acerca al límite de esa precisión. Los índices y tamaños usan \texttt{usize}, el entero sin signo del tamaño de una dirección de memoria, y la vocal ingresada se maneja como \texttt{char}. En Rust las variables son inmutables por defecto; los pesos que cambian durante el entrenamiento se declaran con \texttt{let mut}, lo que hace visible en el código qué datos evolucionan.
 
 \section{Funciones, parámetros y referencias}
-Las operaciones matemáticas se implementan como funciones con parámetros tipados y valor de retorno explícito. El Código~\ref{cod:dot} muestra el producto punto genérico de \texttt{Vector<T>}: recibe el otro vector por referencia inmutable (\texttt{\&Vector<T>}), comprueba que las longitudes coincidan y acumula los productos con iteradores. Pasar por referencia evita copiar los datos, y el compilador garantiza que la función no los modifique.
-
-\lstinputlisting[caption={Producto punto genérico con validación de longitudes (\texttt{src/math/vector.rs})},label=cod:dot]{generado/codigo/of_dot.rs}
+Las operaciones matemáticas se implementan como funciones con parámetros tipados y valor de retorno explícito. El producto punto genérico de \texttt{Vector<T>} recibe el otro vector por referencia inmutable (\texttt{\&Vector<T>}), comprueba que las longitudes coincidan y acumula los productos con iteradores. Pasar por referencia evita copiar los datos, y el compilador garantiza que la función no los modifique. La Figura~\ref{fig:inf120-rust} sitúa esa función junto al módulo que la contiene y a otras dos construcciones de la asignatura.
 
 \section{Estructuras de control}
-El punto de entrada (Código~\ref{cod:main}) decide qué experimento ejecutar con un \texttt{match} sobre el primer argumento de la línea de comandos. A diferencia de un \texttt{switch} tradicional, el compilador exige que \texttt{match} cubra todos los casos posibles; el comodín \texttt{Some(value)} trata cualquier otro texto como una vocal y \texttt{None}, la ausencia de argumentos.
-
-\lstinputlisting[caption={Selección del experimento con \texttt{match} (\texttt{src/main.rs})},label=cod:main]{generado/codigo/of_main.rs}
-
-El Código~\ref{cod:argmax} busca el índice del valor máximo, operación que convierte las cinco probabilidades de la red de vocales en una clase. El algoritmo es el clásico de Programación 1, expresado con iteradores: recorre los pares (índice, valor) y conserva el mayor.
-
-\lstinputlisting[caption={Búsqueda del índice máximo (\texttt{src/experiments/vowels.rs})},label=cod:argmax]{generado/codigo/of_argmax.rs}
+El punto de entrada decide qué experimento ejecutar con un \texttt{match} sobre el primer argumento de la línea de comandos. A diferencia de un \texttt{switch} tradicional, el compilador exige que \texttt{match} cubra todos los casos posibles; el comodín \texttt{Some(value)} trata cualquier otro texto como una vocal y \texttt{None}, la ausencia de argumentos. Para la red de vocales, la búsqueda del índice del valor máximo es el clásico algoritmo de Programación 1 expresado con iteradores: recorre los pares (índice, valor) y conserva el mayor. La Figura~\ref{fig:inf120-rust} reúne estas tres construcciones con la firma de Rust correspondiente y el archivo donde pueden leerse íntegras en el repositorio oficial.
 
 \section{Ciclos}
 El entrenamiento es un conjunto de ciclos anidados: un ciclo externo sobre las épocas y un ciclo interno sobre las muestras. En el experimento $y=2x$ (Capítulo~\ref{cap:implementacion}) el ciclo externo \texttt{for epoch in 1..=max\_epochs} se interrumpe con \texttt{break} cuando el error alcanza la meta, y el interno acumula los gradientes. El mismo patrón, con \texttt{enumerate} para conocer el índice de cada muestra, aparece en los experimentos booleano y de vocales.

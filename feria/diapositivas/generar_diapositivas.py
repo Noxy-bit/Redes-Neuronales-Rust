@@ -105,7 +105,7 @@ def svg_escalera():
     return "".join(out)
 
 def svg_neurona():
-    return '''<svg width="1060" height="430" viewBox="0 0 1060 430">
+    return '''<svg width="1060" height="430" viewBox="0 0 1080 435" style="overflow:visible">
 <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6366F1"/></marker>
 <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#F97316"/></marker></defs>
 <!-- entradas -->
@@ -162,11 +162,11 @@ S = []
 S.append(slide("dark", f'''
 <div style="display:flex;align-items:center;gap:24px;">
   <img src="{LOG}/logo_uagrm.jpeg" style="height:58px;border-radius:8px;">
-  <img src="{LOG}/logo_ficct_escudo_transparente.png" style="height:70px;">
+  <img src="{LOG}/logo_ficct_escudo_transparente.png" style="height:68px;">
   <img src="{LOG}/logo_iicct.jpeg" style="height:58px;border-radius:8px;">
 </div>
 <div style="text-align:center;margin-top:58px;">
-  <img src="{RN}/logo_rn_claro.svg" style="height:150px;">
+  <img src="{RN}/logo_rn_oscuro.svg" style="height:150px;">
   <h1 style="font-size:56px;font-weight:800;margin:22px 0 8px 0;">Redes Neuronales <span class="accent">desde Cero</span></h1>
   <div style="font-size:21px;color:#9FB2D0;margin-bottom:24px;">en <span class="rust" style="font-weight:800;">Rust puro</span> · 0 librerías externas de Machine Learning</div>
   <div style="display:inline-block;background:linear-gradient(135deg,#6366F1,#A855F7);border-radius:14px;padding:12px 40px;font-size:26px;font-weight:800;">Proyecto N.º 128</div>
@@ -226,7 +226,7 @@ S.append(slide("light", '''
       </div>
     </div>
     <div style="margin-top:14px;font-size:14.5px;color:#33415C;line-height:1.6;">
-      Reg. <b>226035921</b> · Ing. Informática<br>ORCID <b>0009-0002-2765-3629</b>
+      Reg. <b>226035921</b> · Ing. en Sistemas<br>ORCID <b>0009-0002-2765-3629</b>
     </div>
   </div>
 </div>
@@ -394,7 +394,7 @@ S.append(slide("light", f'''
 # ---------- SLIDE 13: CIERRE ----------
 S.append(slide("dark", f'''
 <div style="text-align:center;margin-top:26px;">
-  <img src="{RN}/logo_rn_claro.svg" style="height:130px;">
+  <img src="{RN}/logo_rn_oscuro.svg" style="height:130px;">
   <div style="font-size:30px;font-weight:800;margin-top:16px;"><span class="accent">Analiza</span> · <span class="purp">Aprende</span> · <span class="rust">Predice</span></div>
 </div>
 <div style="display:flex;gap:18px;margin-top:36px;">
@@ -420,7 +420,7 @@ html = "<!DOCTYPE html><html><head><meta charset='utf-8'><style>" + CSS + "</sty
 (BASE / "diapositivas.html").write_text(html)
 
 def chrome():
-    for c in ["google-chrome", "chromium-browser", "chromium"]:
+    for c in ["brave-browser", "google-chrome", "chromium-browser", "chromium"]:
         if shutil.which(c):
             return shutil.which(c)
     raise RuntimeError("no chrome")

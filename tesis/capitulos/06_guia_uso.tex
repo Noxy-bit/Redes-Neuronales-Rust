@@ -7,17 +7,23 @@ El repositorio oficial solo requiere el compilador de Rust y su gestor Cargo. La
 \begin{table}[!htbp]
 \caption{Software requerido y opcional}\label{tab:requisitos}
 \small
-\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X@{}}
-\toprule
-Herramienta & Uso & Necesidad \\
-\midrule
+\rowcolors{2}{white}{filapar}
+\begin{tabularx}{\textwidth}{|l|l|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{marinotab} {\color{white}\bfseries Herramienta} & {\color{white}\bfseries Uso} & {\color{white}\bfseries Necesidad} \\
+\hline
 Rust y Cargo (edición 2024) & Compilar y ejecutar el repositorio & Obligatoria \\
+\hline
 Git & Clonar el repositorio & Recomendada \\
+\hline
 Python 3 con \texttt{matplotlib} & Generar gráficas desde los CSV & Opcional (documentación) \\
+\hline
 TeX Live con XeLaTeX y \texttt{latexmk} & Compilar el PDF del documento & Opcional (documentación) \\
+\hline
 Pandoc y \texttt{python-docx} & Generar la versión DOCX editable & Opcional (documentación) \\
+\hline
 draw.io (diagrams.net) & Editar y exportar los diagramas & Opcional (documentación) \\
-\bottomrule
+\hline
 \end{tabularx}
 \fuente{Todas las herramientas son gratuitas y de código abierto. No se requiere GPU; la primera compilación descarga el crate \texttt{rand} desde crates.io.}
 \end{table}
@@ -37,21 +43,26 @@ cargo build --release
 El archivo \texttt{Cargo.toml} declara una sola dependencia, \texttt{rand 0.9}, que Cargo descarga junto con sus dependencias transitivas en la primera compilación; después puede trabajarse sin conexión. Ningún crate de aprendizaje automático ni de álgebra lineal interviene en el proyecto.
 
 \section{Ejecución de los experimentos}
-El binario recibe como argumento el experimento que se desea ejecutar. La Tabla~\ref{tab:cli} describe las órdenes disponibles, definidas en \texttt{src/main.rs} (Código~\ref{cod:main}).
+El binario recibe como argumento el experimento que se desea ejecutar. La Tabla~\ref{tab:cli} describe las órdenes disponibles, definidas en \texttt{src/main.rs} (Figura~\ref{fig:inf120-rust}).
 
 \begin{table}[!htbp]
 \caption{Órdenes de la interfaz de línea de comandos del repositorio oficial}\label{tab:cli}
 \small
-\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X@{}}
-\toprule
-Orden & Efecto \\
-\midrule
+\rowcolors{2}{white}{filapar}
+\begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{marinotab} {\color{white}\bfseries Orden} & {\color{white}\bfseries Efecto} \\
+\hline
 \texttt{cargo run} & Entrena la red de vocales e informa las cinco predicciones \\
+\hline
 \texttt{cargo run -- lineal} & Regresión $y=2x$ con una neurona lineal \\
+\hline
 \texttt{cargo run -- booleano} & Clasificación de 0 como falso y 1 como verdadero \\
+\hline
 \texttt{cargo run -- vocal <letra>} & Entrena la red de vocales y evalúa la vocal indicada (A, E, I, O o U) \\
+\hline
 \texttt{cargo run -- <letra>} & Forma abreviada de la orden anterior \\
-\bottomrule
+\hline
 \end{tabularx}
 \fuente{Una letra no válida produce un mensaje de error. Con \texttt{--release} se usa el binario optimizado.}
 \end{table}
@@ -67,23 +78,29 @@ Los resultados se imprimen en la terminal; el programa no escribe archivos. Para
 \begin{table}[!htbp]
 \caption{Archivos de resultados de la auditoría del repositorio oficial}\label{tab:csv}
 \small
-\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X@{}}
-\toprule
-Archivo & Contenido \\
-\midrule
+\rowcolors{2}{white}{filapar}
+\begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{marinotab} {\color{white}\bfseries Archivo} & {\color{white}\bfseries Contenido} \\
+\hline
 \texttt{lineal.csv}, \texttt{lineal\_predicciones.csv} & Época, peso, bias y MSE; predicciones finales de $y=2x$ \\
+\hline
 \texttt{booleano.csv}, \texttt{booleano\_predicciones.csv} & Gradientes y parámetros por época; probabilidades finales \\
+\hline
 \texttt{vocales.csv}, \texttt{vocales\_predicciones.csv} & Probabilidad de cada vocal y cambio máximo por informe; predicciones finales \\
+\hline
 \texttt{vocal\_a.csv} & Probabilidades asignadas al evaluar la vocal A \\
+\hline
 \texttt{cargo\_test.txt} & Salida completa de \texttt{cargo test} \\
+\hline
 \texttt{resumen.csv} & Métricas finales, tiempos de ejecución y tamaño del binario \\
-\bottomrule
+\hline
 \end{tabularx}
 \fuente{Directorio \path{resultados/oficial/}. Auditoría completa en \path{docs/auditoria_repo_oficial.md}.}
 \end{table}
 
 \section{Verificación y motor complementario}
-En el repositorio oficial, \texttt{cargo test} compila el proyecto y no define pruebas propias, por lo que la verificación automatizada se realiza con dos complementos elaborados por el equipo. El primero es la \textbf{propuesta de limpieza} del repositorio oficial, incluida en \path{propuesta_pr_oficial/}: elimina la dependencia externa \texttt{rand} (el motor queda con cero librerías externas, solo \texttt{std}), corrige el informe de progreso por época del experimento de vocales, reorganiza el crate como biblioteca más binario e incorpora 30 pruebas unitarias y de integración ---todas aprobadas--- que validan \texttt{Matrix}, \texttt{Vector}, \texttt{Neuron}, \texttt{Layer}, \texttt{Network}, las activaciones, la pérdida, los gradientes y la convergencia real de los tres experimentos. El resumen listo para enviar como \emph{pull request} al repositorio oficial está en \path{propuesta_pr_oficial/PR_DESCRIPCION.md}. El segundo complemento es el motor extendido del proyecto, que se obtiene y ejecuta como sigue.
+En el repositorio oficial, \texttt{cargo test} compila el proyecto y no define pruebas propias, por lo que la verificación automatizada se realiza con dos complementos elaborados por el equipo. El primero es la \textbf{propuesta de limpieza} del repositorio oficial, incluida en \path{propuesta_pr_oficial/}: elimina la dependencia externa \texttt{rand} (el motor queda con cero librerías externas, solo \texttt{std}), corrige el informe de progreso por época del experimento de vocales, reorganiza el crate como biblioteca más binario e incorpora 30 pruebas unitarias y de integración, todas aprobadas, que validan \texttt{Matrix}, \texttt{Vector}, \texttt{Neuron}, \texttt{Layer}, \texttt{Network}, las activaciones, la pérdida, los gradientes y la convergencia real de los tres experimentos. El resumen listo para enviar como \emph{pull request} al repositorio oficial está en \path{propuesta_pr_oficial/PR_DESCRIPCION.md}. El segundo complemento es el motor extendido del proyecto, que se obtiene y ejecuta como sigue.
 
 \begin{lstlisting}[language={},numbers=none,caption={Pruebas y experimentos del motor complementario},label=cod:pruebas]
 git clone https://github.com/Noxy-bit/Redes-Neuronales-Rust.git

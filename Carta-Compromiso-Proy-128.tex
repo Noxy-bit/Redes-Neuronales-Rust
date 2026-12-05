@@ -7,9 +7,15 @@
 \usepackage{setspace}
 \usepackage{array}
 \usepackage{ragged2e}
+\usepackage[table]{xcolor}
+\definecolor{marinotab}{HTML}{0F2547}
+\definecolor{bordetab}{HTML}{CBD5E1}
+\definecolor{filapar}{HTML}{F4F7FB}
+\arrayrulecolor{bordetab}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
 
 \begin{document}
 
@@ -61,18 +67,21 @@ Sin otro particular, saludamos atentamente.
 \textbf{Integrantes Equipo de Trabajo:}
 
 \vspace{4pt}
-{\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{|p{4.1cm}|p{2.0cm}|p{2.6cm}|p{3.2cm}|p{2.8cm}|}
+{\renewcommand{\arraystretch}{1.15}\small\hyphenpenalty=10000\exhyphenpenalty=10000
+\rowcolors{2}{white}{filapar}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{1.7cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{2.1cm}|}
 \hline
-\centering\arraybackslash\textbf{Alumno} & \centering\arraybackslash\textbf{Registro} & \centering\arraybackslash\textbf{Carrera} & \centering\arraybackslash\textbf{Enlace ORCID} & \centering\arraybackslash\textbf{Firma} \tabularnewline
+\rowcolor{marinotab}\centering\arraybackslash\textbf{\color{white}Alumno} & \centering\arraybackslash\textbf{\color{white}Registro} & \centering\arraybackslash\textbf{\color{white}Carrera} & \centering\arraybackslash\textbf{\color{white}Enlace ORCID} & \centering\arraybackslash\textbf{\color{white}Firma} \tabularnewline
 \hline
-\rule{0pt}{0.85cm}Oscar Alejandro Nava Orihuela & 226037215 & Ingeniería Informática & 0009-0001-0485-3030 & \tabularnewline
+\rule{0pt}{0.55cm}Ronal Miranda Vasquez\newline{\footnotesize Líder · Investigador · Expositor} & 226159787 & Ingeniería Informática & \mbox{0009-0003-9735-4920} & \tabularnewline
 \hline
-\rule{0pt}{0.85cm}Alejandro Copa Machaca & 226035921 & Ingeniería Informática & 0009-0002-2765-3629 & \tabularnewline
+\rule{0pt}{0.55cm}Oscar Alejandro Nava Orihuela\newline{\footnotesize Investigador · Expositor} & 226037215 & Ingeniería Informática & \mbox{0009-0001-0485-3030} & \tabularnewline
+\hline
+\rule{0pt}{0.55cm}Alejandro Copa Machaca\newline{\footnotesize Investigador · Expositor} & 226035921 & Ingeniería en Sistemas & \mbox{0009-0002-2765-3629} & \tabularnewline
 \hline
 \end{tabular}}
 
-\vspace{16pt}
+\vspace{8pt}
 \begin{center}
 \rule{6.2cm}{0.5pt}\\
 \textbf{Firma Docente Tutor}\\[4pt]
