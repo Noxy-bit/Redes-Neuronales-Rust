@@ -139,6 +139,7 @@ export class NetworkScene {
     if (this.mode === 'vr') {
       this._buildAlphaPanel();
       this._buildHud();
+      this._buildHintCard();
     }
   }
 
@@ -154,6 +155,10 @@ export class NetworkScene {
     const cyanRim = new THREE.PointLight(PALETTE.cyan, 9, 16, 2);
     cyanRim.position.set(-5.5, 1.4, -3);
     this.scene.add(cyanRim);
+    // Warm amber fill: obsidian-space mood instead of flat blue.
+    const amber = new THREE.PointLight(0xf5a524, 7, 18, 2);
+    amber.position.set(4.5, 0.6, -2.2);
+    this.scene.add(amber);
   }
 
   _buildPositions() {
@@ -217,6 +222,106 @@ export class NetworkScene {
     this.group.add(glow);
     this.envGlow = glow;
 
+    // --- Deep-obsidian space dust: multicolored amber/cyan/violet motes ---
+    const vr = this.mode === 'vr';
+    const count = vr ? 320 : 260;
+    const positions = new Float32Array(count * 3);
+    const colors = new Float32Array(count * 3);
+    const starTints = [
+      new THREE.Color(0x9fd8ff), // icy cyan
+      new THREE.Color(0xffd9a0), // warm amber
+      new THREE.Color(0xc9a7ff), // soft violet
+      new THREE.Color(0xffffff),
+    ];
+    const tintWeights = [0.42, 0.22, 0.2, 0.16];
+    for (let i = 0; i < count; i += 1) {
+      if (vr) {
+        // Shell around the visitor so depth cues surround the hologram.
+        const radius = 3.2 + Math.random() * 9;
+        const theta = Math.random() * Math.PI * 2;
+        const y = Math.random() * 7 - 1.4;
+        positions[i * 3] = Math.cos(theta) * radius;
+        positions[i * 3 + 1] = y;
+        positions[i * 3 + 2] = Math.sin(theta) * radius - 1.6;
+      } else {
+        positions[i * 3] = (Math.random() - 0.5) * 32;
+        positions[i * 3 + 1] = Math.random() * 11 - 4.5;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 15 - 2.5;
+      }
+      let pick = Math.random();
+      let tint = starTints[3];
+      for (let t = 0; t < tintWeights.length; t += 1) {
+        if (pick < tintWeights[t]) {
+          tint = starTints[t];
+          break;
+        }
+        pick -= tintWeights[t];
+      }
+      const dimmer = 0.35 + Math.random() * 0.65;
+      colors[i * 3] = tint.r * dimmer;
+      colors[i * 3 + 1] = tint.g * dimmer;
+      colors[i * 3 + 2] = tint.b * dimmer;
+    }
+    const starsGeo = new THREE.BufferGeometry();
+    starsGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    starsGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    this.envStars = new THREE.Points(
+      starsGeo,
+      new THREE.PointsMaterial({
+        size: vr ? 0.022 : 0.055,
+        vertexColors: true,
+        transparent: true,
+        opacity: vr ? 0.5 : 0.34,
+        depthWrite: false,
+        toneMapped: false,
+        blending: THREE.AdditiveBlending,
+      }),
+    );
+    this.group.add(this.envStars);
+
+    // --- Soft nebulae: amber / violet / cyan depth behind the network ---
+    this.nebulae = [];
+    const nebulaDefs = vr
+      ? [
+          { color1: 'rgba(245, 165, 36, 0.20)', color2: 'rgba(245, 165, 36, 0)', pos: [3.4, 2.6, -6.5], scale: 7.5 },
+          { color1: 'rgba(168, 85, 247, 0.22)', color2: 'rgba(168, 85, 247, 0)', pos: [-3.8, 1.2, -7.5], scale: 8.5 },
+          { color1: 'rgba(0, 212, 255, 0.16)', color2: 'rgba(0, 212, 255, 0)', pos: [0.4, 4.4, -9], scale: 10 },
+        ]
+      : [
+          { color1: 'rgba(245, 165, 36, 0.16)', color2: 'rgba(245, 165, 36, 0)', pos: [10.5, 4.4, -9], scale: 15 },
+          { color1: 'rgba(168, 85, 247, 0.18)', color2: 'rgba(168, 85, 247, 0)', pos: [-11, 1.6, -10], scale: 17 },
+          { color1: 'rgba(0, 212, 255, 0.12)', color2: 'rgba(0, 212, 255, 0)', pos: [0, 6.5, -12], scale: 20 },
+        ];
+    for (const def of nebulaDefs) {
+      const nebCanvas = document.createElement('canvas');
+      nebCanvas.width = 128;
+      nebCanvas.height = 128;
+      const nctx = nebCanvas.getContext('2d');
+      const nebGradient = nctx.createRadialGradient(64, 64, 4, 64, 64, 64);
+      nebGradient.addColorStop(0, def.color1);
+      nebGradient.addColorStop(1, def.color2);
+      nctx.fillStyle = nebGradient;
+      nctx.fillRect(0, 0, 128, 128);
+      const nebTexture = new THREE.CanvasTexture(nebCanvas);
+      nebTexture.colorSpace = THREE.SRGBColorSpace;
+      const nebula = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: nebTexture,
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          toneMapped: false,
+          opacity: 0.9,
+        }),
+      );
+      nebula.position.set(def.pos[0], def.pos[1], def.pos[2]);
+      nebula.scale.set(def.scale, def.scale, 1);
+      nebula.userData.baseOpacity = 0.9;
+      nebula.userData.phase = Math.random() * Math.PI * 2;
+      this.group.add(nebula);
+      this.nebulae.push(nebula);
+    }
+
     if (this.mode === 'monitor') {
       const grid = new THREE.GridHelper(36, 36, 0x1e2a55, 0x101a38);
       grid.position.y = -3.7;
@@ -224,28 +329,6 @@ export class NetworkScene {
       grid.material.opacity = 0.24;
       grid.material.depthWrite = false;
       this.group.add(grid);
-
-      const count = 140;
-      const positions = new Float32Array(count * 3);
-      for (let i = 0; i < count; i += 1) {
-        positions[i * 3] = (Math.random() - 0.5) * 30;
-        positions[i * 3 + 1] = Math.random() * 10 - 4.5;
-        positions[i * 3 + 2] = (Math.random() - 0.5) * 14 - 2;
-      }
-      const starsGeo = new THREE.BufferGeometry();
-      starsGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      const stars = new THREE.Points(
-        starsGeo,
-        new THREE.PointsMaterial({
-          color: PALETTE.cyan,
-          size: 0.05,
-          transparent: true,
-          opacity: 0.26,
-          depthWrite: false,
-          toneMapped: false,
-        }),
-      );
-      this.group.add(stars);
     } else {
       this._buildFloor();
     }
@@ -314,6 +397,23 @@ export class NetworkScene {
     core.rotation.x = -Math.PI / 2;
     core.position.set(0, 0.004, -1.55);
     this.floorGroup.add(core);
+
+    // Holographic scanner arc sweeping the platform (rotates in animate()).
+    this.scannerRing = new THREE.Mesh(
+      new THREE.RingGeometry(2.02, 2.09, 96, 1, 0, Math.PI * 0.42),
+      new THREE.MeshBasicMaterial({
+        color: 0xf5a524,
+        transparent: true,
+        opacity: 0.3,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        toneMapped: false,
+      }),
+    );
+    this.scannerRing.rotation.x = -Math.PI / 2;
+    this.scannerRing.position.set(0, 0.008, -1.55);
+    this.floorGroup.add(this.scannerRing);
   }
 
   _buildInputs() {
@@ -825,49 +925,56 @@ export class NetworkScene {
   // VR alpha experiment panel
   // ---------------------------------------------------------------------
 
+  // Floating ergonomic control panel at waist height: big physical 3D buttons
+  // that sink and glow when touched with the index fingertip, a pinch or the
+  // controller trigger. Rows: vowels · actions · α experiments · navigation.
   _buildAlphaPanel() {
     this.alphaPanel = new THREE.Group();
-    this.alphaPanel.position.set(0, 0.72, -1.5);
-    this.alphaPanel.rotation.x = -0.34;
+    this.alphaPanel.position.set(0, 0.86, -1.42);
+    this.alphaPanel.rotation.x = -0.38;
     this.group.add(this.alphaPanel);
 
+    const PANEL_W = 0.94;
+    const PANEL_H = 0.5;
     const backdrop = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.58, 0.205),
+      new THREE.PlaneGeometry(PANEL_W, PANEL_H),
       new THREE.MeshBasicMaterial({
-        map: this._makeGlassTexture(512, 180, 'EXPERIMENTO α'),
+        map: this._makeGlassTexture(1024, 520, 'CONTROL · RED NEURONAL RN'),
         transparent: true,
         depthWrite: false,
         toneMapped: false,
       }),
     );
-    backdrop.position.z = -0.008;
+    backdrop.position.z = -0.01;
     this.alphaPanel.add(backdrop);
 
     this.alphaButtons = [];
-    EXPERIMENT_DEFS.forEach((def, index) => {
+
+    const makeButton = ({ x, y, w, h, label, color, action, fontSize = 40 }) => {
       const button = new THREE.Mesh(
-        new THREE.BoxGeometry(0.168, 0.082, 0.014),
+        new THREE.BoxGeometry(w, h, 0.018),
         new THREE.MeshStandardMaterial({
           color: 0x101a38,
-          roughness: 0.42,
-          metalness: 0.2,
-          emissive: new THREE.Color(def.color),
+          roughness: 0.38,
+          metalness: 0.24,
+          emissive: new THREE.Color(color),
           emissiveIntensity: 0.08,
         }),
       );
-      button.position.set((index - 1) * 0.185, -0.024, 0);
-      button.userData.action = { kind: 'experiment', preset: def.preset };
-      button.userData.label = def.preset;
+      button.position.set(x, y, 0);
+      button.userData.action = action;
+      button.userData.label = label;
       button.userData.baseColor = new THREE.Color(0x101a38);
+      button.userData.baseZ = 0;
 
-      const label = new THREE.Mesh(
-        new THREE.PlaneGeometry(0.155, 0.058),
+      const labelMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(w * 0.94, h * 0.72),
         new THREE.MeshBasicMaterial({
-          map: this._makeTextTexture(def.label, {
-            fontSize: 40,
-            color: def.color,
-            width: 384,
-            height: 112,
+          map: this._makeTextTexture(label, {
+            fontSize,
+            color,
+            width: 512,
+            height: 128,
             padding: 8,
           }),
           transparent: true,
@@ -875,15 +982,146 @@ export class NetworkScene {
           toneMapped: false,
         }),
       );
-      label.position.z = 0.009;
-      label.raycast = () => {};
-      button.add(label);
+      labelMesh.position.z = 0.011;
+      labelMesh.raycast = () => {};
+      button.add(labelMesh);
 
       this.alphaPanel.add(button);
       this.alphaButtons.push(button);
       this.buttons.push(button);
       this.interactives.push(button);
+      return button;
+    };
+
+    // Row 1 · vowels A E I O U.
+    const vowels = ['A', 'E', 'I', 'O', 'U'];
+    vowels.forEach((vowel, i) => {
+      makeButton({
+        x: (i - 2) * 0.158,
+        y: 0.148,
+        w: 0.142,
+        h: 0.082,
+        label: vowel,
+        color: '#00D4FF',
+        action: { kind: 'vowel', index: i },
+        fontSize: 52,
+      });
     });
+
+    // Row 2 · core actions.
+    makeButton({
+      x: -0.243, y: 0.04, w: 0.21, h: 0.082, label: '🧠 ENTRENAR', color: '#F97316',
+      action: { kind: 'train' },
+    });
+    makeButton({
+      x: 0, y: 0.04, w: 0.21, h: 0.082, label: '🩺 SANAR', color: '#22C55E',
+      action: { kind: 'heal' },
+    });
+    makeButton({
+      x: 0.243, y: 0.04, w: 0.21, h: 0.082, label: '🌪️ +RUIDO', color: '#FFD9A0',
+      action: { kind: 'noise' },
+    });
+
+    // Row 3 · learning-rate experiments.
+    EXPERIMENT_DEFS.forEach((def, index) => {
+      makeButton({
+        x: (index - 1) * 0.243,
+        y: -0.068,
+        w: 0.21,
+        h: 0.078,
+        label: def.label,
+        color: def.color,
+        action: { kind: 'experiment', preset: def.preset },
+      });
+    });
+
+    // Row 4 · nerve-proof navigation in plain Spanish.
+    makeButton({
+      x: -0.335, y: -0.176, w: 0.19, h: 0.082, label: '◀ ATRÁS', color: '#9FD8FF',
+      action: { kind: 'nav', dir: -1 },
+    });
+    makeButton({
+      x: -0.1, y: -0.176, w: 0.26, h: 0.082, label: '🎮 MINIJUEGO', color: '#FFD24A',
+      action: { kind: 'minigame' }, fontSize: 38,
+    });
+    makeButton({
+      x: 0.135, y: -0.176, w: 0.21, h: 0.082, label: 'SIGUIENTE ▶', color: '#9FD8FF',
+      action: { kind: 'nav', dir: 1 },
+    });
+    makeButton({
+      x: 0.335, y: -0.176, w: 0.085, h: 0.082, label: '🔊', color: '#C9A7FF',
+      action: { kind: 'sound' }, fontSize: 46,
+    });
+    makeButton({
+      x: 0.435, y: -0.176, w: 0.085, h: 0.082, label: '↺', color: '#FF8A8A',
+      action: { kind: 'reset' }, fontSize: 46,
+    });
+  }
+
+  // "👉 Qué hacer ahora" card: one short sentence per step, below the panel.
+  _buildHintCard() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1024;
+    canvas.height = 96;
+    this.hintCanvas = canvas;
+    this.hintCtx = canvas.getContext('2d');
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.minFilter = THREE.LinearFilter;
+    this.hintTexture = texture;
+    const mesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.98, 0.092),
+      new THREE.MeshBasicMaterial({
+        map: texture,
+        transparent: true,
+        depthWrite: false,
+        toneMapped: false,
+      }),
+    );
+    mesh.position.set(0, 0.52, -1.46);
+    mesh.rotation.x = -0.3;
+    this.hintMesh = mesh;
+    this.group.add(mesh);
+    this._drawHint(true);
+  }
+
+  _drawHint(force = false) {
+    if (!this.hintCtx) return;
+    if (!force && this.time - (this._lastHintAt || 0) < 0.25) return;
+    this._lastHintAt = this.time;
+
+    const ctx = this.hintCtx;
+    const w = this.hintCanvas.width;
+    const h = this.hintCanvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    this._roundRect(ctx, 4, 4, w - 8, h - 8, 22);
+    ctx.fillStyle = 'rgba(10, 16, 40, 0.72)';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(245, 165, 36, 0.4)';
+    ctx.stroke();
+
+    const game = this.gameHud;
+    const text =
+      game?.active && !game.finished
+        ? `👉 ${game.short}`
+        : game?.finished
+          ? '🏆 Desafío superado · sigue explorando en Modo Libre'
+          : `👉 ${this.mission.hint || this.mission.instruction || 'Explora la red con los dedos o el gatillo'}`;
+
+    let size = 30;
+    ctx.font = `700 ${size}px ${FONT}`;
+    while (ctx.measureText(text).width > w - 90 && size > 15) {
+      size -= 1;
+      ctx.font = `700 ${size}px ${FONT}`;
+    }
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#FFE9C4';
+    ctx.fillText(text, w / 2, h / 2 + 2);
+
+    this.hintTexture.needsUpdate = true;
   }
 
   _makeGlassTexture(width, height, title) {
@@ -953,6 +1191,18 @@ export class NetworkScene {
     }
     this.mission = next;
     this._drawHud(true);
+    this._drawHint(true);
+  }
+
+  // Minigame HUD: while 🎮 is active the mission line yields to the round
+  // title, live metric and star progress (mirror of the TV overlay).
+  setGameHud(gameState) {
+    const prev = this.gameHud;
+    this.gameHud = gameState && gameState.active ? gameState : null;
+    if (prev !== this.gameHud) {
+      this._drawHud(true);
+      this._drawHint(true);
+    }
   }
 
   // The in-world HUD is for the headset; the desktop test mode already renders
@@ -980,12 +1230,14 @@ export class NetworkScene {
     ctx.stroke();
 
     const mission = this.mission;
-    const complete = !!mission.complete;
-    const total = Math.max(1, mission.total || 4);
-    const step = Math.min(total, Math.max(1, mission.step || 1));
+    const game = this.gameHud;
+    const gameActive = !!(game && game.active);
+    const complete = gameActive ? !!game.finished : !!mission.complete;
+    const total = gameActive ? game.total || 3 : Math.max(1, mission.total || 4);
+    const step = gameActive ? Math.min(total, (game.round ?? 0) + 1) : Math.min(total, Math.max(1, mission.step || 1));
 
     // Step badge.
-    const badgeText = complete ? '✓' : `${step}/${total}`;
+    const badgeText = gameActive ? '🎮' : complete ? '✓' : `${step}/${total}`;
     ctx.font = `800 26px ${FONT}`;
     const badgeW = complete ? 44 : 58;
     this._roundRect(ctx, 18, 30, badgeW, 44, 12);
@@ -996,37 +1248,48 @@ export class NetworkScene {
     ctx.textBaseline = 'middle';
     ctx.fillText(badgeText, 18 + badgeW / 2, 53);
 
-    // Dots on the right.
+    // Progress on the right: mission dots, or golden stars during 🎮.
     const dotsRight = w - 26;
     for (let i = 0; i < total; i += 1) {
-      const x = dotsRight - (total - 1 - i) * 22;
-      const done = complete || i < step - 1;
-      const active = !complete && i === step - 1;
-      ctx.beginPath();
-      ctx.arc(x, 52, 5, 0, Math.PI * 2);
-      if (done) {
-        ctx.fillStyle = '#00D4FF';
-        ctx.fill();
-      } else if (active) {
-        ctx.fillStyle = '#A855F7';
-        ctx.globalAlpha = 0.6 + 0.4 * Math.sin(this.time * 5);
-        ctx.fill();
-        ctx.globalAlpha = 1;
+      const x = dotsRight - (total - 1 - i) * (gameActive ? 34 : 22);
+      if (gameActive) {
+        ctx.font = '800 26px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = i < (game.stars || 0) ? '#FFD24A' : 'rgba(143, 162, 204, 0.55)';
+        ctx.fillText(i < (game.stars || 0) ? '★' : '☆', x, 54);
       } else {
-        ctx.strokeStyle = 'rgba(143, 162, 204, 0.5)';
-        ctx.lineWidth = 2;
-        ctx.stroke();
+        const done = complete || i < step - 1;
+        const active = !complete && i === step - 1;
+        ctx.beginPath();
+        ctx.arc(x, 52, 5, 0, Math.PI * 2);
+        if (done) {
+          ctx.fillStyle = '#00D4FF';
+          ctx.fill();
+        } else if (active) {
+          ctx.fillStyle = '#A855F7';
+          ctx.globalAlpha = 0.6 + 0.4 * Math.sin(this.time * 5);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        } else {
+          ctx.strokeStyle = 'rgba(143, 162, 204, 0.5)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
       }
     }
 
     // Single objective line (toast temporarily replaces it).
     const textLeft = 18 + badgeW + 16;
-    const textRight = dotsRight - total * 22 - 14;
+    const textRight = dotsRight - total * (gameActive ? 34 : 22) - 14;
     const maxWidth = textRight - textLeft;
     const toastActive = this._toast.until > this.time;
     const text = toastActive
       ? this._toast.text
-      : mission.instruction || mission.hint || 'Explora la red 25 → 10 → 5.';
+      : gameActive
+        ? game.finished
+          ? '🏆 ¡Desafío completado! · sigue explorando en Modo Libre'
+          : `${game.title} · ${game.metric || ''}`
+        : mission.instruction || mission.hint || 'Explora la red 25 → 10 → 5.';
 
     let size = 21;
     ctx.font = `700 ${size}px ${FONT}`;
@@ -1349,6 +1612,20 @@ export class NetworkScene {
 
     this._spawnQueuedWaves();
 
+    // Ambient space life: drifting star dust, breathing nebulae, scanner sweep.
+    if (this.envStars?.visible) this.envStars.rotation.y += step * 0.006;
+    if (this.nebulae) {
+      for (const nebula of this.nebulae) {
+        if (!nebula.visible) continue;
+        nebula.material.opacity =
+          nebula.userData.baseOpacity * (0.82 + 0.18 * Math.sin(this.time * 0.5 + nebula.userData.phase));
+      }
+    }
+    if (this.scannerRing?.visible) {
+      this.scannerRing.rotation.z += step * 0.45;
+      this.scannerRing.material.opacity = 0.22 + 0.12 * Math.sin(this.time * 1.4);
+    }
+
     // Lesion sparks: red pulses escaping the silenced neurons.
     if (this._lesioned.size > 0 && Math.floor(this.time * 4) !== this._lastLesionTick) {
       this._lastLesionTick = Math.floor(this.time * 4);
@@ -1545,11 +1822,18 @@ export class NetworkScene {
     }, 120);
   }
 
+  // Physical press: the button sinks into the panel, flashes bright, then
+  // springs back — readable feedback for fingertips, pinch and trigger.
   _flashButton(button) {
-    button.scale.setScalar(0.94);
+    const baseZ = button.userData.baseZ ?? 0;
+    button.position.z = baseZ - 0.009;
+    button.scale.setScalar(0.93);
+    button.material.emissiveIntensity = 0.85;
     window.setTimeout(() => {
+      button.position.z = baseZ;
       button.scale.setScalar(this.hoveredButton === button ? 1.05 : 1);
-    }, 100);
+      button.material.emissiveIntensity = this.hoveredButton === button ? 0.35 : 0.08;
+    }, 130);
   }
 
   // ---------------------------------------------------------------------
@@ -1609,11 +1893,15 @@ export class NetworkScene {
     this.hologram.quaternion.identity();
   }
 
-  /** Realidad mixta: hide the holographic floor and dim the ambient glow. */
+  /** Realidad mixta: fondo transparente — oculta plataforma, polvo estelar y nebulosas. */
   setPassthrough(on) {
     this.passthrough = !!on;
     if (this.floorGroup) this.floorGroup.visible = !this.passthrough;
     if (this.envGlow) this.envGlow.material.opacity = this.passthrough ? 0.2 : 0.5;
+    if (this.envStars) this.envStars.visible = !this.passthrough;
+    if (this.nebulae) {
+      for (const nebula of this.nebulae) nebula.visible = !this.passthrough;
+    }
   }
 
   celebrate(colorHex = '#00D4FF') {

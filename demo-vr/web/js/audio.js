@@ -159,4 +159,30 @@ export class DemoAudio {
   phase() {
     this.tone(880, { dur: 0.05, gain: 0.12, type: 'sine' });
   }
+
+  // Soft tactile tap for fingertip touches on cubes / 3D buttons.
+  touchTap() {
+    this.tone(840, { dur: 0.05, gain: 0.22, type: 'triangle', slideTo: 1180 });
+    this.tone(1560, { dur: 0.03, gain: 0.07, type: 'sine', delay: 0.012 });
+  }
+
+  // Physical 3D button pressed: short sink + release pop.
+  buttonPress() {
+    this.tone(460, { dur: 0.05, gain: 0.24, type: 'triangle', slideTo: 300 });
+    this.tone(920, { dur: 0.06, gain: 0.18, type: 'triangle', slideTo: 1240, delay: 0.045 });
+  }
+
+  // Smooth ascending sweep while a live training starts (ondas luminosas).
+  trainSweep() {
+    this.tone(220, { dur: 0.55, gain: 0.2, type: 'sine', slideTo: 880 });
+    this.tone(330, { dur: 0.5, gain: 0.1, type: 'triangle', slideTo: 1320, delay: 0.08 });
+  }
+
+  // Short victory chord for each completed minigame round.
+  roundWin() {
+    [659.25, 783.99, 1046.5].forEach((freq, index) => {
+      this.tone(freq, { dur: 0.34, gain: 0.3, delay: index * 0.05 });
+    });
+    this.tone(1318.5, { dur: 0.42, gain: 0.22, type: 'triangle', delay: 0.16 });
+  }
 }

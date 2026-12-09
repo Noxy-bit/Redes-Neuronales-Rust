@@ -33,8 +33,10 @@ body.monitor-body {
   height: 100%;
   overflow: hidden;
   background:
-    radial-gradient(1200px 700px at 30% 20%, rgba(99, 102, 241, 0.08), transparent 60%),
-    radial-gradient(900px 600px at 85% 85%, rgba(168, 85, 247, 0.06), transparent 60%),
+    radial-gradient(1200px 700px at 30% 20%, rgba(99, 102, 241, 0.1), transparent 60%),
+    radial-gradient(900px 600px at 85% 85%, rgba(168, 85, 247, 0.09), transparent 60%),
+    radial-gradient(820px 520px at 92% 10%, rgba(245, 165, 36, 0.06), transparent 65%),
+    radial-gradient(700px 480px at 4% 94%, rgba(0, 212, 255, 0.06), transparent 65%),
     var(--bg);
 }
 
@@ -251,6 +253,45 @@ body.monitor-body {
   font-family: inherit;
   color: #dce6ff;
   transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.sound-chip,
+.game-chip {
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 700;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.sound-chip {
+  color: #d9c8ff;
+}
+
+.sound-chip[aria-pressed='false'] {
+  color: var(--dim);
+}
+
+.sound-chip:hover {
+  border-color: rgba(168, 85, 247, 0.55);
+  background: rgba(168, 85, 247, 0.12);
+  box-shadow: 0 0 22px rgba(168, 85, 247, 0.16);
+}
+
+.game-chip {
+  color: #ffe9c4;
+  border-color: rgba(255, 210, 74, 0.4);
+  background: linear-gradient(160deg, rgba(255, 210, 74, 0.16), rgba(249, 115, 22, 0.08));
+}
+
+.game-chip:hover,
+.game-chip.playing {
+  border-color: rgba(255, 210, 74, 0.7);
+  box-shadow: 0 0 24px rgba(255, 210, 74, 0.22);
+}
+
+/* El cintillo inferior ocupa --bottom-h; la tarjeta flota justo encima. */
+.monitor-body .game-card {
+  bottom: calc(var(--bottom-h) + 16px);
 }
 
 .lab-chip:hover,

@@ -86,16 +86,39 @@
         <div class="desk-dots" id="desk-dots" aria-hidden="true"></div>
         <p id="desk-text">Cargando misión…</p>
       </div>
+      <div class="desk-actions">
+        <button type="button" class="desk-btn" id="desk-game">🎮 Minijuego</button>
+        <button type="button" class="desk-btn" id="desk-sound" aria-pressed="true">🔊 Sonido</button>
+      </div>
       <button type="button" class="desk-exit" id="desk-exit" aria-label="Salir del modo escritorio">
         ✕
       </button>
     </div>
+
+    <!-- 🎮 Minijuego overlay (modo escritorio; dentro del visor vive en el HUD 3D) -->
+    <section class="game-card" id="game-card" hidden aria-label="Desafío al Cerebro Rust">
+      <header class="game-head">
+        <span class="game-title">🎮 Desafío al Cerebro Rust</span>
+        <span class="game-stars" id="game-stars" aria-label="Estrellas ganadas">☆☆☆</span>
+        <button type="button" class="game-close" id="game-close" aria-label="Cerrar minijuego">
+          ✕
+        </button>
+      </header>
+      <h3 class="game-round" id="game-round-title">Ronda 1 · Engaña a la IA</h3>
+      <p class="game-instruction" id="game-instruction"></p>
+      <p class="game-metric" id="game-metric"></p>
+      <div class="game-end-actions" id="game-end-actions" hidden>
+        <button type="button" class="game-btn replay" id="game-replay">↻ Volver a jugar</button>
+        <button type="button" class="game-btn free" id="game-free">🖐 Modo Libre</button>
+      </div>
+    </section>
 
     <div class="desk-keys" id="desk-keys" hidden aria-label="Atajos de teclado">
       <span><kbd>A</kbd><kbd>E</kbd><kbd>I</kbd><kbd>O</kbd><kbd>U</kbd> vocal</span>
       <span><kbd>N</kbd> ruido</span>
       <span><kbd>T</kbd> entrenar</span>
       <span><kbd>R</kbd> reset / sanar</span>
+      <span><kbd>G</kbd> minijuego</span>
     </div>
 
     <div class="vr-toast" id="vr-toast" role="status" aria-live="polite"></div>

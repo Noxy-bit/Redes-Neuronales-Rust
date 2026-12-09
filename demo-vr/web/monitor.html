@@ -43,6 +43,12 @@
           <i class="conn-dot" aria-hidden="true"></i>
           <span id="conn-text">Conectando</span>
         </span>
+        <button type="button" class="hud-chip sound-chip" id="sound-toggle" aria-pressed="true">
+          🔊 Sonido
+        </button>
+        <button type="button" class="hud-chip game-chip" id="game-toggle">
+          🎮 Minijuego
+        </button>
         <button
           type="button"
           class="hud-chip lab-chip"
@@ -188,6 +194,24 @@
         </section>
       </div>
     </aside>
+
+    <!-- 🎮 Minijuego: Desafío al Cerebro Rust (sincronizado con Quest 3) -->
+    <section class="game-card" id="game-card" hidden aria-label="Desafío al Cerebro Rust">
+      <header class="game-head">
+        <span class="game-title">🎮 Desafío al Cerebro Rust</span>
+        <span class="game-stars" id="game-stars" aria-label="Estrellas ganadas">☆☆☆</span>
+        <button type="button" class="game-close" id="game-close" aria-label="Cerrar minijuego">
+          ✕
+        </button>
+      </header>
+      <h3 class="game-round" id="game-round-title">Ronda 1 · Engaña a la IA</h3>
+      <p class="game-instruction" id="game-instruction"></p>
+      <p class="game-metric" id="game-metric"></p>
+      <div class="game-end-actions" id="game-end-actions" hidden>
+        <button type="button" class="game-btn replay" id="game-replay">↻ Volver a jugar</button>
+        <button type="button" class="game-btn free" id="game-free">🖐 Modo Libre</button>
+      </div>
+    </section>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

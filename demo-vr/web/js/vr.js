@@ -27,6 +27,7 @@ import { GridController } from './grid-controller.js';
 import { NetworkScene } from './network-scene.js';
 import { ControllerGuide } from './controller-guide.js';
 import { DemoAudio } from './audio.js';
+import { Minigame, GAME_ROUNDS } from './minigame.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -47,6 +48,17 @@ const deskDots = $('desk-dots');
 const deskText = $('desk-text');
 const deskKeys = $('desk-keys');
 const toastEl = $('vr-toast');
+const deskGameBtn = $('desk-game');
+const deskSoundBtn = $('desk-sound');
+const gameCard = $('game-card');
+const gameStars = $('game-stars');
+const gameRoundTitle = $('game-round-title');
+const gameInstruction = $('game-instruction');
+const gameMetric = $('game-metric');
+const gameEndActions = $('game-end-actions');
+const gameCloseBtn = $('game-close');
+const gameReplayBtn = $('game-replay');
+const gameFreeBtn = $('game-free');
 
 if (deskDots) {
   for (let i = 0; i < MISSION_TOTAL; i += 1) {
@@ -169,6 +181,68 @@ const client = new NetworkClient({
 });
 
 const grid = new GridController({ client });
+
+// ---------------------------------------------------------------------------
+// 🎮 Minijuego: Desafío al Cerebro Rust (sincronizado con el motor real)
+// ---------------------------------------------------------------------------
+
+function renderGame(gameState) {
+  network.setGameHud(gameState);
+  if (!gameCard) return;
+  const active = !!(gameState && gameState.active);
+  gameCard.hidden = !active;
+  if (!active) return;
+  const total = gameState.total || 3;
+  gameStars.textContent = '★'.repeat(gameState.stars) + '☆'.repeat(total - gameState.stars);
+  gameRoundTitle.textContent = gameState.title;
+  gameInstruction.textContent = gameState.instruction;
+  gameMetric.textContent = gameState.metric || '';
+  gameEndActions.hidden = !gameState.finished;
+}
+
+const game = new Minigame({
+  send: (command) => client.send(command),
+  audio,
+  onUpdate: renderGame,
+  onRoundDone: (index) => {
+    ensureAudio();
+    audio.roundWin();
+    network.celebrate('#FFD24A');
+    const round = GAME_ROUNDS[index];
+    network.toast(`★ ${round?.title ?? 'Ronda'} superada`, CSS_COLORS.green, 2.6);
+    if (state.xrMode) guide.pulseHand('both', 0.5, 70);
+  },
+  onFinish: () => {
+    ensureAudio();
+    audio.missionDone();
+    network.celebrate(CSS_COLORS.cyan);
+    network.toast('🏆 ¡Desafío completado! 3/3 estrellas', CSS_COLORS.cyan, 4);
+  },
+});
+
+function toggleSound() {
+  ensureAudio();
+  const muted = audio.toggleMute();
+  if (deskSoundBtn) {
+    deskSoundBtn.textContent = muted ? '🔇 Silencio' : '🔊 Sonido';
+    deskSoundBtn.setAttribute('aria-pressed', muted ? 'false' : 'true');
+  }
+  if (state.xrMode) {
+    network.toast(muted ? '🔇 Sonido silenciado' : '🔊 Sonido activo', CSS_COLORS.cyan, 1.6);
+  } else {
+    showToast(muted ? '🔇 Sonido silenciado' : '🔊 Sonido activo');
+  }
+}
+
+function navStep(dir) {
+  ensureAudio();
+  const step = clamp(displayStep() + dir, 1, MISSION_TOTAL);
+  state.localStep = step;
+  state.pushedStep = step;
+  client.send({ type: 'mission_step', step });
+  audio.buttonPress();
+  updateMission(true);
+}
 
 // ---------------------------------------------------------------------------
 // State
@@ -376,6 +450,8 @@ function handleSnapshot(snapshot) {
   syncInspectedFromSnapshot(snapshot);
   updateMission();
   applyTrainingFeedback(snapshot);
+  game.mirrorBanner(snapshot.last_event_banner);
+  game.handleSnapshot(snapshot);
 }
 
 function applyTrainingFeedback(snapshot) {
@@ -502,6 +578,64 @@ function handleSceneAction(action) {
       break;
     }
 
+    case 'vowel': {
+      ensureAudio();
+      noteMission('vowel');
+      grid.preset(action.index);
+      audio.touchTap();
+      network.toast(`🔤 Vocal ${LABELS[action.index]}`, CSS_COLORS.cyan, 1.6);
+      break;
+    }
+
+    case 'noise': {
+      doNoise();
+      break;
+    }
+
+    case 'train': {
+      doTrain();
+      break;
+    }
+
+    case 'heal': {
+      doResetOrHeal();
+      break;
+    }
+
+    case 'reset': {
+      ensureAudio();
+      client.send({
+        type: 'reset',
+        hidden: state.latest?.hidden ?? 10,
+        seed: state.latest?.seed ?? 42,
+      });
+      audio.reset();
+      network.toast('↺ Red reiniciada desde cero (seed 42)', CSS_COLORS.cyan, 2);
+      break;
+    }
+
+    case 'nav': {
+      navStep(action.dir === -1 ? -1 : 1);
+      break;
+    }
+
+    case 'minigame': {
+      ensureAudio();
+      audio.buttonPress();
+      game.toggle();
+      if (game.active) {
+        network.toast('🎮 Desafío al Cerebro Rust · Ronda 1: engaña a la IA', '#FFD24A', 3);
+      } else {
+        network.toast('🖐 Modo Libre · explora la red a tu ritmo', CSS_COLORS.cyan, 2);
+      }
+      break;
+    }
+
+    case 'sound': {
+      toggleSound();
+      break;
+    }
+
     default:
       break;
   }
@@ -514,6 +648,7 @@ function handleSceneAction(action) {
 function doTrain({ quiet = false } = {}) {
   ensureAudio();
   noteMission('train');
+  if (!quiet) audio.trainSweep();
 
   const alpha = clamp(Number(state.latest?.alpha ?? 0.5), 0.05, 10);
   client.send({
@@ -681,7 +816,8 @@ function updateXR(dt) {
 
     if (edges.triggerDown) {
       ensureAudio();
-      audio.laser();
+      if (hit && hit.object?.userData?.action) audio.buttonPress();
+      else audio.laser();
       guide.pulseHand(entry.hand, 0.45, 26);
       if (hit) network.trigger(hit);
     }
@@ -836,6 +972,7 @@ window.addEventListener('keydown', (event) => {
   if (key === 'n') doNoise();
   else if (key === 't') doTrain();
   else if (key === 'r') doResetOrHeal();
+  else if (key === 'g') game.toggle();
 });
 
 // ---------------------------------------------------------------------------
@@ -1071,6 +1208,25 @@ enterArBtn.addEventListener('click', () => startEntry('ar'));
 enterVrBtn.addEventListener('click', () => startEntry('vr'));
 desktopBtn.addEventListener('click', enterDesktop);
 deskExitBtn.addEventListener('click', exitDesktop);
+
+deskGameBtn?.addEventListener('click', () => {
+  ensureAudio();
+  audio.buttonPress();
+  game.toggle();
+});
+deskSoundBtn?.addEventListener('click', toggleSound);
+gameCloseBtn?.addEventListener('click', () => game.exit());
+gameReplayBtn?.addEventListener('click', () => {
+  ensureAudio();
+  audio.buttonPress();
+  game.restart();
+});
+gameFreeBtn?.addEventListener('click', () => {
+  ensureAudio();
+  audio.click();
+  game.exit();
+  showToast('🖐 Modo Libre · explora la red a tu ritmo');
+});
 
 const clock = new THREE.Clock();
 

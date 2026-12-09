@@ -218,6 +218,133 @@ kbd {
 }
 
 /* --------------------------------------------------------------------------
+   🎮 Minijuego — Desafío al Cerebro Rust (compartido monitor + vr escritorio)
+   -------------------------------------------------------------------------- */
+
+.game-card {
+  position: fixed;
+  left: 50%;
+  bottom: 92px;
+  z-index: 30;
+  width: min(520px, calc(100vw - 48px));
+  transform: translateX(-50%);
+  padding: 14px 18px 16px;
+  border-radius: 18px;
+  background:
+    radial-gradient(140% 120% at 50% 0%, rgba(255, 210, 74, 0.1), transparent 55%),
+    linear-gradient(165deg, rgba(16, 24, 54, 0.94), rgba(7, 11, 30, 0.96));
+  border: 1px solid rgba(255, 210, 74, 0.38);
+  box-shadow:
+    0 12px 44px rgba(0, 0, 0, 0.5),
+    0 0 26px rgba(255, 210, 74, 0.12);
+  backdrop-filter: blur(10px);
+  animation: game-pop 0.32s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@keyframes game-pop {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+.game-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.game-title {
+  font-weight: 800;
+  font-size: 14.5px;
+  letter-spacing: 0.02em;
+  color: #ffe9c4;
+}
+
+.game-stars {
+  margin-left: auto;
+  font-size: 19px;
+  letter-spacing: 0.14em;
+  color: #ffd24a;
+  text-shadow: 0 0 12px rgba(255, 210, 74, 0.55);
+}
+
+.game-close {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: rgba(30, 42, 85, 0.55);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.game-close:hover {
+  background: rgba(99, 102, 241, 0.4);
+}
+
+.game-round {
+  margin: 10px 0 2px;
+  font-size: 17px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.game-instruction {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.game-metric {
+  margin: 9px 0 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffd24a;
+  min-height: 18px;
+}
+
+.game-end-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.game-btn {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 210, 74, 0.4);
+  font-weight: 800;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.game-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(255, 210, 74, 0.2);
+}
+
+.game-btn.replay {
+  background: linear-gradient(160deg, rgba(255, 210, 74, 0.24), rgba(249, 115, 22, 0.16));
+  color: #ffe9c4;
+}
+
+.game-btn.free {
+  background: rgba(30, 42, 85, 0.6);
+  color: #cfe4ff;
+  border-color: var(--border);
+}
+
+/* --------------------------------------------------------------------------
    Scrollbars
    -------------------------------------------------------------------------- */
 

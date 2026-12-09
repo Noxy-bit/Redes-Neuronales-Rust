@@ -17,6 +17,7 @@ import {
 import { GridController } from './grid-controller.js';
 import { NetworkScene } from './network-scene.js';
 import { DemoAudio } from './audio.js';
+import { Minigame, GAME_ROUNDS } from './minigame.js';
 import { PALETTE, CSS_COLORS } from './theme.js';
 
 const $ = (id) => document.getElementById(id);
@@ -81,6 +82,18 @@ const infoAlpha = $('info-alpha');
 const infoWeights = $('info-weights');
 const infoSeq = $('info-seq');
 const toastEl = $('toast');
+
+const soundToggle = $('sound-toggle');
+const gameToggle = $('game-toggle');
+const gameCard = $('game-card');
+const gameStars = $('game-stars');
+const gameRoundTitle = $('game-round-title');
+const gameInstruction = $('game-instruction');
+const gameMetric = $('game-metric');
+const gameEndActions = $('game-end-actions');
+const gameCloseBtn = $('game-close');
+const gameReplayBtn = $('game-replay');
+const gameFreeBtn = $('game-free');
 
 // ---------------------------------------------------------------------------
 // Renderer + scene
@@ -197,6 +210,67 @@ const grid = new GridController({
 });
 
 // ---------------------------------------------------------------------------
+// 🎮 Minijuego: Desafío al Cerebro Rust (espejo sincronizado con Quest 3)
+// ---------------------------------------------------------------------------
+
+function renderGame(gameState) {
+  const active = !!(gameState && gameState.active);
+  gameCard.hidden = !active;
+  gameToggle.classList.toggle('playing', active);
+  if (!active) return;
+  const total = gameState.total || 3;
+  gameStars.textContent = '★'.repeat(gameState.stars) + '☆'.repeat(total - gameState.stars);
+  gameRoundTitle.textContent = gameState.title;
+  gameInstruction.textContent = gameState.instruction;
+  gameMetric.textContent = gameState.metric || '';
+  gameEndActions.hidden = !gameState.finished;
+}
+
+const game = new Minigame({
+  send: (command) => client.send(command),
+  audio,
+  onUpdate: renderGame,
+  onRoundDone: (index) => {
+    audio.ensure();
+    audio.roundWin();
+    network.celebrate('#FFD24A');
+    const round = GAME_ROUNDS[index];
+    showToast(`★ ${round?.title ?? 'Ronda'} superada`);
+  },
+  onFinish: () => {
+    audio.ensure();
+    audio.missionDone();
+    network.celebrate(CSS_COLORS.cyan);
+  },
+});
+
+gameToggle.addEventListener('click', () => {
+  audio.ensure();
+  audio.buttonPress();
+  game.toggle();
+  showToast(game.active ? '🎮 Desafío al Cerebro Rust · Ronda 1: engaña a la IA' : '🖐 Modo Libre');
+});
+gameCloseBtn.addEventListener('click', () => game.exit());
+gameReplayBtn.addEventListener('click', () => {
+  audio.ensure();
+  audio.buttonPress();
+  game.restart();
+});
+gameFreeBtn.addEventListener('click', () => {
+  audio.ensure();
+  audio.click();
+  game.exit();
+  showToast('🖐 Modo Libre · explora la red a tu ritmo');
+});
+
+soundToggle.addEventListener('click', () => {
+  audio.ensure();
+  const muted = audio.toggleMute();
+  soundToggle.textContent = muted ? '🔇 Silencio' : '🔊 Sonido';
+  soundToggle.setAttribute('aria-pressed', muted ? 'false' : 'true');
+});
+
+// ---------------------------------------------------------------------------
 // Build dynamic UI
 // ---------------------------------------------------------------------------
 
@@ -274,6 +348,7 @@ EXPERIMENTS.forEach((def) => {
     audio.ensure();
     client.send({ type: 'learning_experiment', preset: def.preset });
     audio.experiment();
+    audio.trainSweep();
     showToast(`${def.label} · ${def.desc}`);
   });
   expList.appendChild(btn);
@@ -303,6 +378,8 @@ function onSnapshot(snapshot) {
   paintCells(grid.pixels);
   updateVowelHighlight();
   updateNoiseBadge(snapshot);
+  game.mirrorBanner(snapshot.last_event_banner);
+  game.handleSnapshot(snapshot);
 }
 
 function renderTopbar(snapshot) {
@@ -634,6 +711,11 @@ function handleSceneAction(action) {
   if (action.kind === 'hiddenNeuron') {
     applyInspected(action.index, { send: true });
     client.send({ type: 'toggle_lesion', layer: 1, index: action.index });
+    const lesionedBefore =
+      Array.isArray(state.latest?.lesioned_hidden) &&
+      state.latest.lesioned_hidden.includes(action.index);
+    if (lesionedBefore) audio.heal();
+    else audio.lesion();
     return;
   }
 }
