@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Monitor · Red Neuronal en Rust — Proyecto #35</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300D4FF'/%3E%3Cstop offset='1' stop-color='%23A855F7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070B1E'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='url(%23g)' stroke-width='5'/%3E%3Ccircle cx='32' cy='15' r='5' fill='%2300D4FF'/%3E%3Ccircle cx='18' cy='42' r='5' fill='%236366F1'/%3E%3Ccircle cx='46' cy='42' r='5' fill='%23A855F7'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/monitor.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/three.module.min.js",
+          "three/addons/": "./vendor/three/addons/"
+        }
+      }
+    </script>
+  </head>
+  <body class="monitor-body">
+    <!-- Cinematic full-bleed 3D stage (~80% of the wall) -->
+    <div class="stage" id="stage" aria-label="Escena 3D de la red neuronal">
+      <canvas id="scene"></canvas>
+      <div class="stage-vignette" aria-hidden="true"></div>
+      <div class="stage-glow" aria-hidden="true"></div>
+    </div>
+
+    <!-- Floating one-line top bar -->
+    <header class="hud-top">
+      <div class="top-left">
+        <div class="rn-badge" aria-hidden="true">RN</div>
+        <span class="top-title">PROYECTO #35 · RED NEURONAL EN RUST PURO</span>
+      </div>
+      <div class="top-right">
+        <span class="hud-chip rust-chip" title="Tiempo real de inferencia medido en Rust">
+          <span class="chip-bolt">⚡</span> Rust <b id="infer-us">—</b> µs
+        </span>
+        <span class="hud-chip source-chip" id="source-chip">🖥️ Monitor</span>
+        <span class="hud-chip conn-chip" id="conn-chip" data-state="connecting">
+          <i class="conn-dot" aria-hidden="true"></i>
+          <span id="conn-text">Conectando</span>
+        </span>
+        <button
+          type="button"
+          class="hud-chip lab-chip"
+          id="lab-toggle"
+          aria-expanded="false"
+          aria-controls="lab-drawer"
+        >
+          ⚙ Laboratorio
+        </button>
+      </div>
+    </header>
+
+    <!-- Floating translucent right panel -->
+    <aside class="hud-panel" id="hud-panel" aria-label="Control de la red">
+      <div class="draw-slot">
+        <section class="panel-block draw-card" id="draw-card" aria-label="Matriz 5 por 5 editable">
+          <header class="block-head">
+            <h2>Matriz 5×5</h2>
+            <span class="mini-chip" id="noise-badge">Sin ruido</span>
+          </header>
+          <div class="mini-grid" id="grid" role="group" aria-label="Matriz 5 por 5"></div>
+          <div class="vowel-row" id="vowel-row" role="group" aria-label="Vocales prototipo">
+            <button type="button" data-vocal="0" class="vowel-btn">A</button>
+            <button type="button" data-vocal="1" class="vowel-btn">E</button>
+            <button type="button" data-vocal="2" class="vowel-btn">I</button>
+            <button type="button" data-vocal="3" class="vowel-btn">O</button>
+            <button type="button" data-vocal="4" class="vowel-btn">U</button>
+          </div>
+          <div class="draw-actions">
+            <button type="button" class="pill-btn" id="noise-btn">🎲 +Ruido</button>
+            <button type="button" class="ghost-btn" id="clear-btn">Limpiar</button>
+          </div>
+        </section>
+
+        <!-- X-ray card overlays the draw-card slot (slide/fade) -->
+        <section class="panel-block xray-card" id="xray-card" aria-label="Rayos X de neurona" aria-hidden="true">
+          <header class="block-head xray-head">
+            <h2 id="xray-title">⚡ Rayos X · h0</h2>
+            <button type="button" class="xray-close" id="xray-close" aria-label="Cerrar rayos X">
+              ✕
+            </button>
+          </header>
+          <div class="xray-grid" id="xray-grid" aria-label="Pesos de la neurona"></div>
+          <p class="xray-eq" id="xray-eq">z=+0.00 → σ(z)=0.00</p>
+          <div class="xray-meta">
+            <span id="xray-top">Impulsa: —</span>
+            <span class="xray-state" id="xray-state" data-lesioned="false">Activa</span>
+          </div>
+          <button type="button" class="xray-btn" id="xray-toggle">⚡ Apagar Neurona</button>
+        </section>
+      </div>
+
+      <section class="panel-block pred-block" aria-label="Predicción de la red">
+        <header class="block-head">
+          <h2>Predicción</h2>
+          <span class="winner-pill" id="winner-pill">—</span>
+        </header>
+        <div class="prob-list" id="prob-list"></div>
+        <div class="pred-meta">
+          <span class="meta-chip" id="accuracy-chip">Exactitud —</span>
+          <span class="meta-chip" id="alpha-chip">α 0.50</span>
+          <span class="meta-chip train-chip" id="train-chip" hidden>● Entrenando</span>
+        </div>
+      </section>
+    </aside>
+
+    <!-- High-contrast bottom narrator + 4-step mission -->
+    <footer class="hud-bottom">
+      <div class="narrator" id="narrator">
+        <span class="live-tag">● EN VIVO</span>
+        <p class="narrator-text" id="event-text">Conectando con el motor Rust…</p>
+        <span class="fault-chip" id="fault-chip" hidden>🧠 Red intacta</span>
+      </div>
+      <div class="mission-rail">
+        <div class="mission-dots" id="mission-dots" aria-hidden="true"></div>
+        <p class="mission-text" id="mission-text">1/4 · Deforma una vocal tocando un cubo del 5×5</p>
+      </div>
+    </footer>
+
+    <!-- ⚙ Laboratorio drawer (collapsed by default) -->
+    <div class="lab-scrim" id="lab-scrim" hidden></div>
+    <aside class="lab-drawer" id="lab-drawer" aria-hidden="true" aria-label="Laboratorio">
+      <header class="lab-head">
+        <div>
+          <h2>⚙ Laboratorio</h2>
+          <p>Control fino del motor Rust · oculto por defecto</p>
+        </div>
+        <button type="button" class="lab-close" id="lab-close" aria-label="Cerrar laboratorio">
+          ✕
+        </button>
+      </header>
+      <div class="lab-body">
+        <section class="lab-section">
+          <h3>Experimentos de aprendizaje</h3>
+          <div class="exp-list" id="exp-list"></div>
+        </section>
+
+        <section class="lab-section">
+          <h3>Pérdida MSE en vivo</h3>
+          <canvas id="mse-chart" class="mse-chart"></canvas>
+          <div class="mse-meta">
+            <span>MSE <b id="mse-current">—</b></span>
+            <span>época <b id="epoch-current">—</b></span>
+            <span>exactitud <b id="acc-current">—</b></span>
+          </div>
+        </section>
+
+        <section class="lab-section">
+          <h3>Cirugía neuronal</h3>
+          <button type="button" class="lab-btn heal-btn" id="heal-btn">
+            ♻ Sanar todas las neuronas
+          </button>
+          <p class="lab-note" id="lesion-note">0/10 neuronas apagadas</p>
+        </section>
+
+        <section class="lab-section">
+          <h3>Fases educativas</h3>
+          <div class="phase-grid" id="phase-grid">
+            <button type="button" data-phase="input"><span>1</span> Matriz 5×5</button>
+            <button type="button" data-phase="forward"><span>2</span> Forward W·x+b</button>
+            <button type="button" data-phase="loss_backprop"><span>3</span> Error y Backprop</button>
+            <button type="button" data-phase="prediction"><span>4</span> Predicción</button>
+          </div>
+        </section>
+
+        <section class="lab-section">
+          <h3>Exhibición</h3>
+          <button type="button" class="lab-btn demo-btn" id="demo-btn">▶ Demo Automática</button>
+          <p class="lab-note">Secuencia guiada cancelable con cualquier comando manual.</p>
+        </section>
+
+        <section class="lab-section">
+          <h3>Motor</h3>
+          <button type="button" class="lab-btn reset-btn" id="reset-btn">
+            ♻ Reiniciar red (seed 42)
+          </button>
+          <div class="engine-info">
+            <span>Topología <b id="info-topology">25 → 10 → 5</b></span>
+            <span>α <b id="info-alpha">0.50</b></span>
+            <span>Pesos v<b id="info-weights">1</b></span>
+            <span>Snapshot <b id="info-seq">—</b></span>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="js/monitor.js"></script>
+  </body>
+</html>
